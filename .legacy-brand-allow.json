@@ -2,13 +2,6 @@
   "entries": [
     {
       "path": "*",
-      "match": "alondrauno",
-      "reason": "GitHub organisation kept (D-021)",
-      "compatibility": "repository and release links",
-      "removal": "owner renames the organisation"
-    },
-    {
-      "path": "*",
       "match": "alondra1[^a-z0-9]{1,2}dev",
       "reason": "live DEV zone until heygenda.dev is delegated (MANUAL_ACTIONS MA-2)",
       "compatibility": "Dev site, Web app and API names",

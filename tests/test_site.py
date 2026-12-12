@@ -1052,7 +1052,7 @@ class ContentPages(unittest.TestCase):
     def test_feedback_warns_about_public_reports(self):
         html = page_html(self.out, "/feedback/")
         self.assertIn("Reports are public", html)
-        self.assertIn("https://github.com/alondrauno/heygenda-www/issues/new/choose", html)
+        self.assertIn("https://github.com/heygenda/heygenda-www/issues/new/choose", html)
 
     def test_whats_new_uses_dated_entries_only(self):
         html = page_html(self.out, "/whats-new/")
