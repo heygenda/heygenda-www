@@ -139,11 +139,12 @@ the Admin Center (D-022).
 Owner steps in Google's web UI, once production analytics is allowed (a complete `config/legal.json` and a prod
 release with the owner's word, D-024):
 
-1. GA4: done (stream for heygenda.com, measurement ID `G-QG9TP5LFYK`). Keep **Google signals** off.
+1. GA4: done (stream for todelora.com, measurement ID `G-9Y18DE3K98`, owner 2026-12-13; it replaces the
+   heygenda.com stream `G-QG9TP5LFYK`). Keep **Google signals** off.
 2. GTM `GTM-PWVSNPPG`: **Admin → Import container** → choose `analytics/gtm-container.json` → workspace **Default** →
    **Merge** → **Rename conflicting tags, triggers and variables** → **Confirm**.
-3. **Variables → GA4 measurement ID**: check that it is `G-QG9TP5LFYK` (set in `config/analytics-events.json`,
-   owner, 2026-12-09) → **Save**.
+3. **Variables → GA4 measurement ID**: check that it is `G-9Y18DE3K98` (set in `config/analytics-events.json`,
+   owner, 2026-12-13) → **Save**.
 4. **Admin → Container settings → Enable consent overview** → **Save**.
 5. **Preview** on `https://todelora.com/`: before Accept, consent is *denied* and no tag fires; after Accept the Google
    tag and the page's events fire with `analytics_storage: granted`. Then **Submit → Publish**.
