@@ -87,7 +87,7 @@ jobs:
           app-id: ${{ vars.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           owner: ${{ vars.INFRA_REPOSITORY_OWNER }}
-          repositories: heygenda-infra
+          repositories: infra
       - name: Dispatch release-built
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
@@ -99,4 +99,4 @@ jobs:
               "compose": {"path": "compose.yaml", "sha256": "${{ needs.image.outputs.compose_sha256 }}"}}}
         run: |
           curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ vars.INFRA_REPOSITORY_OWNER }}/heygenda-infra/dispatches" -d "$PAYLOAD"
+            "https://api.github.com/repos/${{ vars.INFRA_REPOSITORY_OWNER }}/infra/dispatches" -d "$PAYLOAD"
