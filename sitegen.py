@@ -1,4 +1,4 @@
-"""Content for the Hey Genda public site: a safe Markdown subset, front matter, and validated content loaders.
+"""Content for the Todelora public site: a safe Markdown subset, front matter, and validated content loaders.
 
 Standard library only. Used by build.py. Nothing here executes content: every character of Markdown text is
 HTML-escaped, raw HTML is never passed through, links are limited to https, mailto, site paths and anchors, and
@@ -27,7 +27,7 @@ ARTICLE_CATEGORIES = {
     "goals": "Goals and habits",
     "fitness": "Fitness",
     "freelance": "Freelance",
-    "using-heygenda": "Using Hey Genda",
+    "using-heygenda": "Using Todelora",
 }
 ARTICLE_STATUSES = ("draft", "review", "published")
 TEMPLATE_CATEGORIES = {
@@ -50,7 +50,7 @@ TEMPLATE_MARKER = "@template"
 # No finance, startup, business or work topics anywhere in public content (Landing V4 §5.2, readiness spec §9, §11).
 FORBIDDEN_TOPICS = re.compile(r"\b(financ\w*|budget\w*|invest\w*|startup\w*|business\w*|corporate|enterprise|invoice\w*)\b", re.I)
 # The one exception (owner decision 2026-12-06, strategy GAP-103): the freelancer guide (AL1-SPEC-0021 ART-09) may use
-# these words, and only these, so it can say what Hey Genda is not (no invoicing, no enterprise project management).
+# these words, and only these, so it can say what Todelora is not (no invoicing, no enterprise project management).
 # Keyed by article id; every other article, prompt, template and page keeps the full rule.
 TOPIC_EXCEPTIONS: dict[str, frozenset[str]] = {
     "a20": frozenset({"business", "enterprise", "invoice", "invoices"}),

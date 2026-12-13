@@ -25,7 +25,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const manifestPath = path.join(root, "config/article-shots.json");
 const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8"))
   : { $comment: "", prompts: {}, templates: {} };
-manifest.$comment = "Real captures of the Hey Genda Web app on Dev (tools/capture/plan.cjs, tools/article_shots.cjs): the " +
+manifest.$comment = "Real captures of the Todelora Web app on Dev (tools/capture/plan.cjs, tools/article_shots.cjs): the " +
   "website's prompt in Plan for me, the plan the live AI provider returned, the saved list, and the template import " +
   "preview. Synthetic accounts, one generation per prompt. AL1-SPEC-0021 §4 item 1, §9.";
 const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
@@ -72,11 +72,11 @@ const list = (items) => items.length > 1 ? items.slice(0, -1).join(", ") + " and
     manifest.prompts[id] = {
       ...common(r), provider: opts.provider, generateCalls: r.generateCalls, prompt: r.prompt, title: r.title, tasks: r.tasks,
       shots: {
-        prompt: { alt: `Plan for me in the Hey Genda Web app with the prompt filled in: “${r.prompt}”`,
+        prompt: { alt: `Plan for me in the Todelora Web app with the prompt filled in: “${r.prompt}”`,
                   themes: await derive(`plan-${id}-prompt`) },
-        result: { alt: `The plan Hey Genda suggested, before saving: “${r.title}” with ${r.tasks.length} tasks, starting with ${list(tasks)}.`,
+        result: { alt: `The pla Todelora suggested, before saving: “${r.title}” with ${r.tasks.length} tasks, starting with ${list(tasks)}.`,
                   themes: await derive(`plan-${id}-result`) },
-        list: { alt: `The saved list “${r.title}” in the Hey Genda Web app, with ${r.tasks.length} tasks.`,
+        list: { alt: `The saved list “${r.title}” in the Todelora Web app, with ${r.tasks.length} tasks.`,
                 themes: await derive(`plan-${id}-list`) },
       },
     };

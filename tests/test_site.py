@@ -1,4 +1,4 @@
-"""Tests for the Hey Genda public website: content rules and checks on the built HTML.
+"""Tests for the Todelora public website: content rules and checks on the built HTML.
 
 Organised by the readiness spec's verification matrix (AL1-SPEC-0013 §20) where a test can decide it automatically.
 
@@ -128,7 +128,7 @@ def page_html(out, path):
 
 FOOTER_ITEMS = ["Features", "Plans & Pricing", "Downloads", "Try the demo", "What's new", "Articles", "Task templates",
                 "Getting started", "Documentation", "FAQ", "Microsoft To Do alternatives", "Best to-do apps",
-                "New to-do apps", "Open-source to-do apps", "About Hey Genda", "Contact", "Feedback", "Legal notice", "Privacy policy",
+                "New to-do apps", "Open-source to-do apps", "About Todelora", "Contact", "Feedback", "Legal notice", "Privacy policy",
                 "Terms of service", "Cookie policy"]
 
 
@@ -142,7 +142,7 @@ class RoutesAndNavigation(unittest.TestCase):
 
     def test_all_footer_items_resolve_on_dev(self):
         footer = self.footer(self.html)
-        labels = [html_text for html_text in re.findall(r"<a [^>]*>([^<]+)</a>", footer) if html_text not in ("Hey Genda", "Test version: about this site")]
+        labels = [html_text for html_text in re.findall(r"<a [^>]*>([^<]+)</a>", footer) if html_text not in ("Todelora", "Test version: about this site")]
         labels = [label.replace("&#x27;", "'").replace("&amp;", "&") for label in labels]
         self.assertEqual(labels, FOOTER_ITEMS)
         for href in re.findall(r'href="([^"]+)"', footer):
@@ -160,7 +160,7 @@ class RoutesAndNavigation(unittest.TestCase):
             self.assertEqual(page.h1, 1, f"{path} needs exactly one h1")
             self.assertTrue(page.title.strip(), path)
             self.assertIn("description", page.meta, path)
-            self.assertEqual(page.meta["canonical"], "https://heygenda.dev" + path, path)
+            self.assertEqual(page.meta["canonical"], "https://todelora.dev" + path, path)
 
     def test_no_placeholder_or_dead_internal_links(self):
         for path in self.cfg["routes"]:
@@ -439,7 +439,7 @@ class PlatformsAndDownloads(unittest.TestCase):
         self.assertNotIn('data-concept="mobile-ui"', self.html, "no mockup phone UI")
 
     def test_screenshots_are_not_from_before_the_rename(self):
-        # AL1-SPEC-0017: product pictures show "Hey Genda" without a DEV badge. Entries captured before the rename, from
+        # AL1-SPEC-0017: product pictures show "Todelora" without a DEV badge. Entries captured before the rename, from
         # a former host or build name, or from a development flavor or environment fail the build.
         current = json.loads(build.SCREENSHOTS.read_text(encoding="utf-8"))
         for sid, shot in current["screenshots"].items():
@@ -481,7 +481,7 @@ class PlatformsAndDownloads(unittest.TestCase):
         self.assertEqual(self.dl.count('data-testid="download-primary-action"'), 3)
         self.assertIn("not code-signed", self.dl)
         self.assertIn("Never turn off your security software", self.dl)
-        self.assertIn('href="https://app.heygenda.dev/demo"', self.dl)
+        self.assertIn('href="https://app.todelora.dev/demo"', self.dl)
         self.assertIn("Windows 10 (version 2004 or later) or Windows 11, 64-bit", self.dl)
         self.assertIn("Android 10 or newer", self.dl)
 
@@ -507,7 +507,7 @@ class PlatformsAndDownloads(unittest.TestCase):
                 build.validate(bad)
 
     def test_own_price_on_comparison_pages_matches_catalog(self):
-        """Hey Genda's own row on the comparison pages uses the billing catalog's price (D-026), not a stale one."""
+        """Todelora's own row on the comparison pages uses the billing catalog's price (D-026), not a stale one."""
         records = resources.load_tools()
         build.check_publisher_prices(records)
         own = next(t for t in records["tools"].values() if t.get("publisher"))
@@ -528,7 +528,7 @@ class UseCasesAndTemplates(unittest.TestCase):
 
     def test_use_cases(self):
         self.assertEqual(self.html.count('class="uc-card'), 14)
-        self.assertEqual(len(re.findall(r'href="https://app\.heygenda\.dev/demo\?scenario=[a-z-]+"', self.html)), 14)
+        self.assertEqual(len(re.findall(r'href="https://app\.todelora\.dev/demo\?scenario=[a-z-]+"', self.html)), 14)
         self.assertIn("data-gallery-prev", self.html)
         self.assertIn("data-gallery-dots", self.html)
 
@@ -544,7 +544,7 @@ class UseCasesAndTemplates(unittest.TestCase):
                 self.assertIn(f"/demo?scenario={t['demoScenario']}", detail)
             self.assertIn("data-copy-template", detail, "copy fallback")
             # AL1-SPEC-0021 step 4: the Web app's import preview, for every template.
-            self.assertIn(f'href="https://app.heygenda.dev/todo/template/{t["id"]}"', detail)
+            self.assertIn(f'href="https://app.todelora.dev/todo/template/{t["id"]}"', detail)
 
     def test_template_rules(self):
         data = json.loads((build.ROOT / "config" / "templates.json").read_text(encoding="utf-8"))
@@ -599,7 +599,7 @@ class Articles(unittest.TestCase):
     def test_feed_search_index_and_categories(self):
         feed = (self.dev_out / "articles" / "feed.xml").read_text(encoding="utf-8")
         self.assertEqual(feed.count("<item>"), 15)
-        self.assertIn("<link>https://heygenda.dev/articles/shared-trip-planning-checklist/</link>", feed)
+        self.assertIn("<link>https://todelora.dev/articles/shared-trip-planning-checklist/</link>", feed)
         index = json.loads((self.dev_out / "articles" / "search-index.json").read_text(encoding="utf-8"))
         self.assertEqual(len(index), 15)
         self.assertTrue((self.dev_out / "articles" / "category" / "travel" / "index.html").exists())
@@ -608,7 +608,7 @@ class Articles(unittest.TestCase):
         folder = Path(tempfile.mkdtemp())
         body = "\n\n## Part\n\n" + ("word " * 260)
         base = ("---\nid: {id}\nslug: {slug}\ntitle: T\ndescription: D\ncategory: lists\nstatus: {status}\n"
-                "publishedAt: {date}\nupdatedAt: {date}\nauthor: Hey Genda\n---\n")
+                "publishedAt: {date}\nupdatedAt: {date}\nauthor: Todelora\n---\n")
         for i, (status, date) in enumerate((("draft", "2026-11-01"), ("published", "2026-12-31"), ("published", "2026-11-01"))):
             (folder / f"{i}.md").write_text(base.format(id=f"x{i}", slug=f"s{i}", status=status, date=date) + body, encoding="utf-8")
         shown = sitegen.load_articles("prod", TODAY, set(), folder)
@@ -617,7 +617,7 @@ class Articles(unittest.TestCase):
     def test_article_validation(self):
         folder = Path(tempfile.mkdtemp())
         text = ("---\nid: x\nslug: s\ntitle: T\ndescription: D\ncategory: lists\nstatus: published\n"
-                "publishedAt: 2026-11-01\nupdatedAt: 2026-11-01\nauthor: Hey Genda\n---\n\nToo short.\n")
+                "publishedAt: 2026-11-01\nupdatedAt: 2026-11-01\nauthor: Todelora\n---\n\nToo short.\n")
         (folder / "a.md").write_text(text, encoding="utf-8")
         with self.assertRaises(sitegen.ContentError):
             sitegen.load_articles("dev", TODAY, set(), folder)
@@ -638,7 +638,7 @@ class PromptIdeas(unittest.TestCase):
             self.assertIn(build.esc(p["text"]), html)
         self.assertIn("Example prepared in advance. Your results may differ.", html)
         for p in self.cfg["prompts"]:
-            self.assertIn(f'href="https://app.heygenda.dev/todo/plan/{p["id"]}"', html)
+            self.assertIn(f'href="https://app.todelora.dev/todo/plan/{p["id"]}"', html)
         self.assertFalse((self.prod_out / "plan-for-me").exists())
         self.assertNotIn("/ideas/", (self.prod_out / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertNotIn(build.IDEAS_PATH, page_html(self.prod_out, "/templates/"))
@@ -665,7 +665,7 @@ class PromptIdeas(unittest.TestCase):
         self.assertEqual(html.count('data-prompt-card="party-15-guests"'), 1)
         self.assertNotIn(sitegen.PROMPT_MARKER, html)
         self.assertLess(html.index('id="after-the-party"'), html.index("data-prompt-card"))
-        self.assertLess(html.index("data-prompt-card"), html.index('id="turn-it-into-your-party-list-in-hey-genda"'))
+        self.assertLess(html.index("data-prompt-card"), html.index('id="turn-it-into-your-party-list-in-todelora"'))
 
     def test_prompt_rules(self):
         data = json.loads((build.ROOT / "config" / "prompts.json").read_text(encoding="utf-8"))
@@ -687,7 +687,7 @@ class PromptIdeas(unittest.TestCase):
     def test_article_prompt_marker_rules(self):
         folder = Path(tempfile.mkdtemp())
         head = ("---\nid: x\nslug: s\ntitle: T\ndescription: D\ncategory: lists\nstatus: published\n"
-                "publishedAt: 2026-11-01\nupdatedAt: 2026-11-01\nauthor: Hey Genda\n{extra}---\n\nIntro.\n\n{marker}## Part\n\n" + "word " * 260)
+                "publishedAt: 2026-11-01\nupdatedAt: 2026-11-01\nauthor: Todelora\n{extra}---\n\nIntro.\n\n{marker}## Part\n\n" + "word " * 260)
         for extra, marker in (("promptId: party-15-guests\n", ""), ("", "@prompt\n\n"), ("promptId: nope\n", "@prompt\n\n")):
             (folder / "a.md").write_text(head.format(extra=extra, marker=marker), encoding="utf-8")
             with self.assertRaises(sitegen.ContentError, msg=(extra, marker)):
@@ -754,7 +754,7 @@ class ArticlesReworked(unittest.TestCase):
             self.assertIn(f'/todo/template/{template}?from={aid}"', html, slug)
             self.assertRegex(html, rf'/todo/plan/[a-z0-9-]+\?from={aid}"', slug)
             self.assertIn("needs a signed-in account with a plan that includes it", html, slug)
-            self.assertNotRegex(html, r"(?i)guarantee|automatically schedul|being built for Hey Genda|not available yet", slug)
+            self.assertNotRegex(html, r"(?i)guarantee|automatically schedul|being built for Todelora|not available yet", slug)
             words = next(a["words"] for a in self.articles if a["id"] == aid)
             self.assertTrue(700 <= words <= 1200, (slug, words))
 
@@ -776,7 +776,7 @@ class ArticlesReworked(unittest.TestCase):
     def test_marker_and_previous_slug_rules(self):
         folder = Path(tempfile.mkdtemp())
         head = ("---\nid: x\nslug: s\ntitle: T\ndescription: D\ncategory: lists\nstatus: published\n"
-                "publishedAt: 2026-11-01\nupdatedAt: 2026-11-01\nauthor: Hey Genda\n{extra}---\n\nIntro.\n\n{marker}## Part\n\n" + "word " * 260)
+                "publishedAt: 2026-11-01\nupdatedAt: 2026-11-01\nauthor: Todelora\n{extra}---\n\nIntro.\n\n{marker}## Part\n\n" + "word " * 260)
         for extra, marker in (("", "@template\n\n"), ("templateIds: [t1]\n", "@template\n\n@template\n\n"),
                               ("previousSlugs: [s]\n", ""), ("previousSlugs: [Bad Slug]\n", "")):
             (folder / "a.md").write_text(head.format(extra=extra, marker=marker), encoding="utf-8")
@@ -976,7 +976,7 @@ class SharedListsPage(unittest.TestCase):
             self.assertIn(f"/images/features/shared-together-{theme}-720.png", self.page)
         shot = self.cfg["featureShots"]["shared-together"]
         self.assertGreaterEqual(shot["captured"], "2026-12-05")
-        self.assertIn("app.heygenda.dev", shot["source"])
+        self.assertRegex(shot["source"], r"app\.(?:todelora|heygenda)\.dev")  # captured before the rename
 
     def test_use_case_links_only_to_built_articles(self):
         links = re.findall(r'href="(/articles/[^"]+/)"', self.page)
@@ -1052,7 +1052,7 @@ class ContentPages(unittest.TestCase):
     def test_feedback_warns_about_public_reports(self):
         html = page_html(self.out, "/feedback/")
         self.assertIn("Reports are public", html)
-        self.assertIn("https://github.com/heygenda/heygenda-www/issues/new/choose", html)
+        self.assertIn("https://github.com/todelora/www/issues/new/choose", html)
 
     def test_whats_new_uses_dated_entries_only(self):
         html = page_html(self.out, "/whats-new/")
@@ -1092,7 +1092,7 @@ class LegalPages(unittest.TestCase):
         out, cfg, html, page = built(environment="prod", legal=COMPLETE_LEGAL)
         sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
         for slug in build.LEGAL_PAGES:
-            self.assertIn(f"<loc>https://heygenda.com/{slug}/</loc>", sitemap)
+            self.assertIn(f"<loc>https://todelora.com/{slug}/</loc>", sitemap)
             text = page_html(out, f"/{slug}/")
             self.assertNotIn("legal-draft", text)
             self.assertIsNone(build.PLACEHOLDER.search(text), f"{slug} still has a placeholder")
@@ -1137,7 +1137,7 @@ class LegalPages(unittest.TestCase):
         self.assertIn('id="footer-legal"', footer)
         for slug in ("legal", "privacy", "terms", "cookies"):
             self.assertIn(f'href="/{slug}/"', footer)
-        self.assertIn("Example Operator B.V. · Hey Genda", footer)
+        self.assertIn("Example Operator B.V. · Todelora", footer)
         self.assertNotIn("00000000", footer, "the company record is not repeated in the footer (§11.2)")
 
     def test_release_gate_fails_while_details_are_unconfirmed(self):
@@ -1183,15 +1183,15 @@ class EnvironmentVariants(unittest.TestCase):
     def test_prod_sitemap_lists_every_public_page(self):
         sitemap = (self.prod_out / "sitemap.xml").read_text(encoding="utf-8")
         for path in self.prod_cfg["routes"]:
-            self.assertIn(f"<loc>https://heygenda.com{path}</loc>", sitemap)
+            self.assertIn(f"<loc>https://todelora.com{path}</loc>", sitemap)
         self.assertNotIn("test-information", sitemap)
-        self.assertIn("Sitemap: https://heygenda.com/sitemap.xml", (self.prod_out / "robots.txt").read_text(encoding="utf-8"))
+        self.assertIn("Sitemap: https://todelora.com/sitemap.xml", (self.prod_out / "robots.txt").read_text(encoding="utf-8"))
 
     def test_prod_never_names_a_dev_host_and_has_no_test_notice(self):
         for path in self.prod_cfg["routes"]:
             html = page_html(self.prod_out, path)
             self.assertNotRegex(html, r"https://[a-z.]*alondra1\.dev", path)
-            self.assertNotRegex(html, r"https://[a-z.]*heygenda\.dev", path)
+            self.assertNotRegex(html, r"https://[a-z.]*(?:todelora|heygenda)\.dev", path)
             self.assertNotIn("env-banner", html, path)
         self.assertFalse((self.prod_out / "test-information").exists())
 
@@ -1201,8 +1201,8 @@ class EnvironmentVariants(unittest.TestCase):
         self.assertIn("backups are deleted after 35 days", page_html(self.dev_out, "/test-information/"))
 
     def test_try_the_demo_on_dev_only(self):
-        self.assertIn('href="https://app.heygenda.dev/demo"', self.dev)
-        self.assertNotIn("app.heygenda.com/demo", self.prod)
+        self.assertIn('href="https://app.todelora.dev/demo"', self.dev)
+        self.assertNotIn("app.todelora.com/demo", self.prod)
         self.assertIn("The demo is not available on this site yet", page_html(self.prod_out, "/demo/"))
 
     def test_demo_link_is_a_plain_path_on_the_web_origin(self):
@@ -1228,7 +1228,7 @@ class BrandLayout(unittest.TestCase):
 
     # D-027 generated/symbol/heygenda-symbol-256.png (heygenda-strategy 04-design/brand/generated/MANIFEST.json).
     SYMBOL_256_SHA256 = "a71a3a03685bc055202ca2663451be14be925cc378e61a515d2963665dfba49a"
-    WORDMARK = '<span class="brand-hey">Hey</span> <span class="brand-genda">Genda</span>'
+    WORDMARK = '<span class="brand-tode">Tode</span><span class="brand-lora">lora</span>'
 
     @classmethod
     def setUpClass(cls):
@@ -1243,7 +1243,7 @@ class BrandLayout(unittest.TestCase):
             for path in cfg["routes"]:
                 html = page_html(out, path)
                 header = html[html.index('<header class="site-header"'):html.index("</header>")]
-                brand = re.search(r'<a class="brand" href="[^"]+" aria-label="Hey Genda home">(.*?)</a>', header)
+                brand = re.search(r'<a class="brand" href="[^"]+" aria-label="Todelora home">(.*?)</a>', header)
                 self.assertIsNotNone(brand, path)
                 self.assertEqual(brand.group(1), self.WORDMARK, path)
                 self.assertNotIn("<img", header, path)
@@ -1274,8 +1274,8 @@ class BrandLayout(unittest.TestCase):
 
     def test_wordmark_colors_are_the_text_and_link_tokens(self):
         css = (build.ROOT / "src" / "styles.css").read_text(encoding="utf-8")
-        self.assertIn(".brand-hey { color: var(--text); }", css)
-        self.assertIn(".brand-genda { color: var(--link); }", css)
+        self.assertIn(".brand-tode { color: var(--text); }", css)
+        self.assertIn(".brand-lora { color: var(--link); }", css)
         self.assertNotRegex(css, r"\.brand[^{]*\{[^}]*(box-shadow|text-shadow|border:|background)")
 
     def test_dev_footer_links_the_test_information_prod_does_not(self):
@@ -1294,7 +1294,7 @@ class LinkRules(unittest.TestCase):
 
     def test_site_url_must_be_https_origin(self):
         with self.assertRaises(build.ConfigError):
-            build.load_config(env={"SITE_URL": "https://heygenda.com/"})
+            build.load_config(env={"SITE_URL": "https://todelora.com/"})
 
 
 class Consent(unittest.TestCase):
@@ -1358,7 +1358,7 @@ class Consent(unittest.TestCase):
 
 class AnalyticsProductionOnly(unittest.TestCase):
     """Google Tag Manager GTM-PWVSNPPG (Google Analytics) is a production-only switch (owner decision 2026-12-06): never
-    on dev (alondra1.dev, heygenda.dev) or in a local build, whatever the environment variables say; the CSP allows
+    on dev (todelora.dev) or in a local build, whatever the environment variables say; the CSP allows
     Google's hosts only in the prod variant."""
 
     GOOGLE = re.compile(r"googletagmanager|google-analytics|GTM-[A-Z0-9]{4,12}|data-gtm-id|data-consent")
@@ -1408,8 +1408,8 @@ class AnalyticsProductionOnly(unittest.TestCase):
             self.assertNotIn("unsafe-eval", csp)
         self.assertNotRegex(dev, r"google")
         self.assertIn("script-src 'self' https://*.googletagmanager.com;", prod)
-        self.assertIn("connect-src 'self' https://api.heygenda.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;", prod)
-        self.assertIn("connect-src 'self' https://api.heygenda.dev;", dev)  # cookieless visit counts only (D-031)
+        self.assertIn("connect-src 'self' https://api.todelora.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;", prod)
+        self.assertIn("connect-src 'self' https://api.todelora.dev;", dev)  # cookieless visit counts only (D-031)
 
     def test_events_wait_for_the_consented_container(self):
         main_js = (build.ROOT / "src" / "main.js").read_text(encoding="utf-8")
@@ -1425,7 +1425,7 @@ class AnalyticsProductionOnly(unittest.TestCase):
     def test_privacy_policy_explains_google_after_consent(self):
         out, *_ = built(environment="prod", legal=COMPLETE_LEGAL)
         text = re.sub(r"\s+", " ", page_html(out, "/privacy/"))
-        for fact in ("Google Tag Manager", "processor", "_ga", "only with your consent", "article_view", "heygenda.dev"):
+        for fact in ("Google Tag Manager", "processor", "_ga", "only with your consent", "article_view", "todelora.dev"):
             self.assertIn(fact, text)
 
 
@@ -1623,7 +1623,7 @@ class VisitCounts(unittest.TestCase):
     """Cookieless visit counts (D-031): on every page of both variants, to the matching API, storing nothing."""
 
     def test_every_page_counts_to_its_own_api(self):
-        for environment, api in (("dev", "https://api.heygenda.dev/v1/web/visits"), ("prod", "https://api.heygenda.com/v1/web/visits")):
+        for environment, api in (("dev", "https://api.todelora.dev/v1/web/visits"), ("prod", "https://api.todelora.com/v1/web/visits")):
             out, *_ = built(environment=environment)
             for path in ("/", "/pricing/", "/features/"):
                 html = page_html(out, path)
@@ -1642,7 +1642,7 @@ class VisitCounts(unittest.TestCase):
 
     def test_a_wrong_endpoint_is_refused(self):
         cfg = build.load_config(environment="prod")
-        cfg["visitsUrl"] = "https://api.heygenda.dev/v1/web/visits"
+        cfg["visitsUrl"] = "https://api.todelora.dev/v1/web/visits"
         with self.assertRaises(build.ConfigError):
             build.validate(cfg)
         cfg["visitsUrl"] = "https://tracker.example/collect"

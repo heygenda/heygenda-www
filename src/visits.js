@@ -1,4 +1,4 @@
-// Cookieless visit counts for the Hey Genda website (D-031). Runs for every visitor, before and without any consent
+// Cookieless visit counts for the Todelora website (D-031). Runs for every visitor, before and without any consent
 // choice, because it stores nothing and identifies no one:
 //
 // - no cookie, no localStorage or sessionStorage, no identifier of any kind;
@@ -16,7 +16,7 @@
   var endpoint = script && script.getAttribute("data-endpoint");
   if (!endpoint || !navigator.sendBeacon) return;
   if (navigator.globalPrivacyControl === true || navigator.doNotTrack === "1") return;
-  // Only on the site the endpoint belongs to (api.heygenda.dev counts heygenda.dev): local previews, test servers and
+  // Only on the site the endpoint belongs to (api.todelora.dev counts todelora.dev): local previews, test servers and
   // copies of the pages send nothing, because the API would refuse them anyway.
   var site;
   try { site = new URL(endpoint).hostname.replace(/^api\./, ""); } catch (e) { return; }

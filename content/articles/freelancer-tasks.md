@@ -8,7 +8,7 @@ tags: [freelance, clients, checklist, my-day]
 status: review
 publishedAt: 2026-12-06
 updatedAt: 2026-12-06
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a01, a17]
 templateIds: [client-onboarding]
 promptId: freelance-client-onboarding
@@ -20,7 +20,7 @@ try a full project management tool, spend an afternoon setting up boards and fie
 month later. For one person with a handful of clients, a good checklist and a short list for today usually do the job.
 
 This guide shows a light way to run client work: one reusable onboarding checklist, dates you can see coming, and a
-few minutes of planning each morning. Hey Genda is a personal to-do app. It is not a CRM, an invoicing tool or
+few minutes of planning each morning. Todelora is a personal to-do app. It is not a CRM, an invoicing tool or
 enterprise project management software, and this guide does not pretend otherwise. It helps you remember and finish
 the work; your agreements, invoices and client records stay in the tools you already use for them.
 
@@ -52,7 +52,7 @@ The example result was prepared in advance; yours depends on what you describe. 
 before you save. Describe the kind of project rather than the client: names and anything confidential do not need to
 be in the prompt.
 
-## Set it up in Hey Genda
+## Set it up in Todelora
 
 1. **Describe the project.** Open **Plan for me**, paste and adjust the prompt, and choose **Create my plan**. Nothing
    is generated until you do.
@@ -70,12 +70,12 @@ how often you can use it. Everything else in this guide works without it.
 ## Or start from the template
 
 If your projects look alike, a fixed checklist is quicker than a new suggestion each time. Tick the boxes here to try
-it, then add it to Hey Genda.
+it, then add it to Todelora.
 
 @template
 
-Choose **Add to Hey Genda** to see every task first; nothing is added until you choose **Add as a new list**, and the
-list is private to you. For the next client, add the template again and change the **List name**. Hey Genda tells you
+Choose **Add to Todelora** to see every task first; nothing is added until you choose **Add as a new list**, and the
+list is private to you. For the next client, add the template again and change the **List name**. Todelora tells you
 when you already have a list with that name and adds another copy only when you confirm. One list per client keeps
 each project's tasks together and easy to find.
 
@@ -98,7 +98,7 @@ move tasks between days or add anything to your calendar. My Day and the dates y
 ## Sharing with a client, carefully
 
 Most of a freelancer's checklist is for you alone. Sometimes a client or a collaborator should see progress, for
-example the list of files you still need from them. Hey Genda shares lists you create for that purpose: choose **New
+example the list of files you still need from them. Todelora shares lists you create for that purpose: choose **New
 shared list**, pick how people work on it (**Together**, **Assigned** or **Each on their own**), and use **Invite by
 email**. Each person gets a role, and a **Viewer** can only read. Joining is free, but everyone who joins needs a Hey
 Genda account, and your other lists stay private.

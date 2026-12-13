@@ -1,4 +1,4 @@
-# Hey Genda landing page: static build of both variants (dev, prod), served by unprivileged nginx on :8080.
+# Todelora landing page: static build of both variants (dev, prod), served by unprivileged nginx on :8080.
 #   docker build -t heygenda-landing:local .
 #   docker run --rm -e HEYGENDA_ENVIRONMENT=dev -p 127.0.0.1:8080:8080 heygenda-landing:local   # http://127.0.0.1:8080
 # One image for every environment: prod runs the exact digest that passed in dev; HEYGENDA_ENVIRONMENT picks the variant.

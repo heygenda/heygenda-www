@@ -9,7 +9,7 @@ tags: [my-day, planning, routine, plan-for-me]
 status: review
 publishedAt: 2026-11-29
 updatedAt: 2026-12-05
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a02, a12]
 templateIds: [todays-priorities, morning-routine]
 promptId: realistic-day
@@ -25,7 +25,7 @@ Five minutes is an example, not a promise: some days need two, some need ten. Th
 ## Keep a long list and a short list
 
 Your long list is every list you have: groceries, repairs, birthdays, the book you want to read. Your short list is
-today. Keep both, but look at only the short one during the day. In Hey Genda the short list is **My Day**. It starts
+today. Keep both, but look at only the short one during the day. In Todelora the short list is **My Day**. It starts
 empty every morning, and you choose what goes in it.
 
 ## Choose three to five things
@@ -58,7 +58,7 @@ The example result was prepared in advance; yours depends on what you describe. 
 to do?** It does not decide when you do it, add anything to your calendar or send reminders on its own. You stay in
 charge of the order and the times.
 
-## The five-minute routine in Hey Genda
+## The five-minute routine in Todelora
 
 1. **Describe the day.** Open **Plan for me**, write two or three sentences about today, and choose **Create my plan**.
 2. **Review the suggestion.** Remove what does not belong to today, rename tasks in your own words and add anything it
@@ -73,7 +73,7 @@ day you do not need it, skip steps 1 and 2: the rest of the routine works on its
 
 ## Or start from the template
 
-A short checklist of everyday priorities, ready to add to Hey Genda and adapt. Tick the boxes here to try it.
+A short checklist of everyday priorities, ready to add to Todelora and adapt. Tick the boxes here to try it.
 
 @template
 

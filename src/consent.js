@@ -1,4 +1,4 @@
-// Cookie consent + Google Consent Mode v2 (basic implementation) for the Hey Genda landing page.
+// Cookie consent + Google Consent Mode v2 (basic implementation) for the Todelora landing page.
 //
 // - Every consent signal defaults to "denied" before any Google code exists on the page.
 // - Google Tag Manager (and therefore GA4) is not even requested until the visitor accepts:

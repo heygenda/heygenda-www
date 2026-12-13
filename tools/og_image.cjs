@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, "..");
 const colors = JSON.parse(fs.readFileSync(path.join(root, "design/tokens/colors.json"), "utf8")).color;
 const fonts = JSON.parse(fs.readFileSync(path.join(root, "design/tokens/typography.json"), "utf8")).family.sans;
 const logo = fs.readFileSync(path.join(root, "public/images/heygenda-logo-256.png")).toString("base64");
-const NAME = "Hey Genda";
+const NAME = "Todelora";
 
 const html = `<!doctype html><html><head><style>
   html, body { margin: 0; }

@@ -8,7 +8,7 @@ tags: [home, cleaning]
 status: review
 publishedAt: 2026-11-29
 updatedAt: 2026-11-29
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a06, a01]
 templateIds: [weekend-cleaning, household-chores]
 ---

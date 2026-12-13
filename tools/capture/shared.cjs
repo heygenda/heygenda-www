@@ -1,12 +1,12 @@
-// Real captures of a shared list in the Hey Genda Web app on Dev for the shared-lists feature page (AL1-SPEC-0010 §4.1).
+// Real captures of a shared list in the Todelora Web app on Dev for the shared-lists feature page (AL1-SPEC-0010 §4.1).
 // Two fresh synthetic accounts (example.com, sign-in codes from the Dev Mailpit sink): the owner creates a "Together"
 // list, adds the tasks and invites the second account by email; the second account opens the invitation link from
 // that email, joins and ticks two tasks; the owner's view is then captured in light and dark. No AI, no paid plan:
 // shared lists are free. Never against prod. The runtime config's environment is "prod" for this browser only, so the
-// header shows Hey Genda without the DEV badge (checked).
+// header shows Todelora without the DEV badge (checked).
 //
 //   ssh -N -L 8025:127.0.0.1:8025 deploy@<dev backend>     (Mailpit sink of Dev)
-//   node tools/capture/shared.cjs <outdir> [--base https://app.heygenda.dev]
+//   node tools/capture/shared.cjs <outdir> [--base https://app.todelora.dev]
 //
 // Writes shared-together-{light,dark}.png at 1024×768 CSS px, device scale 2, and <outdir>/shared-run.json.
 const path = require("node:path");
@@ -15,8 +15,8 @@ const { chromium, expect } = require("@playwright/test");
 
 const args = process.argv.slice(2);
 const baseAt = args.indexOf("--base");
-const BASE = baseAt >= 0 ? args.splice(baseAt, 2)[1] : "https://app.heygenda.dev";
-if (/heygenda\.com/.test(BASE)) throw new Error("never against prod");
+const BASE = baseAt >= 0 ? args.splice(baseAt, 2)[1] : "https://app.todelora.dev";
+if (/(?:todelora|heygenda)\.com/.test(BASE)) throw new Error("never against prod");
 const MAILPIT = process.env.MAILPIT_URL || "http://127.0.0.1:8025";
 const [outdir] = args;
 const LIST = "Weekend groceries";
@@ -77,7 +77,7 @@ async function dismissNotes(page) {
     const owner = await account(browser, ownerEmail);
     const page = owner.page;
     await page.goto(BASE + "/todo/myday");
-    await expect(page.getByRole("banner")).toContainText("Hey Genda");
+    await expect(page.getByRole("banner")).toContainText("Todelora");
     await expect(page.getByRole("banner").getByText("DEV", { exact: true })).toHaveCount(0);
     await expect(page.locator("html")).toHaveAttribute("data-background", "on"); // the mountain picture (default)
     await dismissNotes(page);

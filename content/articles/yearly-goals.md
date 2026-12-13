@@ -8,7 +8,7 @@ tags: [goals, habits, planning, repeating]
 status: review
 publishedAt: 2026-12-05
 updatedAt: 2026-12-05
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a01, a12]
 templateIds: [learn-a-language]
 promptId: yearly-goals-2027
@@ -50,13 +50,13 @@ A milestone tells you where to be. A weekly action tells you what to do this wee
 These are the tasks that belong in your to-do list. They are small enough to do on a busy day and specific enough that
 you know when they are done.
 
-## Set them up in Hey Genda
+## Set them up in Todelora
 
 1. **Draft the plan.** Copy the prompt above, change the goals to yours, and open **Plan for me**. Choose **Create my
    plan**, then read the suggestion carefully: remove anything unrealistic, rename tasks in your own words and save it
    as a list. Plan for me needs a signed-in account with a plan that includes it, and it does nothing until you ask.
 2. **Or start from a template.** The [Learn a language](/templates/learn-a-language/) template is a ready-made start for
-   the language goal; choose **Add to Hey Genda** and confirm.
+   the language goal; choose **Add to Todelora** and confirm.
 3. **Make the weekly actions repeat.** Give a task a due date and a repeat, for example every week. When you complete
    it, the next one appears with the next date, so the habit keeps coming back without you adding it again.
 4. **Use My Day.** Each morning, pick the one or two goal tasks that fit today and add them to My Day.

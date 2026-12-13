@@ -8,7 +8,7 @@ tags: [travel, packing]
 status: review
 publishedAt: 2026-11-29
 updatedAt: 2026-11-29
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a04, a10]
 templateIds: [packing-list, summer-vacation]
 ---

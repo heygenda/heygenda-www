@@ -376,11 +376,11 @@ for (const theme of THEMES) {
       const header = page.locator(".site-header");
       await expect(header.locator("img, svg image, picture")).toHaveCount(0);
       const brand = header.locator("a.brand");
-      await expect(brand).toHaveAccessibleName("Hey Genda home");
-      await expect(brand).toHaveText("Hey Genda");
+      await expect(brand).toHaveAccessibleName("Todelora home");
+      await expect(brand).toHaveText("Todelora");
       await expect(brand.locator("> span")).toHaveCount(2);
-      await expect(brand.locator(".brand-hey")).toHaveCSS("color", WORDMARK_COLORS[theme].hey);
-      await expect(brand.locator(".brand-genda")).toHaveCSS("color", WORDMARK_COLORS[theme].genda);
+      await expect(brand.locator(".brand-tode")).toHaveCSS("color", WORDMARK_COLORS[theme].hey);
+      await expect(brand.locator(".brand-lora")).toHaveCSS("color", WORDMARK_COLORS[theme].genda);
       await expect(brand).toHaveCSS("font-style", "normal");
       await expect(brand).toHaveCSS("font-weight", "600");
       const h = (await header.boundingBox())!;

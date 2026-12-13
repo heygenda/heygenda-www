@@ -9,7 +9,7 @@ tags: [travel, vacation, planning, sharing]
 status: review
 publishedAt: 2026-11-29
 updatedAt: 2026-12-05
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a10, a05]
 templateIds: [summer-vacation, packing-list]
 promptId: family-holiday-italy
@@ -62,7 +62,7 @@ change the destination, length and who is travelling, and open it in **Plan for 
 The example result was prepared in advance; your own result depends on your description. Plan for me does not check
 prices, availability, bookings or travel requirements. Treat every travel task as something to verify yourself.
 
-## Set it up in Hey Genda
+## Set it up in Todelora
 
 1. **Create the plan.** In **Plan for me**, edit the description and choose **Create my plan**. Read the preview,
    remove what does not apply, rename tasks in your own words, and save it as a new list, for example "Italy, July".
@@ -76,7 +76,7 @@ without it.
 
 ## Or start from the template
 
-The summer vacation checklist has the main steps; tick the boxes to try it here, or add it to Hey Genda as a new list.
+The summer vacation checklist has the main steps; tick the boxes to try it here, or add it to Todelora as a new list.
 The [Packing list](/templates/packing-list/) template covers what people forget most.
 
 @template
@@ -87,7 +87,7 @@ Trips are planned by more than one person, so share the work rather than forward
 
 1. Choose **New shared list** and pick the **Assigned** mode. Each task can be assigned to one person, who ticks it off,
    so "book the airport transfer" has a name next to it.
-2. **Invite** your travel companions by email. Everyone who joins needs a free Hey Genda account, and only this list is
+2. **Invite** your travel companions by email. Everyone who joins needs a free Todelora account, and only this list is
    shared; your other lists stay private.
 3. Use **comments** on a task for the details that belong with it, such as which train you agreed on.
 

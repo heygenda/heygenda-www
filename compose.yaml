@@ -1,4 +1,4 @@
-# Hey Genda landing on a deployed host (heygenda-infra deploys this file from the release commit, checked by SHA-256).
+# Todelora landing on a deployed host (heygenda-infra deploys this file from the release commit, checked by SHA-256).
 # The edge (Cloudflare Tunnel connector on the host) reaches it on 127.0.0.1:8080.
 #   HEYGENDA_LANDING_IMAGE=ghcr.io/<owner>/heygenda-landing@sha256:... HEYGENDA_ENVIRONMENT=dev docker compose up -d
 name: heygenda-landing

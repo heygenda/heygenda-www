@@ -36,7 +36,7 @@ jobs:
         run: python -I tools/resources_check.py --stale
       - name: Build (dev and prod variants)
         run: python -I build.py --out dist
-      # Hey Genda rename (AL1-SPEC-0017 §21.1): source and both built variants carry no unauthorised legacy names.
+      # Todelora rename (AL1-SPEC-0017 §21.1): source and both built variants carry no unauthorised legacy names.
       - name: Legacy-branding scan (source, dist/dev, dist/prod)
         run: |
           python -I scripts/legacy_brand_scan.py --self-test
@@ -151,8 +151,8 @@ jobs:
           test "$(curl -fsS http://127.0.0.1:8080/healthz)" = "ok"
           curl -fsS http://127.0.0.1:8080/ | grep -q 'Your everyday tasks,'
           curl -fsS http://127.0.0.1:8080/ | grep -q 'data-theme-choice="dark"'
-          curl -fsS http://127.0.0.1:8080/ | grep -q '<link rel="canonical" href="https://heygenda.com/">'
-          curl -fsS http://127.0.0.1:8081/ | grep -q '<link rel="canonical" href="https://heygenda.dev/">'
+          curl -fsS http://127.0.0.1:8080/ | grep -q '<link rel="canonical" href="https://todelora.com/">'
+          curl -fsS http://127.0.0.1:8081/ | grep -q '<link rel="canonical" href="https://todelora.dev/">'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/missing)" = 404
           prod="$(curl -fsSI http://127.0.0.1:8080/)"; dev="$(curl -fsSI http://127.0.0.1:8081/)"
           echo "$prod" | grep -qi '^content-security-policy:.*script-src .self. https://\*\.googletagmanager\.com'

@@ -8,7 +8,7 @@ tags: [plan-for-me, ai]
 status: review
 publishedAt: 2026-11-29
 updatedAt: 2026-11-29
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a01, a04]
 templateIds: [summer-vacation, weekly-meal-plan]
 ---
@@ -28,7 +28,7 @@ camping trip", "get ready to move flat": it can turn a goal into a first draft o
 - It can be generic, or miss something important to you.
 - It can simply be wrong. Treat the result as a draft, not an answer.
 
-## How Plan for me works in Hey Genda
+## How Plan for me works in Todelora
 
 You describe your goal and optionally a time frame. Plan for me suggests a list, and you see it as a preview: rename,
 reorder, remove or add tasks. **Nothing is saved until you choose Save.** Then the tasks are ordinary tasks in your

@@ -2,13 +2,13 @@
 id: a09
 slug: family-shopping-list
 title: Running a family shopping list
-description: How households can keep one shopping list going, and what shared lists in Hey Genda will add.
+description: How households can keep one shopping list going, and what shared lists in Todelora will add.
 category: home
 tags: [family, shopping, sharing]
 status: review
 publishedAt: 2026-11-29
 updatedAt: 2026-12-05
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a03, a06]
 templateIds: [weekly-groceries, shared-errands]
 ---
@@ -35,7 +35,7 @@ left unticked waits for the next trip.
 
 Once a week, choose dinners together and add the ingredients. Children who chose a meal are more likely to eat it.
 
-## Share it in Hey Genda
+## Share it in Todelora
 
 Choose **New shared list** in the **Together** mode for the family shopping list: everyone adds to and ticks off the
 same list, one tick for everybody, so nothing is bought twice. For errands that need an owner, the **Assigned** mode

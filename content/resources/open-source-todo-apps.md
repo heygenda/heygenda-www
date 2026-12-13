@@ -78,7 +78,7 @@ Microsoft To Do? See our [Microsoft To Do alternatives](/microsoft-to-do-alterna
 
 ## Prefer not to run a server?
 
-Hey Genda, our own app, is not open source. It is an alternative for people who want local, offline use without
+Todelora, our own app, is not open source. It is an alternative for people who want local, offline use without
 maintaining any infrastructure: it works without an account on your device, and a free account adds shared lists.
 
 @heygenda
@@ -95,9 +95,9 @@ your own server has its own costs.
 Yes: Super Productivity, Tasks.org, Planify and Taskwarrior work locally. Vikunja, Nextcloud Tasks and Donetick need a
 server, either your own or a hosted one.
 
-### Is Hey Genda open source?
+### Is Todelora open source?
 
-No. Hey Genda is shown on this page only as a non-open-source alternative, clearly labelled.
+No. Todelora is shown on this page only as a non-open-source alternative, clearly labelled.
 
 ## Related guides
 

@@ -133,7 +133,7 @@ def load_tools(path: Path | None = None) -> dict:
             if not t.get("publisher") or not t.get("disclosure"):
                 raise ContentError(f"{where}: the publisher's own product needs publisher: true and a disclosure")
             if "open source" in t.get("license", "").lower() and "not open source" not in t["license"].lower():
-                raise ContentError(f"{where}: Hey Genda is not described as open source")
+                raise ContentError(f"{where}: Todelora is not described as open source")
         elif t.get("publisher"):
             raise ContentError(f"{where}: only the publisher's own product may set publisher")
         if t["category"] == "open-source" or t.get("repository"):
@@ -331,7 +331,7 @@ def profile(t: dict, page: dict, heading: str = "h3") -> str:
     if t.get("setup"):
         facts.append(("Setup", esc(t["setup"])))
     dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
-    links = [_ext(t["url"], "Official site" if not t.get("publisher") else "Hey Genda home", t["id"], "profile", page["id"])]
+    links = [_ext(t["url"], "Official site" if not t.get("publisher") else "Todelora home", t["id"], "profile", page["id"])]
     if t.get("repository"):
         links.append(_ext(t["repository"], "Source code", t["id"], "profile", page["id"]))
     if t.get("release", {}).get("url") and t["release"]["url"] not in (t["url"], t.get("repository")):
@@ -366,7 +366,7 @@ def retirement_facts(records: dict) -> str:
     return (f'<div class="fact-box card"><ul>{items}</ul><p class="fine-print">Source: '
             f'<a href="{esc(f["source"])}" rel="noopener">{esc(f["sourceTitle"])}<span class="visually-hidden"> (external site)</span></a>, '
             f'last checked <time datetime="{esc(f["lastVerified"])}">{human_date(_dt.date.fromisoformat(f["lastVerified"]))}</time>. '
-            'Hey Genda is not affiliated with or endorsed by Microsoft.</p></div>')
+            'Todelora is not affiliated with or endorsed by Microsoft.</p></div>')
 
 
 def excluded(page: dict, records: dict) -> str:
@@ -389,7 +389,7 @@ def sources(page: dict, records: dict) -> str:
             if s in seen:
                 continue
             seen.add(s)
-            label = s if s.startswith("https://") else "heygenda.com" + s
+            label = s if s.startswith("https://") else "todelora.com" + s
             rel = ' rel="noopener"' if s.startswith("https://") else ""
             lis.append(f'<li>{esc(t["name"])}: <a href="{esc(s)}"{rel}>{esc(label)}</a> · checked '
                        f'{human_date(_dt.date.fromisoformat(t["lastVerified"]))}</li>')

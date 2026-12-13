@@ -9,7 +9,7 @@ tags: [study, exams, revision, planning]
 status: review
 publishedAt: 2026-11-29
 updatedAt: 2026-12-05
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a19, a17]
 templateIds: [exam-preparation]
 promptId: exam-revision-four-weeks
@@ -62,7 +62,7 @@ it in **Plan for me**.
 The example result was prepared in advance; yours depends on your description. Plan for me suggests a list of tasks,
 but it does not know your syllabus. Check every task against what your exam actually covers before you save.
 
-## Set it up in Hey Genda
+## Set it up in Todelora
 
 1. **Create the plan.** In **Plan for me**, choose **Create my plan**, read the preview, add the topics it missed and
    remove the ones your exam does not cover. Save it as a list, for example "Maths and history exams".
@@ -77,7 +77,7 @@ Plan for me needs a signed-in account with a plan that includes it. Without it, 
 
 ## Or start from the template
 
-The exam preparation checklist has the main steps for any exam. Tick the boxes here to try it, or add it to Hey Genda
+The exam preparation checklist has the main steps for any exam. Tick the boxes here to try it, or add it to Todelora
 as a new list and give each task a date.
 
 @template
@@ -98,7 +98,7 @@ a plan.
 
 If you revise with a friend or a study group, a **New shared list** in the **Each on their own** mode gives everyone
 the same topics with their own progress, so one person's ticks never mark another's work as done. Everyone who joins
-needs a free Hey Genda account, and only that list is shared.
+needs a free Todelora account, and only that list is shared.
 
 ## The day before the exam
 

@@ -4,10 +4,10 @@
 // generation; nothing is retried automatically, so the AI spend stays at one call per prompt. Light and dark are the
 // same state: the theme follows the system color scheme, switched between the two captures. Never against prod.
 // The pictures show the product as customers get it: the runtime config's environment is "prod" for this browser only
-// (the same build serves Hey Genda prod; the API stays Dev's), so the header carries no DEV badge, which is checked.
+// (the same build serves Todelora prod; the API stays Dev's), so the header carries no DEV badge, which is checked.
 //
 //   ssh -L 8025:127.0.0.1:8025 deploy@<dev backend>     (Mailpit sink of Dev)
-//   GRANT_COMMAND='ssh … plan grant -tenant {tenant} …' node tools/capture/plan.cjs <outdir> <promptId>[:<templateId>] ... [--base https://app.heygenda.dev]
+//   GRANT_COMMAND='ssh … plan grant -tenant {tenant} …' node tools/capture/plan.cjs <outdir> <promptId>[:<templateId>] ... [--base https://app.todelora.dev]
 //
 // Writes plan-<promptId>-{prompt,result,list}-{light,dark}.png and template-<templateId>-{light,dark}.png at
 // 1024×768 CSS px, device scale 2, and <outdir>/run.json (accounts are synthetic; generate calls counted per prompt).
@@ -18,8 +18,8 @@ const { chromium, expect } = require("@playwright/test");
 
 const args = process.argv.slice(2);
 const baseAt = args.indexOf("--base");
-const BASE = baseAt >= 0 ? args.splice(baseAt, 2)[1] : "https://app.heygenda.dev";
-if (/heygenda\.com/.test(BASE)) throw new Error("never against prod");
+const BASE = baseAt >= 0 ? args.splice(baseAt, 2)[1] : "https://app.todelora.dev";
+if (/(?:todelora|heygenda)\.com/.test(BASE)) throw new Error("never against prod");
 const MAILPIT = process.env.MAILPIT_URL || "http://127.0.0.1:8025";
 // ssh deploy@<dev backend> sudo docker compose --project-directory <backend directory on the host> exec -T api /api plan grant
 //   -tenant {tenant} -plan personal -reason dev-screenshots -days 1
@@ -112,7 +112,7 @@ async function dismissNotes(page) {
       await expect(page.getByRole("heading", { name: "My Day" })).toBeVisible();
       await expect(page.locator("html")).toHaveAttribute("data-background", "on"); // the mountain picture (default)
       await expect(page.getByRole("link", { name: /^Synced$/ })).toBeVisible({ timeout: 30000 });
-      await expect(page.getByRole("banner")).toContainText("Hey Genda");
+      await expect(page.getByRole("banner")).toContainText("Todelora");
       await expect(page.getByRole("banner").getByText("DEV", { exact: true })).toHaveCount(0);
       await dismissNotes(page);
 

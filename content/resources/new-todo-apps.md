@@ -41,7 +41,7 @@ page with guesses.
 
 ## The apps in detail
 
-Hey Genda is our own app; it is described with the same fields as the others and labelled as ours.
+Todelora is our own app; it is described with the same fields as the others and labelled as ours.
 
 @heygenda
 
@@ -57,12 +57,12 @@ These may be good apps; we simply could not show, from their official pages, tha
 ## Maturity, privacy and your data
 
 **Availability.** Check whether the platform you need is released, in testing or only planned. Soonlane's phone apps
-and Hey Genda's apps are test versions; Donetick is before version 1.0.
+and Todelora's apps are test versions; Donetick is before version 1.0.
 
-**Pricing.** Young apps change prices more often. Soonlane announces a paid plan without a price yet; Hey Genda's paid
+**Pricing.** Young apps change prices more often. Soonlane announces a paid plan without a price yet; Todelora's paid
 plans are planned and cannot be bought yet.
 
-**Data portability.** Before you commit, find out how to get your tasks out again. Hey Genda exports JSON, CSV or
+**Data portability.** Before you commit, find out how to get your tasks out again. Todelora exports JSON, CSV or
 iCalendar from the Windows app; the export options of the other apps are not stated on their pages.
 
 **Continuity.** Open-source apps that you can host yourself, like Soonlane and Donetick, keep working on your own
@@ -86,14 +86,14 @@ are comfortable with some change. Either way, keep a backup of your lists.
 
 ## Questions and answers
 
-### Why is Hey Genda on this list?
+### Why is Todelora on this list?
 
-Hey Genda is our own app and is in test versions, published since November 2026, so it meets the same rule as the
+Todelora is our own app and is in test versions, published since November 2026, so it meets the same rule as the
 others. It is labelled as ours wherever it appears.
 
 ### Are these apps in beta?
 
-Partly. Soonlane's Web and Mac apps are released and its phone apps are in testing. Hey Genda is available only as
+Partly. Soonlane's Web and Mac apps are released and its phone apps are in testing. Todelora is available only as
 test versions. Donetick's apps are in the app stores, while the project is still before version 1.0.
 
 ### Why are so few apps listed?

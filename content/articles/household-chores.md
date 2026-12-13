@@ -9,7 +9,7 @@ tags: [family, chores, sharing, repeating]
 status: review
 publishedAt: 2026-11-29
 updatedAt: 2026-12-05
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a09, a11]
 templateIds: [household-chores, weekend-cleaning]
 promptId: family-household-week
@@ -30,7 +30,7 @@ The first decision is the most useful one: not everything belongs in a shared li
 - **Shared:** the weekly chores, the groceries, appointments that affect everyone, and preparing for the week.
 - **Private:** your own work tasks, presents you are planning, anything that is only yours.
 
-Keep a few shared lists for the household and your own personal lists next to them. In Hey Genda, sharing is per list:
+Keep a few shared lists for the household and your own personal lists next to them. In Todelora, sharing is per list:
 inviting someone to the chores list shows them that list and nothing else.
 
 ## Write down the recurring work
@@ -61,7 +61,7 @@ for me**.
 The example result was prepared in advance; yours depends on what you describe. Plan for me suggests tasks only: it
 does not assign them to anyone or set up repeats for you, and you review everything before it is saved.
 
-## Set it up in Hey Genda
+## Set it up in Todelora
 
 1. **Draft the list.** In **Plan for me**, choose **Create my plan**, edit the preview and save it as a list. It is
    private to you at first, which gives you time to tidy it up.
@@ -97,7 +97,7 @@ lost Saturday, and My Day starts fresh every morning.
 
 ## Or start from a template
 
-The household chores checklist has the weekly basics; tick the boxes to try it, or add it to Hey Genda as a new list
+The household chores checklist has the weekly basics; tick the boxes to try it, or add it to Todelora as a new list
 and share it afterwards. For a bigger clean, the [Weekend cleaning](/templates/weekend-cleaning/) template splits it
 into rooms.
 
@@ -105,9 +105,9 @@ into rooms.
 
 ## What it costs
 
-Creating and joining shared lists, assigning tasks and seeing progress work with a free Hey Genda account, and
+Creating and joining shared lists, assigning tasks and seeing progress work with a free Todelora account, and
 everyone who joins needs one. Plan for me is part of the paid plans; see [pricing](/pricing/) for what each plan
-includes. Without an account, Hey Genda works on your device, but you cannot share a list.
+includes. Without an account, Todelora works on your device, but you cannot share a list.
 
 ## Keep it light
 

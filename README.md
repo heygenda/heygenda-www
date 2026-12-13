@@ -1,10 +1,10 @@
-<p align="center"><img src="public/images/heygenda-logo-256.png" alt="Hey Genda logo" width="96"></p>
+<p align="center"><img src="public/images/heygenda-logo-256.png" alt="Todelora logo" width="96"></p>
 
-# Hey Genda landing page
+# Todelora landing page
 
 [![ci](https://github.com/todelora/www/actions/workflows/ci.yml/badge.svg)](https://github.com/todelora/www/actions/workflows/ci.yml)
 
-The public website for **heygenda.com**: a personal to-do app first; Mail, Calendar, Notes and Contacts are secondary extras of the Windows app; paid plans add sync, files on tasks and Plan for me. Light, dark and system themes; colors come only from the pinned Hey Genda design system (`design/`). It is a static site built by a small standard-library Python script and served by unprivileged nginx in its own container. One image contains a `dev` and a `prod` variant; [heygenda-infra](https://github.com/todelora/infra) deploys it on its own landing server per environment (alondra1.dev, heygenda.com) behind Cloudflare.
+The public website for **todelora.com**: a personal to-do app first; Mail, Calendar, Notes and Contacts are secondary extras of the Windows app; paid plans add sync, files on tasks and Plan for me. Light, dark and system themes; colors come only from the pinned Todelora design system (`design/`). It is a static site built by a small standard-library Python script and served by unprivileged nginx in its own container. One image contains a `dev` and a `prod` variant; [heygenda-infra](https://github.com/todelora/infra) deploys it on its own landing server per environment (alondra1.dev, heygenda.com) behind Cloudflare.
 
 | Mobile (375 px) | Desktop (1440 px) |
 | --- | --- |
@@ -80,7 +80,7 @@ Everything is in `config/site.json` and reviewed in pull requests; nothing here 
 
 | Setting | Effect |
 | --- | --- |
-| `environments.<env>.siteUrl` | Canonical URL, Open Graph URLs, sitemap (`https://heygenda.dev`, `https://heygenda.com`). The dev variant must use a dev hostname; the prod variant may not name one. |
+| `environments.<env>.siteUrl` | Canonical URL, Open Graph URLs, sitemap (`https://todelora.dev`, `https://todelora.com`). The dev variant must use a dev hostname; the prod variant may not name one. |
 | `environments.<env>.links` | `login`/`register`: the one **Sign in** control and **Start for free** (dev: the Web app's `/auth` page; prod: the backend account page until the prod Web app exists); `account`: account management for the dev notes (backend account page); the footer links Privacy, Terms, Contact (empty = the site's own `/privacy/`, `/terms/`, `/contact/` pages; an `https://` URL overrides). |
 | `config/legal.json` | The one record of public operator details (Internal Sea B.V., KVK, VAT, telephone, the four email roles) for the Legal notice, Privacy, Terms, Cookie and Contact pages (`src/legal/*.html`) and the footer. While a `[PLACEHOLDER]` remains, the prod variant publishes neither the pages nor Google Analytics, `python build.py --release-gate` fails, and dev shows them as drafts. |
 | `environments.<env>.noindex` | dev: `noindex` meta tag, `robots.txt` with `Disallow: /`, no sitemap, and `X-Robots-Tag` from nginx. |
@@ -145,7 +145,7 @@ release with the owner's word, D-024):
 3. **Variables → GA4 measurement ID**: check that it is `G-QG9TP5LFYK` (set in `config/analytics-events.json`,
    owner, 2026-12-09) → **Save**.
 4. **Admin → Container settings → Enable consent overview** → **Save**.
-5. **Preview** on `https://heygenda.com/`: before Accept, consent is *denied* and no tag fires; after Accept the Google
+5. **Preview** on `https://todelora.com/`: before Accept, consent is *denied* and no tag fires; after Accept the Google
    tag and the page's events fire with `analytics_storage: granted`. Then **Submit → Publish**.
 6. GA4: **Admin → Events → Mark as key event** for `download_acquisition_clicked` and `auth_started` (they appear after
    the first ones arrive).

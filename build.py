@@ -1,4 +1,4 @@
-"""Build the Hey Genda public website into static folders, one per environment.
+"""Build the Todelora public website into static folders, one per environment.
 
 Standard library only. Content data: config/site.json (plans, platforms, links, per-environment overlays),
 config/use-cases.json, config/templates.json, config/features.json (availability manifest), config/screenshots.json,
@@ -46,11 +46,11 @@ LEGAL_DIR = ROOT / "src" / "legal"
 # slug -> (page title, meta description). Each is built to /<slug>/index.html from src/legal/<slug>.html.
 # Routes and contents follow AL1-SPEC-0023 §11.2; existing URLs (/privacy/, /terms/, /contact/) are kept.
 LEGAL_PAGES = {
-    "legal": ("Legal notice", "Who operates Hey Genda: Internal Sea B.V., its address, registration and contact details."),
-    "privacy": ("Privacy policy", "What personal data Hey Genda processes, why, where, for how long, and your rights."),
-    "terms": ("Terms of service", "The terms for using the Hey Genda apps, website and cloud, and for paid plans."),
-    "cookies": ("Cookie policy", "Which cookies and similar technologies the Hey Genda website and Web app use, and your choices."),
-    "contact": ("Contact", "How to reach Hey Genda support, business enquiries and the privacy contact."),
+    "legal": ("Legal notice", "Who operates Todelora: Internal Sea B.V., its address, registration and contact details."),
+    "privacy": ("Privacy policy", "What personal data Todelora processes, why, where, for how long, and your rights."),
+    "terms": ("Terms of service", "The terms for using the Todelora apps, website and cloud, and for paid plans."),
+    "cookies": ("Cookie policy", "Which cookies and similar technologies the Todelora website and Web app use, and your choices."),
+    "contact": ("Contact", "How to reach Todelora support, business enquiries and the privacy contact."),
 }
 # One version-controlled record of the public operator details (§11.6). A value with a [PLACEHOLDER] keeps the prod
 # variant from publishing the legal pages and analytics, and fails the release gate (python build.py --release-gate).
@@ -158,7 +158,7 @@ def load_config(path: Path = CONFIG, env: dict[str, str] | None = None, environm
         if env.get(var) is not None and env.get(var) != "":
             config["links"][key] = env[var].strip()
     # Google Tag Manager (and with it Google Analytics) is a production-only switch: environments.prod.gtmId. Dev
-    # (alondra1.dev, heygenda.dev), local builds and any noindex variant never carry it, whatever the environment
+    # (todelora.dev; formerly heygenda.dev, alondra1.dev), local builds and any noindex variant never carry it, whatever the environment
     # variables say; a container id configured for another environment is refused rather than ignored.
     if gtm_default and environment != "prod":
         raise ConfigError(f"environments.{environment}.gtmId: Google Tag Manager is for the prod variant only")
@@ -231,7 +231,7 @@ SHOT_FIELDS = ("files", "webp", "width", "height", "sha256", "wallpaper", "wallp
                "source", "command", "viewport")
 
 
-# Product pictures show the product as customers get it (AL1-SPEC-0017): "Hey Genda", never the former name or a
+# Product pictures show the product as customers get it (AL1-SPEC-0017): "Todelora", never the former name or a
 # development build's DEV badge. A capture recorded before the rename, from a former host or build name, or from a
 # development flavor or environment is refused, so stale pictures fail the build instead of reaching the website.
 REBRAND_DATE = "2026-12-05"
@@ -243,12 +243,12 @@ def check_current_brand(where: str, entry: dict) -> None:
     """Refuses a capture made before the rename or from a pre-rename or development build (see REBRAND_DATE)."""
     captured = str(entry.get("captured", ""))
     if captured < REBRAND_DATE:
-        raise ConfigError(f"{where}: captured {captured or '?'} is before the rename to Hey Genda ({REBRAND_DATE}); "
+        raise ConfigError(f"{where}: captured {captured or '?'} is before the rename to Todelora ({REBRAND_DATE}); "
                           "recapture it from a current build")
     found = PRE_REBRAND_SOURCE.search(f"{entry.get('source', '')} {entry.get('command', '')}")
     if found:
         raise ConfigError(f"{where}: source names {found.group(0)!r} (a former name or a development build with the "
-                          "DEV badge); recapture it as customers see Hey Genda")
+                          "DEV badge); recapture it as customers see Todelora")
 
 
 def design_tokens() -> dict:
@@ -396,19 +396,19 @@ def validate(config: dict) -> None:
             raise ConfigError("demo.path must be a plain path segment (no scheme, host or query: never an open redirect)")
         if environment != "local" and not config.get("webAppUrl", "").startswith("https://"):
             raise ConfigError("demo.enabled needs an https webAppUrl for the environment")
-    if environment == "dev" and not config["siteUrl"].endswith("heygenda.dev"):
+    if environment == "dev" and not config["siteUrl"].endswith("todelora.dev"):
         raise ConfigError("the dev variant must use a dev hostname")
 
     def is_dev_name(value: str) -> bool:
-        return any(n in value for n in ("heygenda.dev", "alondra1.dev", "dev.heygenda.com"))  # dev zone, former dev names
+        return any(n in value for n in ("todelora.dev", "heygenda.dev", "alondra1.dev", "dev.heygenda.com"))  # dev zone, former dev names
 
     if environment == "prod" and (
             is_dev_name(config["siteUrl"]) or is_dev_name(config.get("webAppUrl", ""))
             or any(is_dev_name(value) for value in config["links"].values())):
         raise ConfigError("the prod variant must not contain a dev hostname")
     visits = config.get("visitsUrl", "")
-    if visits and not re.fullmatch(r"https://api\.heygenda\.(dev|com)/v1/web/visits", visits):
-        raise ConfigError(f"visitsUrl must be the API's /v1/web/visits on heygenda.dev or heygenda.com, got {visits!r}")
+    if visits and not re.fullmatch(r"https://api\.todelora\.(dev|com)/v1/web/visits", visits):
+        raise ConfigError(f"visitsUrl must be the API's /v1/web/visits on todelora.dev or todelora.com, got {visits!r}")
     if environment == "prod" and is_dev_name(visits):
         raise ConfigError("the prod variant must not count visits on a dev API")
     if config.get("gtmId") and not re.fullmatch(r"GTM-[A-Z0-9]{4,12}", config["gtmId"]):
@@ -665,7 +665,7 @@ def hero_shot(config: dict) -> str:
     if "android-myday" not in config["screenshots"]:
         return ""
     return (f'<figure class="device" data-shot="android-myday">{shot_pair(config, "android-myday", SHOT_SIZES["android"])}'
-            f'<figcaption class="visually-hidden">The Hey Genda Android app, My Day (test version)</figcaption></figure>')
+            f'<figcaption class="visually-hidden">The Todelora Android app, My Day (test version)</figcaption></figure>')
 
 
 def _srcset(files: dict) -> str:
@@ -767,15 +767,15 @@ FEATURE_ROWS = (
      "My Day is your list for today and starts fresh every morning. Planned, Upcoming and Overdue keep everything with "
      "a date in view.",
      ["My Day, Planned, Upcoming and Overdue", "Due dates, times and repeating tasks", "Reminders on your devices"],
-     "Hey Genda on the Web (test version), My Day."),
+     "Todelora on the Web (test version), My Day."),
     ("windows-lists", "A list for every part of life",
      "Groceries, trips, the household: lists with emoji and colors, grouped the way you think, with steps for bigger jobs.",
      ["Lists and groups", "Steps with progress", "Tags across lists", "Files on tasks (Personal and Friends & Family)"],
-     "Hey Genda for Windows (test version), a list."),
+     "Todelora for Windows (test version), a list."),
     ("android-lists", "Your lists in your pocket",
      "The same lists on your phone: tick things off in the shop, add an idea on the way, check what is due.",
      ["Quick add from My Day", "Important tasks marked with a star", "Works offline"],
-     "Hey Genda for Android (test version), a list."),
+     "Todelora for Android (test version), a list."),
 )
 
 
@@ -1066,7 +1066,7 @@ def accordion(items: list[tuple[str, str]], prefix: str) -> str:
     return f'<div class="accordion" data-accordion>{"".join(out)}</div>'
 
 
-FAQ_HOME = ("Do I need an account?", "Does Hey Genda work offline?", "What do the plans cost?", "What is Plan for me?",
+FAQ_HOME = ("Do I need an account?", "Does Todelora work offline?", "What do the plans cost?", "What is Plan for me?",
             "Can I share lists?", "Which devices can I use?")
 
 
@@ -1099,7 +1099,7 @@ def footer_groups(config: dict) -> str:
                ("/demo/", "Try the demo"), ("/whats-new/", "What's new")]
     resources = [("/articles/", "Articles"), ("/templates/", "Task templates"), ("/getting-started/", "Getting started"),
                  ("/docs/", "Documentation"), ("/faq/", "FAQ")] + [(f"/{slug}/", label) for slug, label in RESOURCE_NAV]
-    company = [("/about/", "About Hey Genda")]
+    company = [("/about/", "About Todelora")]
     if links["contact"]:
         company.append((links["contact"], "Contact"))
     company.append(("/feedback/", "Feedback"))
@@ -1135,7 +1135,7 @@ def chrome(config: dict, page: str, year: int) -> dict[str, str]:
     current = {k: (' aria-current="page"' if page == k else "") for k in ("features", "pricing", "downloads")}
     values = {
         "BRAND_HREF": "#top" if home else "/",
-        "BRAND_FOOTER_LABEL": "Hey Genda, back to top" if home else "Hey Genda home",
+        "BRAND_FOOTER_LABEL": "Todelora, back to top" if home else "Todelora home",
         "CURRENT_FEATURES": current["features"],
         "CURRENT_PRICING": current["pricing"],
         "CURRENT_DOWNLOADS": current["downloads"],
@@ -1147,7 +1147,7 @@ def chrome(config: dict, page: str, year: int) -> dict[str, str]:
         "COOKIE_SETTINGS": cookie_settings(config),
         "ENV_NOTE": env_note(config),
         "YEAR": str(year),
-        "COPYRIGHT_OWNER": f'{esc(config["operatorName"])} · Hey Genda' if config.get("operatorName") else "Hey Genda",
+        "COPYRIGHT_OWNER": f'{esc(config["operatorName"])} · Todelora' if config.get("operatorName") else "Todelora",
         "ICON_MENU": icon("menu"),
         "ICON_CLOSE": icon("close"),
     }
@@ -1293,7 +1293,7 @@ def shell(config: dict, assets: dict, year: int, *, path: str, title: str, descr
     ld_html = "".join('<script type="application/ld+json">' + json_ld_text(x) + "</script>" for x in ld)
     values = page_values(config, assets, year, page)
     values.update({
-        "TITLE": esc(f"{title} | Hey Genda" if suffix else title), "OG_TITLE": esc(title), "DESCRIPTION": esc(description),
+        "TITLE": esc(f"{title} | Todelora" if suffix else title), "OG_TITLE": esc(title), "DESCRIPTION": esc(description),
         "PATH": esc(path), "OG_TYPE": og_type, "JSON_LD": ld_html, "BREADCRUMBS": breadcrumbs(trail),
         "BODY": body, "PAGE_ID": esc(page), "PAGE_CLASS": esc(("page " + page_class).strip()),
     })
@@ -1319,7 +1319,7 @@ def toc(headings: list[tuple[int, str, str]]) -> str:
 # ---------------------------------------------------------------------------------------------------------------
 
 def check_publisher_prices(records: dict) -> None:
-    """The comparison pages describe Hey Genda's own paid plan: its price must be the billing catalog's (D-026)."""
+    """The comparison pages describe Todelora's own paid plan: its price must be the billing catalog's (D-026)."""
     names = {"Personal (planned)": "personal", "Friends & Family (planned)": "family"}
     for tool in records["tools"].values():
         if not tool.get("publisher"):
@@ -1423,7 +1423,7 @@ def render_downloads(config: dict, assets: dict, year: int) -> str:
     planned = ('<ul class="platform-planned"><li><span class="platform-icon">' + icon("laptop", "icon", 20) +
                '</span><span><strong>Mac</strong> In development. No download yet.</span></li><li><span class="platform-icon">'
                + icon("phone", "icon", 20) + '</span><span><strong>iPhone</strong> In development. No download yet.</span></li></ul>')
-    body = f"""{page_head("Downloads", "Your plans. On every device.", "Choose how you want to use Hey Genda.")}
+    body = f"""{page_head("Downloads", "Your plans. On every device.", "Choose how you want to use Todelora.")}
     <section class="section section--flush" aria-label="Platforms">
       <div class="container">
         {warning}
@@ -1434,14 +1434,14 @@ def render_downloads(config: dict, assets: dict, year: int) -> str:
         <p class="fine-print">{icon("lock", "icon icon--sm", 18)} Each device keeps its own tasks. Sync between devices is part of the paid plans.</p>
       </div>
     </section>"""
-    return shell(config, assets, year, path="/downloads/", title="Download Hey Genda for Windows and Android",
-                 description="Get Hey Genda for Windows and Android, or open it in your browser.", body=body,
+    return shell(config, assets, year, path="/downloads/", title="Download Todelora for Windows and Android",
+                 description="Get Todelora for Windows and Android, or open it in your browser.", body=body,
                  page="downloads", trail=[("Home", "/"), ("Downloads", "/downloads/")], page_class="downloads-page")
 
 
 AVAIL_TEXT = {"available": "Available", "partial": "Partly", "planned": "Planned", "unavailable": "—",
               "blocked": "Blocked", "not-offered": "—"}
-FEATURE_GROUPS = (("todo", "To-do", "The heart of Hey Genda, on every platform."),
+FEATURE_GROUPS = (("todo", "To-do", "The heart of Todelora, on every platform."),
                   ("account", "With an account", "Sign in for sync, Plan for me and shared lists."),
                   ("desktop-extras", "Desktop extras", "Included in the Windows app for people who want everything in one window. Not part of the mobile and Web apps."))
 
@@ -1476,7 +1476,7 @@ def render_features(config: dict, assets: dict, year: int, more: dict[str, str] 
               '<strong>Partly</strong>: with the limit noted. <strong>Planned</strong>: being built or tested, not yet '
               'available to install. <strong>Blocked</strong>: waiting for a decision. Mac and iPhone apps are in development.</p>')
     body = (page_head("Features", "Everything for your everyday tasks",
-                      "What Hey Genda does, and on which platforms it works today.")
+                      "What Todelora does, and on which platforms it works today.")
             + f'<div class="container">{legend}</div>' + "\n".join(sections))
     return shell(config, assets, year, path="/features/", title="Features",
                  description="My Day, lists, repeating tasks, reminders, tags and Plan for me, with availability per platform.",
@@ -1512,7 +1512,7 @@ def render_pricing(config: dict, assets: dict, year: int) -> str:
           Contacts) are free in the Windows app on every plan. Paying for Friends &amp; Family never gives anyone access to
           another member's own tasks.</p>
         <h2 class="subhead">Without an account or with a free one?</h2>
-        <p class="prose-p">Without an account, Hey Genda keeps your tasks on the device you use; nothing is sent anywhere.
+        <p class="prose-p">Without an account, Todelora keeps your tasks on the device you use; nothing is sent anywhere.
           A free account (sign in with an email code, no password) adds shared lists with family and friends. Your own
           tasks still stay on each device until you choose a plan with sync.</p>
         <h2 class="subhead">Cancelling and your data</h2>
@@ -1543,7 +1543,7 @@ def template_card(config: dict, t: dict, detail: bool = False, article_id: str =
     add_url = (f"{app.rstrip('/')}/todo/template/{t['id']}" + (f"?from={article_id}" if article_id else "")) if app else ""
     article_attr = f' data-template-article="{esc(article_id)}"' if article_id else ""
     add = (f'<a class="button button--primary button--sm" {link_attrs(add_url)} data-template-import="{esc(t["id"])}"{article_attr}>'
-           f'Add to Hey Genda</a>') if add_url else ""
+           f'Add to Todelora</a>') if add_url else ""
     use = (f'<a class="button button--secondary button--sm" {link_attrs(url)} data-cta="template-use" data-template="{esc(t["id"])}">'
            f'Try it in the demo</a>') if url else ""
     copy = (f'<button class="button button--secondary button--sm" type="button" data-copy-template="{esc(t["id"])}" hidden>'
@@ -1572,7 +1572,7 @@ def render_templates(config: dict, assets: dict, year: int) -> list[tuple[str, s
     cards = "".join(f"<li>{template_card(config, t, level='h2')}</li>" for t in config["templates"])
     ideas_link = (f' Prefer to describe your own plan? <a href="{IDEAS_PATH}">See the Plan for me ideas</a>.'
                   if ideas_built(config) else "")
-    fallback = ("Add a template to Hey Genda as a new list that only you can see: you check the tasks and confirm first. "
+    fallback = ("Add a template to Todelora as a new list that only you can see: you check the tasks and confirm first. "
                 "You can also try some in the demo, or copy the checklist. Nothing is added without your confirmation.")
     body = f"""{page_head("Resources", "Task templates", "Ready-made checklists for everyday plans. Preview them, tick a few tasks, and use them as a starting point.")}
     <section class="section section--flush" aria-label="Templates">
@@ -1632,7 +1632,7 @@ def prompt_card(config: dict, p: dict, articles: list[dict], in_article: str = "
     host = next((a["id"] for a in articles if a["slug"] == in_article), "") if in_article else ""
     url = (f"{app.rstrip('/')}/todo/plan/{p['id']}" + (f"?from={host}" if host else "")) if app else ""
     cta = (f'<a class="button button--primary button--sm" {link_attrs(url)} data-prompt-cta>Open in Plan for me</a>') if url else ""
-    hint = ('<p class="prompt-hint">Opens <strong>Plan for me</strong> in Hey Genda with this prompt filled in. Change the '
+    hint = ('<p class="prompt-hint">Opens <strong>Plan for me</strong> in Todelora with this prompt filled in. Change the '
             'details, then ask: nothing is generated until you do, and nothing is saved until you choose.</p>') if url and in_article else ""
     sample = "".join(f"<li>{esc(s)}</li>" for s in p["sample"])
     head = (f'<p class="prompt-label">{icon("sparkles", "icon icon--sm", 16)} Try it with Plan for me</p>' if in_article
@@ -1653,7 +1653,7 @@ def prompt_card(config: dict, p: dict, articles: list[dict], in_article: str = "
 </article>"""
 
 
-REAL_NOTE = "Example from Hey Genda; your results may differ."
+REAL_NOTE = "Example from Todelora; your results may differ."
 ARTICLE_SHOT_SIZES = "(min-width: 900px) 820px, 92vw"
 
 
@@ -1677,7 +1677,7 @@ def article_steps(real: dict | None) -> str:
     figs = "".join(f'<figure class="shot article-shot" data-shot="plan-{kind}"><div class="screen">'
                    f'{shot_pictures(real["shots"][kind], ARTICLE_SHOT_SIZES, lazy=True)}</div>'
                    f'<figcaption class="shot-caption">{esc(caption)}</figcaption></figure>' for kind, caption in steps)
-    return (f'<section class="article-shots" aria-label="This prompt in Hey Genda"><p class="prompt-example-note">'
+    return (f'<section class="article-shots" aria-label="This prompt in Todelora"><p class="prompt-example-note">'
             f'{REAL_NOTE} Captured in the Web app (test version) on {human_date(_dt.date.fromisoformat(real["captured"]))}.'
             f'</p>{figs}</section>')
 
@@ -1687,11 +1687,11 @@ def template_shot(config: dict, t: dict) -> str:
     shot = config["articleShots"]["templates"].get(t["id"])
     if not shot:
         return ""
-    alt = (f"Adding the “{t['title']}” template in the Hey Genda Web app: the list name and its "
+    alt = (f"Adding the “{t['title']}” template in the Todelora Web app: the list name and its "
            f"{len(t['tasks'])} tasks, before anything is saved.")
     return (f'<figure class="shot article-shot" data-shot="template-import"><div class="screen">'
             f'{shot_pictures(shot, ARTICLE_SHOT_SIZES, alt=alt, lazy=True)}</div>'
-            f'<figcaption class="shot-caption">“Add to Hey Genda” opens this preview in the Web app; nothing is saved '
+            f'<figcaption class="shot-caption">“Add to Todelora” opens this preview in the Web app; nothing is saved '
             f'until you choose Add as a new list.</figcaption></figure>')
 
 
@@ -1700,7 +1700,7 @@ def render_prompt_library(config: dict, assets: dict, year: int, articles: list[
     chips = "".join(f'<button class="chip" type="button" data-filter="{esc(c)}" aria-pressed="false">'
                     f'{esc(sitegen.PROMPT_CATEGORIES[c])}</button>' for c in cats)
     cards = "".join(f"<li>{prompt_card(config, p, articles)}</li>" for p in config["prompts"])
-    body = f"""{page_head("Resources", "Plan for me ideas", "Tell Hey Genda what you want to achieve and get a list you can edit. Open a prompt in Plan for me, or copy it, change the details and ask. Nothing is generated until you do.")}
+    body = f"""{page_head("Resources", "Plan for me ideas", "Tell Todelora what you want to achieve and get a list you can edit. Open a prompt in Plan for me, or copy it, change the details and ask. Nothing is generated until you do.")}
     <section class="section section--flush" aria-label="Prompt ideas">
       <div class="container">
         <div class="filter-bar" hidden data-prompt-filters>
@@ -1746,7 +1746,7 @@ def render_articles(config: dict, assets: dict, year: int, articles: list[dict])
     search = (f'<div class="filter-bar" hidden data-article-filters><label class="search-field">{icon("search", "icon icon--sm", 18)}'
               '<span class="visually-hidden">Search articles</span><input type="search" placeholder="Search articles" '
               'data-article-search></label></div><p class="results-count" aria-live="polite" data-article-count></p>')
-    body = f"""{page_head("Resources", "Articles", "Practical guides for everyday planning: lists, trips, home, study and getting more from Hey Genda.")}
+    body = f"""{page_head("Resources", "Articles", "Practical guides for everyday planning: lists, trips, home, study and getting more from Todelora.")}
     <section class="section section--flush" aria-label="Articles">
       <div class="container">
         {review_note}
@@ -1768,7 +1768,7 @@ def render_articles(config: dict, assets: dict, year: int, articles: list[dict])
         body = f"""{page_head("Articles", name)}
     <section class="section section--flush"><div class="container"><ul class="article-grid">{items}</ul>
     <p class="section-more"><a href="/articles/">All articles</a></p></div></section>"""
-        out.append((path, shell(config, assets, year, path=path, title=f"{name} articles", description=f"Hey Genda articles about {name.lower()}.",
+        out.append((path, shell(config, assets, year, path=path, title=f"{name} articles", description=f"Todelora articles about {name.lower()}.",
                                 body=body, page="articles", trail=[("Home", "/"), ("Articles", "/articles/"), (name, path)])))
     by_id = {a["id"]: a for a in articles}
     templates = {t["id"]: t for t in config["templates"]}
@@ -1812,7 +1812,7 @@ def render_articles(config: dict, assets: dict, year: int, articles: list[dict])
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"],
               "datePublished": a["published"].isoformat(), "dateModified": a["updated"].isoformat(),
               "author": {"@type": "Organization", "name": a["author"]},
-              "publisher": {"@type": "Organization", "name": "Hey Genda", "logo": {"@type": "ImageObject", "url": config["siteUrl"] + "/images/heygenda-logo-256.png"}},
+              "publisher": {"@type": "Organization", "name": "Todelora", "logo": {"@type": "ImageObject", "url": config["siteUrl"] + "/images/heygenda-logo-256.png"}},
               "mainEntityOfPage": config["siteUrl"] + path}
         out.append((path, shell(config, assets, year, path=path, title=a["title"], description=a["description"], body=body,
                                 page="articles", og_type="article", json_ld=[ld],
@@ -1833,7 +1833,7 @@ def feed_xml(config: dict, articles: list[dict]) -> str:
     <description>{esc(a["description"])}</description>
   </item>""")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n'
-            f"  <title>Hey Genda articles</title>\n  <link>{site}/articles/</link>\n"
+            f"  <title>Todelora articles</title>\n  <link>{site}/articles/</link>\n"
             "  <description>Guides for everyday planning with a to-do list.</description>\n  <language>en</language>\n"
             + "\n".join(items) + "\n</channel>\n</rss>\n")
 
@@ -1866,7 +1866,7 @@ def render_shared_lists(config: dict, assets: dict, year: int, page: dict, artic
     use_cases = (f'<div class="prose"><h2 id="use-cases">Use cases</h2><p>Guides with a shared list at work:</p>'
                  f'<ul>{cases}</ul></div>') if guides else ""
     cta = ('<p class="cta-row"><a class="button button--primary" href="/downloads/" data-cta="get-app" '
-           'data-section="shared-lists">Get Hey Genda</a> <a class="button button--secondary" href="/features/" '
+           'data-section="shared-lists">Get Todelora</a> <a class="button button--secondary" href="/features/" '
            'data-cta="features" data-section="shared-lists">All features</a></p>')
     body = f"""{page_head("Features", page["title"], esc(page["description"]))}
     <div class="container container--narrow content-page">
@@ -1935,7 +1935,7 @@ def resource_cta(config: dict, page_id: str, placement: str) -> str:
     """Calls to action on the discovery pages: the demo where it runs, otherwise the demo page, plus downloads and plans."""
     demo = demo_url(config) or "/demo/"
     attrs = f'data-section="{esc(placement)}" data-resource="{esc(page_id)}"'
-    return (f'<div class="resource-cta card"><p class="resource-cta-title">Try Hey Genda, our own to-do app</p>'
+    return (f'<div class="resource-cta card"><p class="resource-cta-title">Try Todelora, our own to-do app</p>'
             '<p>Start without an account. No Microsoft account, work account or Microsoft 365 subscription is needed.</p>'
             f'<p class="cta-row"><a class="button button--primary" {link_attrs(demo)} data-cta="demo" {attrs}>Try the demo</a> '
             f'<a class="button button--secondary" href="/downloads/" data-cta="downloads" {attrs}>Downloads</a> '
@@ -1948,7 +1948,7 @@ def resource_heygenda(config: dict, records: dict, page: dict) -> str:
     shot = ""
     if "web-myday" in config["screenshots"]:
         shot = (f'<figure class="resource-shot">{shot_pair(config, "web-myday", SHOT_SIZES["web"])}'
-                '<figcaption>The Hey Genda Web app (test version), My Day.</figcaption></figure>')
+                '<figcaption>The Todelora Web app (test version), My Day.</figcaption></figure>')
     return resources.profile(t, page) + shot + resource_cta(config, page["id"], "heygenda")
 
 
@@ -1963,13 +1963,13 @@ def render_resources(config: dict, assets: dict, year: int, records: dict, pages
         hero_cta = (f'<p class="cta-row"><a class="button button--primary" href="#{esc(page.get("primaryAnchor", "comparison"))}" '
                     f'data-cta="resource-jump" data-section="hero" data-resource="{esc(page["id"])}">{esc(page.get("primaryCta", "See the comparison"))}</a> '
                     f'<a class="button button--secondary" {link_attrs(demo_url(config) or "/demo/")} data-cta="demo" data-section="hero" '
-                    f'data-resource="{esc(page["id"])}">Try Hey Genda</a></p>')
+                    f'data-resource="{esc(page["id"])}">Try Todelora</a></p>')
         body = f"""<article class="resource-page" data-resource-view="{esc(page["id"])}">
       <header class="page-head container">
         <p class="eyebrow">{esc(page["eyebrow"])}</p>
         <h1>{esc(page["h1"])}</h1>
         <p class="section-intro">{esc(page["lede"])}</p>
-        <p class="article-meta">By Hey Genda · <time datetime="{page["published"].isoformat()}">{human_date(page["published"])}</time>{updated}</p>
+        <p class="article-meta">By Todelora · <time datetime="{page["published"].isoformat()}">{human_date(page["published"])}</time>{updated}</p>
         {hero_cta}
       </header>
       <div class="container container--narrow content-page">
@@ -1980,15 +1980,15 @@ def render_resources(config: dict, assets: dict, year: int, records: dict, pages
         site = config["siteUrl"]
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": page["h1"], "description": page["description"],
                "datePublished": page["published"].isoformat(), "dateModified": page["updated"].isoformat(),
-               "author": {"@type": "Organization", "name": "Hey Genda"},
-               "publisher": {"@type": "Organization", "name": "Hey Genda",
+               "author": {"@type": "Organization", "name": "Todelora"},
+               "publisher": {"@type": "Organization", "name": "Todelora",
                              "logo": {"@type": "ImageObject", "url": site + "/images/heygenda-logo-256.png"}},
                "mainEntityOfPage": site + path},
               resources.item_list_ld(page, records, site)]
         out.append((path, shell(config, assets, year, path=path, title=page["titleTag"], description=page["description"],
                                 body=body, page="resource", og_type="article", json_ld=ld,
                                 # Titles stay within 70 characters: a long spec title is used without the site suffix.
-                                suffix=len(page["titleTag"]) + len(" | Hey Genda") <= 70,
+                                suffix=len(page["titleTag"]) + len(" | Todelora") <= 70,
                                 trail=[("Home", "/"), ("Articles", "/articles/"), (page["navTitle"], path)])))
     return out
 
@@ -2002,7 +2002,7 @@ def render_demo(config: dict, assets: dict, year: int) -> str:
                   "email, nothing to install.")
     else:
         action = '<p class="callout">The demo is not available on this site yet. You can <a href="/downloads/">get the app</a> instead.</p>'
-        status = "The demo runs in the test version of Hey Genda."
+        status = "The demo runs in the test version of Todelora."
     body = f"""{page_head("Product", "Try the demo", esc(status))}
     <div class="container container--narrow content-page">
       {action}
@@ -2017,7 +2017,7 @@ def render_demo(config: dict, assets: dict, year: int) -> str:
         <li>Your demo changes are never moved into a real account. Reset starts again with fresh sample data.</li></ul>
       </div>
     </div>"""
-    return shell(config, assets, year, path="/demo/", title="Try the demo", description="Try the real Hey Genda Web app with sample lists. No account needed.",
+    return shell(config, assets, year, path="/demo/", title="Try the demo", description="Try the real Todelora Web app with sample lists. No account needed.",
                  body=body, page="demo", trail=[("Home", "/"), ("Try the demo", "/demo/")])
 
 
@@ -2026,7 +2026,7 @@ def render_feedback(config: dict, assets: dict, year: int) -> str:
     if url:
         action = (f'<p class="cta-row"><a class="button button--primary" {link_attrs(url)} data-cta="feedback">'
                   'Report a problem or share an idea</a></p>')
-        where = "Reports go to the public issue list of the Hey Genda website on GitHub. A GitHub account is needed."
+        where = "Reports go to the public issue list of the Todelora website on GitHub. A GitHub account is needed."
     else:
         action = '<p class="callout">A feedback channel for this site is not set up yet.</p>'
         where = "Feedback will be collected here once the channel is ready."
@@ -2042,7 +2042,7 @@ def render_feedback(config: dict, assets: dict, year: int) -> str:
         <li>For the Windows and Android apps, Settings → About has a Copy diagnostics button that contains no personal data.</li></ul>
       </div>
     </div>"""
-    return shell(config, assets, year, path="/feedback/", title="Feedback", description="Report a problem or share an idea about Hey Genda.",
+    return shell(config, assets, year, path="/feedback/", title="Feedback", description="Report a problem or share an idea about Todelora.",
                  body=body, page="feedback", trail=[("Home", "/"), ("Feedback", "/feedback/")])
 
 
@@ -2050,7 +2050,7 @@ def render_test_information(config: dict, assets: dict, year: int) -> str:
     """Dev only: the details behind the compact test-version notice (readiness spec §15)."""
     manage = config["links"].get("account", "")
     account = f'<a {link_attrs(manage)}>account page</a>' if manage else "account page"
-    body = f"""{page_head("Test version", "About the test version", "This is where Hey Genda is built and tested. It is not a finished commercial service.")}
+    body = f"""{page_head("Test version", "About the test version", "This is where Todelora is built and tested. It is not a finished commercial service.")}
     <div class="container container--narrow content-page"><div class="prose">
       <h2 id="test-data">Use test data</h2>
       <p>Features and stored data may change. Do not store sensitive information.</p>
@@ -2061,14 +2061,14 @@ def render_test_information(config: dict, assets: dict, year: int) -> str:
       <p>Sign-in codes in the test version may not reach real mailboxes yet. If no code arrives, mention it in your
       feedback.</p>
       <h2 id="where-data-is-stored">Where data is stored</h2>
-      <p>Without sync, tasks stay on your device. Synced data is stored on the Hey Genda test server in Germany and kept
+      <p>Without sync, tasks stay on your device. Synced data is stored on the Todelora test server in Germany and kept
       across updates. The database is backed up on that server and backups are deleted after 35 days. You can delete your
       account on the {account}; the data in the apps on your devices stays there.</p>
       <h2 id="indexing">Not for search engines</h2>
       <p>This test site asks search engines not to index it. That is not an access restriction.</p>
     </div></div>"""
     return shell(config, assets, year, path="/test-information/", title="About the test version",
-                 description="What to expect from the Hey Genda test version: test data, no payments, sign-in emails, storage.",
+                 description="What to expect from the Todelora test version: test data, no payments, sign-in emails, storage.",
                  body=body, page="test-information", trail=[("Home", "/"), ("About the test version", "/test-information/")])
 
 
@@ -2109,7 +2109,7 @@ def render_legal(slug: str, config: dict, legal: dict, assets: dict, year: int, 
     body_html = re.sub(r"\{\{([a-z][A-Za-z]*)\}\}", field, (LEGAL_DIR / f"{slug}.html").read_text(encoding="utf-8"))
     title, description = LEGAL_PAGES[slug]
     notice = ('<p class="legal-draft" role="note"><strong>Draft.</strong> Details shown [in brackets] are not confirmed '
-              'yet, and the text still needs legal review. This page is not published on heygenda.com until then.</p>'
+              'yet, and the text still needs legal review. This page is not published on todelora.com until then.</p>'
               if draft else "")
     body = f'<div class="legal container">{notice}{body_html}</div>'
     return shell(config, assets, year, path=f"/{slug}/", title=title, description=description, body=body, page=slug,
@@ -2219,7 +2219,7 @@ def build(out: Path, env: dict[str, str] | None = None, year: int | None = None,
         ("/getting-started/", render_content_page(config, assets, year, pages["getting-started"], "/getting-started/",
                                                   "Resources", "Getting started", "getting-started")),
         ("/faq/", render_content_page(config, assets, year, pages["faq"], "/faq/", "Resources", "FAQ", "faq")),
-        ("/about/", render_content_page(config, assets, year, pages["about"], "/about/", "Company", "About Hey Genda", "about")),
+        ("/about/", render_content_page(config, assets, year, pages["about"], "/about/", "Company", "About Todelora", "about")),
         ("/whats-new/", render_content_page(config, assets, year, pages["whats-new"], "/whats-new/", "Product",
                                             "What's new", "whats-new")),
     ]

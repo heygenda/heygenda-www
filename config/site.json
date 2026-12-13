@@ -1,6 +1,6 @@
 {
   "$comment": "Single source of truth for plans, platforms, and links. The image contains one variant per environment (environments.dev, environments.prod), selected at container start (HEYGENDA_ENVIRONMENT). Only publish facts the product owner has confirmed: a platform is 'available' only with a verified downloadUrl, a plan CTA is enabled only with a verified ctaUrl and an approved price, and the Web app link only once it is verified (webApp.enabled).",
-  "siteUrl": "https://heygenda.com",
+  "siteUrl": "https://todelora.com",
   "links": {
     "login": "",
     "register": "",
@@ -13,22 +13,22 @@
   },
   "environments": {
     "dev": {
-      "siteUrl": "https://heygenda.dev",
+      "siteUrl": "https://todelora.dev",
       "noindex": true,
       "gtmId": "",
-      "visitsUrl": "https://api.heygenda.dev/v1/web/visits",
+      "visitsUrl": "https://api.todelora.dev/v1/web/visits",
       "links": {
-        "login": "https://app.heygenda.dev/auth",
-        "register": "https://app.heygenda.dev/auth",
+        "login": "https://app.todelora.dev/auth",
+        "register": "https://app.todelora.dev/auth",
         "privacy": "",
         "terms": "",
         "contact": "",
         "legal": "",
         "cookies": "",
-        "account": "https://api.heygenda.dev/account/"
+        "account": "https://api.todelora.dev/account/"
       },
-      "webAppUrl": "https://app.heygenda.dev/",
-      "feedbackUrl": "https://github.com/heygenda/heygenda-www/issues/new/choose",
+      "webAppUrl": "https://app.todelora.dev/",
+      "feedbackUrl": "https://github.com/todelora/www/issues/new/choose",
       "webApp": {
         "enabled": true
       },
@@ -39,43 +39,43 @@
       "platforms": {
         "web": {
           "status": "available",
-          "downloadUrl": "https://app.heygenda.dev/",
+          "downloadUrl": "https://app.todelora.dev/",
           "channel": "Dev version"
         },
         "windows": {
           "status": "available",
-          "downloadUrl": "https://github.com/heygenda/heygenda-windows/releases/download/dev-latest/HeyGenda-dev-setup.exe",
+          "downloadUrl": "https://github.com/todelora/windows/releases/download/dev-latest/HeyGenda-dev-setup.exe",
           "note": "Test build, not code-signed: Windows may ask you to confirm before it installs.",
           "channel": "Dev build: a test version, updated with every change",
-          "checksumUrl": "https://github.com/heygenda/heygenda-windows/releases/download/dev-latest/HeyGenda-dev-setup.exe.sha256",
-          "releaseUrl": "https://github.com/heygenda/heygenda-windows/releases/tag/dev-latest"
+          "checksumUrl": "https://github.com/todelora/windows/releases/download/dev-latest/HeyGenda-dev-setup.exe.sha256",
+          "releaseUrl": "https://github.com/todelora/windows/releases/tag/dev-latest"
         },
         "android": {
           "status": "available",
-          "downloadUrl": "https://github.com/heygenda/heygenda-android/releases/download/dev-latest/HeyGenda-dev.apk",
+          "downloadUrl": "https://github.com/todelora/android/releases/download/dev-latest/HeyGenda-dev.apk",
           "note": "Test build (APK): Android asks you to allow installing apps from your browser.",
           "channel": "Dev build: a test version, updated with every change",
-          "checksumUrl": "https://github.com/heygenda/heygenda-android/releases/download/dev-latest/HeyGenda-dev.apk.sha256",
-          "releaseUrl": "https://github.com/heygenda/heygenda-android/releases/tag/dev-latest"
+          "checksumUrl": "https://github.com/todelora/android/releases/download/dev-latest/HeyGenda-dev.apk.sha256",
+          "releaseUrl": "https://github.com/todelora/android/releases/tag/dev-latest"
         }
       }
     },
     "prod": {
-      "siteUrl": "https://heygenda.com",
+      "siteUrl": "https://todelora.com",
       "noindex": false,
       "gtmId": "GTM-PWVSNPPG",
-      "visitsUrl": "https://api.heygenda.com/v1/web/visits",
+      "visitsUrl": "https://api.todelora.com/v1/web/visits",
       "links": {
-        "login": "https://api.heygenda.com/account/",
-        "register": "https://api.heygenda.com/account/",
+        "login": "https://api.todelora.com/account/",
+        "register": "https://api.todelora.com/account/",
         "privacy": "",
         "terms": "",
         "contact": "",
         "legal": "",
         "cookies": "",
-        "account": "https://api.heygenda.com/account/"
+        "account": "https://api.todelora.com/account/"
       },
-      "webAppUrl": "https://app.heygenda.com/"
+      "webAppUrl": "https://app.todelora.com/"
     }
   },
   "webApp": {

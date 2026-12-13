@@ -8,7 +8,7 @@ tags: [moving, home, checklist]
 status: review
 publishedAt: 2026-12-05
 updatedAt: 2026-12-05
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a06, a11]
 templateIds: [moving-checklist]
 promptId: moving-eight-weeks
@@ -56,13 +56,13 @@ The plan below works for a flat or a house, alone or with family. Start with it,
 - **Check the new place on arrival** before the van leaves: note any damage.
 - **Unpack the essentials first:** beds, the kitchen basics, the bathroom. The rest can wait a week.
 
-## Make the list yours in Hey Genda
+## Make the list yours in Todelora
 
 You can start from the ready-made template or let Plan for me draft a plan for your situation.
 
 @template
 
-1. **From the template.** Open the [Moving checklist](/templates/moving-checklist/) and choose **Add to Hey Genda**.
+1. **From the template.** Open the [Moving checklist](/templates/moving-checklist/) and choose **Add to Todelora**.
    You see every task first; nothing is added until you choose **Add as a new list**. The list is private to you.
 2. **With Plan for me.** Copy the prompt above, change the details (a house instead of a flat, a different number of
    weeks, pets or children), then open **Plan for me** and choose **Create my plan**. Review the suggestion, remove
