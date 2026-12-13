@@ -8,7 +8,7 @@ tags: [fitness, sharing, repeating, checklist]
 status: review
 publishedAt: 2026-12-05
 updatedAt: 2026-12-05
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a17, a01]
 promptId: beginner-workout-four-weeks
 ---
@@ -58,7 +58,7 @@ Plans saved by Plan for me are personal lists. To share a plan, create a list ma
 3. **Invite** the client by email as a **Participant**: they complete tasks, but cannot change your plan. A colleague
    who helps write plans can join as an **Editor**.
 
-Everyone who joins needs a free Hey Genda account. Only this list is shared; your other lists, and the client's, stay
+Everyone who joins needs a free Todelora account. Only this list is shared; your other lists, and the client's, stay
 private.
 
 ## Follow progress without chasing

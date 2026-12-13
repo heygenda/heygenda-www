@@ -9,7 +9,7 @@ tags: [party, birthday, events, checklist]
 status: review
 publishedAt: 2026-11-29
 updatedAt: 2026-12-05
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a10, a09]
 templateIds: [birthday-party]
 promptId: party-15-guests
@@ -70,7 +70,7 @@ The example result above was prepared in advance to show the kind of list you ge
 you describe. Plan for me suggests the tasks, but it does not book, buy or invite anything, and its suggestions can be
 wrong, so read them before you save.
 
-## Turn it into your party list in Hey Genda
+## Turn it into your party list in Todelora
 
 1. **Create the plan.** In **Plan for me**, paste or edit the description and choose **Create my plan**. You see an
    editable preview; nothing is saved yet.
@@ -97,7 +97,7 @@ If you are hosting with a partner, family or friends, create a **New shared list
 jobs that need an owner: each task can be assigned to one person, who ticks it off when it is done. A shopping list
 for the party works better in the **Together** mode: one tick for everybody, so nothing is bought twice.
 
-Everyone who joins needs a free Hey Genda account. Only the shared list is shared; your other lists stay private.
+Everyone who joins needs a free Todelora account. Only the shared list is shared; your other lists stay private.
 
 ## On the day: use My Day
 

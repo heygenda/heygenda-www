@@ -2,18 +2,18 @@
 // throwaway browser profile), the shared synthetic dataset entered through the app's own controls, the default
 // mountain background, English locale, a fixed date and the system theme following the requested color scheme.
 //
-//   node tools/capture/web.cjs <light|dark> <outdir> [baseUrl=https://app.heygenda.dev]
+//   node tools/capture/web.cjs <light|dark> <outdir> [baseUrl=https://app.todelora.dev]
 //
 // Writes web-myday-<theme>.png and web-lists-<theme>.png at 1024×640 CSS px, device scale 2 (2048×1280).
 //
-// The website shows the product as customers get it: the build of app.heygenda.dev, with the runtime config's
-// environment set to "prod" for this browser only (the same build serves Hey Genda prod), so the header carries
-// no DEV badge. The capture checks the header reads "Hey Genda" without "DEV" before taking any picture.
+// The website shows the product as customers get it: the build of app.todelora.dev, with the runtime config's
+// environment set to "prod" for this browser only (the same build serves Todelora prod), so the header carries
+// no DEV badge. The capture checks the header reads "Todelora" without "DEV" before taking any picture.
 const path = require("node:path");
 const fs = require("node:fs");
 const { chromium, expect } = require("@playwright/test");
 
-const [theme, outdir, base = "https://app.heygenda.dev"] = process.argv.slice(2);
+const [theme, outdir, base = "https://app.todelora.dev"] = process.argv.slice(2);
 const dataset = JSON.parse(fs.readFileSync(path.join(__dirname, "../../config/screenshot-dataset.json"), "utf8"));
 const TODAY = new Date("2026-11-30T10:00:00+01:00");
 const iso = (days) => new Date(TODAY.getTime() + days * 86400000).toISOString().slice(0, 10);
@@ -32,7 +32,7 @@ const iso = (days) => new Date(TODAY.getTime() + days * 86400000).toISOString().
   await page.goto(base + "/todo/myday");
   await expect(page.getByRole("heading", { name: "My Day" })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-background", "on"); // the mountain picture (default)
-  await expect(page.getByRole("banner")).toContainText("Hey Genda");
+  await expect(page.getByRole("banner")).toContainText("Todelora");
   await expect(page.getByRole("banner").getByText("DEV", { exact: true })).toHaveCount(0);
   // The one-time note about browser storage is dismissed as a visitor would (it does not change the app).
   const note = page.getByRole("note").getByRole("button", { name: "Dismiss" })

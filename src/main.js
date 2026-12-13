@@ -1,4 +1,4 @@
-// Hey Genda public site: theme, menus, footer year, the use-case gallery, FAQ accordion, templates and article search.
+// Todelora public site: theme, menus, footer year, the use-case gallery, FAQ accordion, templates and article search.
 // Analytics (if enabled) is loaded separately by build.py. Loaded synchronously in <head> so the theme is applied
 // before the first paint (inline scripts are blocked by the CSP).
 (function () {

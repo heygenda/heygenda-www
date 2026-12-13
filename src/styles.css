@@ -1,4 +1,4 @@
-/* Hey Genda public website (AL1-SPEC-0014).
+/* Todelora public website (AL1-SPEC-0014).
    Colors come only from the design-system tokens (design/tokens/colors.json, version in design/DESIGN_SYSTEM_VERSION):
    build.py generates the light and dark custom properties from that file and puts them before this stylesheet.
    This file uses var(--…) for every color; tests/test_site.py fails on any other color literal or gradient
@@ -98,8 +98,8 @@ strong { font-weight: 600; }
   color: var(--text); font-weight: 600; font-style: normal; font-size: 1.5rem; line-height: 1; letter-spacing: -0.01em;
   text-decoration: none;
 }
-.brand-hey { color: var(--text); }
-.brand-genda { color: var(--link); }
+.brand-tode { color: var(--text); }
+.brand-lora { color: var(--link); }
 .primary-nav { display: flex; align-items: center; gap: var(--s5); margin-left: auto; height: 100%; }
 .nav-list { display: flex; align-items: center; gap: var(--s5); height: 100%; }
 .nav-list li { display: flex; align-items: center; height: 100%; }

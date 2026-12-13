@@ -42,7 +42,7 @@ them, the owner and the editors allowed to see progress.
 
 ## Emails, only when they concern you
 
-Hey Genda emails you when a task is assigned or given to you, when there is feedback for you, and in the morning when
+Todelora emails you when a task is assigned or given to you, when there is feedback for you, and in the morning when
 a task of yours is due that day. You can turn each one off, add a daily or weekly summary of completed tasks in the
 lists you manage, or mute one list. Nobody gets an email for every change.
 

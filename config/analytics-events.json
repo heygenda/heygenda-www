@@ -9,7 +9,7 @@
     "template_preview": {"params": ["template_id"], "purpose": "A template preview was opened"},
     "template_copied": {"params": ["template_id"], "purpose": "A template's tasks were copied"},
     "template_use": {"params": ["template_id"], "purpose": "Use template (demo) was clicked"},
-    "template_import_click": {"params": ["template_id", "article_id"], "purpose": "Add to Hey Genda was clicked for a template"},
+    "template_import_click": {"params": ["template_id", "article_id"], "purpose": "Add to Todelora was clicked for a template"},
     "use_case_section_view": {"params": ["page", "viewport_category"], "purpose": "The use-case section came into view"},
     "use_case_task_toggled": {"params": ["scenario_id", "completed_count"], "purpose": "A sample task in a use case was ticked"},
     "use_case_demo_clicked": {"params": ["scenario_id"], "purpose": "A use case's demo link was clicked"},

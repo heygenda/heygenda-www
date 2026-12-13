@@ -6,7 +6,7 @@
     "web-myday": {
       "platform": "web",
       "screen": "My Day",
-      "alt": "The Hey Genda Web app showing My Day with four tasks over the mountain background",
+      "alt": "The Todelora Web app showing My Day with four tasks over the mountain background",
       "themes": {
         "light": {
           "files": {
@@ -67,7 +67,7 @@
     "web-lists": {
       "platform": "web",
       "screen": "Lists",
-      "alt": "The Hey Genda Web app showing the Summer vacation list: Check passports, Make a packing list and Plan airport transfer",
+      "alt": "The Todelora Web app showing the Summer vacation list: Check passports, Make a packing list and Plan airport transfer",
       "themes": {
         "light": {
           "files": {
@@ -128,7 +128,7 @@
     "windows-myday": {
       "platform": "windows",
       "screen": "My Day",
-      "alt": "The Hey Genda Windows app showing My Day with four tasks over the mountain background",
+      "alt": "The Todelora Windows app showing My Day with four tasks over the mountain background",
       "themes": {
         "light": {
           "files": {
@@ -189,7 +189,7 @@
     "windows-lists": {
       "platform": "windows",
       "screen": "Lists",
-      "alt": "The Hey Genda Windows app showing the Summer vacation list: Check passports, Make a packing list with three steps and Plan airport transfer",
+      "alt": "The Todelora Windows app showing the Summer vacation list: Check passports, Make a packing list with three steps and Plan airport transfer",
       "themes": {
         "light": {
           "files": {
@@ -250,7 +250,7 @@
     "android-myday": {
       "platform": "android",
       "screen": "My Day",
-      "alt": "The Hey Genda Android app showing My Day with four tasks over the mountain background",
+      "alt": "The Todelora Android app showing My Day with four tasks over the mountain background",
       "themes": {
         "light": {
           "files": {
@@ -311,7 +311,7 @@
     "android-lists": {
       "platform": "android",
       "screen": "Lists",
-      "alt": "The Hey Genda Android app showing the Summer vacation list: Check passports, Make a packing list and Plan airport transfer",
+      "alt": "The Todelora Android app showing the Summer vacation list: Check passports, Make a packing list and Plan airport transfer",
       "themes": {
         "light": {
           "files": {

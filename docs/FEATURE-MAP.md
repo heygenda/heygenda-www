@@ -1,4 +1,4 @@
-# Feature map: heygenda.com public website
+# Feature map: todelora.com public website
 
 Every capability and atomic feature of the public website (home page, product pages, resources and company pages; readiness spec AL1-SPEC-0013), with the file that implements it and the test that enforces it. Use it to plan a change without reading the source. Product features of the apps are mapped in their own repositories ([Windows](https://github.com/todelora/windows/blob/main/docs/FEATURE-MAP.md), [Android](https://github.com/todelora/android/blob/main/docs/FEATURE-MAP.md), [backend and parity table](https://github.com/todelora/backend/blob/main/docs/FEATURE-MAP.md)).
 
@@ -71,14 +71,14 @@ Tests are in `tests/` (`python -m unittest discover -s tests -t .`), run by CI a
 | NAV-MENU-01 | Mobile menu focus handling | Done | |
 | RES-TPL-01 | `/templates/` (18 templates, search, category chips, copy checklist) and `/templates/<id>/`; templates with a demo scenario open it | Done | Content rules in `sitegen.load_templates`. |
 | RES-ART-01 | `/articles/` with categories, search (`search-index.json`), RSS (`feed.xml`), article pages with contents, related articles and templates | Done | 20 articles in review: shown on dev with an "In review" label, never on prod until `published`. |
-| RES-ART-02 | Real app captures in articles with a prompt (AL1-SPEC-0021 §4 item 1, §9): the saved list as hero, the prompt in Plan for me and the returned plan after the prompt card, the template import preview after the template card; light and dark, WebP 720/1440 with a PNG fallback, lazy below the fold, "Example from Hey Genda; your results may differ." | Done | `config/article-shots.json` records source build, provider, date and one generation per prompt; `ArticleScreenshots` tests. |
+| RES-ART-02 | Real app captures in articles with a prompt (AL1-SPEC-0021 §4 item 1, §9): the saved list as hero, the prompt in Plan for me and the returned plan after the prompt card, the template import preview after the template card; light and dark, WebP 720/1440 with a PNG fallback, lazy below the fold, "Example from Todelora; your results may differ." | Done | `config/article-shots.json` records source build, provider, date and one generation per prompt; `ArticleScreenshots` tests. |
 | RES-IDEAS-01 | `/plan-for-me/ideas/`: Plan for me prompt library (search, categories, copy, Open in Plan for me), dev and local only; the old `/magic-list/ideas/` answers with a 301 | Done | The user-facing name is Plan for me (GAP-102). Event names such as `magic_list_cta_click` are internal and stay stable for reporting. `PromptIdeas`. |
 | RES-ART-09 | Freelancer guide (`freelancer-task-management`, category Freelance) with its prompt and the `client-onboarding` template, both in review (dev only) | Done | The one exception to the personal-topics rule (owner decision 2026-12-06, GAP-103): `sitegen.TOPIC_EXCEPTIONS`, a few words for article `a20` only. `FreelancerArticle`. |
 | RES-DOC-01 | `/getting-started/`, `/docs/` (10 pages with previous/next), `/faq/`, `/whats-new/` | Done | Markdown in `content/`. |
 | CO-PAGE-01 | `/about/`, `/feedback/` (public issue form, with a warning that reports are public), `/demo/` (prod: "not available on this site yet") | Done | |
 | CO-TEST-01 | `/test-information/` on dev only (what is test data, backups, how to report) | Done | |
 | SAFE-MD-01 | Markdown subset: text escaped, raw HTML refused, links only `https://`, `mailto:`, `/path`, `#anchor`; images must exist under `/images/` | Done | `MarkdownSafety` tests. |
-| LEGAL-01 | Legal notice, Privacy, Terms, Cookie policy and Contact (`src/legal/`, `config/legal.json`), Legal footer column, `© <year> Internal Sea B.V. · Hey Genda` (AL1-SPEC-0023 §11) | Waiting | Drafts on dev; prod publishes them only when complete; `build.py --release-gate` fails without the owner's address, effective date and legal review. |
+| LEGAL-01 | Legal notice, Privacy, Terms, Cookie policy and Contact (`src/legal/`, `config/legal.json`), Legal footer column, `© <year> Internal Sea B.V. · Todelora` (AL1-SPEC-0023 §11) | Waiting | Drafts on dev; prod publishes them only when complete; `build.py --release-gate` fails without the owner's address, effective date and legal review. |
 | LEGAL-02 | No analytics without a published privacy policy | Done | |
 | NAV-LINK-01 | Only `https://`, `mailto:`, `/path` or `#anchor` links | Done | |
 

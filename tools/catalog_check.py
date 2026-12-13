@@ -1,6 +1,6 @@
 """Compare config/billing-catalog.json with the backend's live billing catalog (AL1-SPEC-0023 §3, D-026).
 
-    python tools/catalog_check.py                       # Dev: https://api.heygenda.dev/v1/billing/plans
+    python tools/catalog_check.py                       # Dev: https://api.todelora.dev/v1/billing/plans
     python tools/catalog_check.py --api <url>           # another catalog endpoint (never needed for prod builds)
     python tools/catalog_check.py --write               # take the live values into the snapshot
 
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT = ROOT / "config" / "billing-catalog.json"
-DEFAULT_API = "https://api.heygenda.dev/v1/billing/plans"
+DEFAULT_API = "https://api.todelora.dev/v1/billing/plans"
 PAID = ("personal", "family")
 
 

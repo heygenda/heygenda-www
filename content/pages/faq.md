@@ -9,7 +9,7 @@ No. On Windows, Android and the Web you can use your tasks and lists without an 
 device you use. A free account adds shared lists; Personal and Friends & Family add sync between devices and Plan for
 me.
 
-## Does Hey Genda work offline?
+## Does Todelora work offline?
 
 Yes. The Windows and Android apps keep your tasks on the device and work without a connection; sync, shared lists
 and Plan for me need one. The Web app also works
@@ -18,7 +18,7 @@ tasks or sign in to keep them safe.
 
 ## How does sign-in work?
 
-Enter your email address and Hey Genda sends you a six-digit code. There are no passwords. The same step creates your
+Enter your email address and Todelora sends you a six-digit code. There are no passwords. The same step creates your
 account the first time; you confirm before an account is created.
 
 ## What does sync do?
@@ -36,7 +36,7 @@ include VAT. Payments are not open yet: in the test version nothing can be bough
 ## Is there a monthly plan or a trial?
 
 Yes, both paid plans can be paid monthly or yearly, with the same features either way. There is no trial or
-introductory price: the free plans let you try Hey Genda for as long as you like.
+introductory price: the free plans let you try Todelora for as long as you like.
 
 ## Can I attach files to tasks?
 
@@ -81,5 +81,5 @@ it. Details will be part of the terms when payments open.
 
 ## What is the test version?
 
-This site and the apps are the development and test version of Hey Genda. Use test data, expect changes, and tell us
+This site and the apps are the development and test version of Todelora. Use test data, expect changes, and tell us
 what you find through [Feedback](/feedback/). See [about the test version](/test-information/).

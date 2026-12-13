@@ -29,7 +29,7 @@ them. Where an official page does not say something, the comparison says *not ve
 test the apps hands-on for this page, so the strengths and limitations below describe what the vendors publish, not our
 experience of using them.
 
-The list is unranked and in no particular order. Hey Genda, our own app, is not part of the five: it appears
+The list is unranked and in no particular order. Todelora, our own app, is not part of the five: it appears
 separately below, clearly labelled, together with the other [new and emerging to-do apps](/new-todo-apps/).
 
 ## The five apps side by side
@@ -77,9 +77,9 @@ to an open format.
 Prices change, and some vary by country. Always check the current price in the app store or on the official pricing
 page before you subscribe.
 
-## Hey Genda: an emerging alternative
+## Todelora: an emerging alternative
 
-Hey Genda is not one of the five; it is our own app and it is still in test versions. We describe it with the same
+Todelora is not one of the five; it is our own app and it is still in test versions. We describe it with the same
 fields as the others so you can compare honestly.
 
 @heygenda
@@ -88,7 +88,7 @@ fields as the others so you can compare honestly.
 
 ### Is this a ranking?
 
-No. It is an unranked shortlist of established apps, chosen by the editors of this site, who also make Hey Genda.
+No. It is an unranked shortlist of established apps, chosen by the editors of this site, who also make Todelora.
 
 ### Which of these apps is free?
 

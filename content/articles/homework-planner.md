@@ -8,7 +8,7 @@ tags: [study, homework, sharing, checklist]
 status: review
 publishedAt: 2026-12-05
 updatedAt: 2026-12-05
-author: Hey Genda
+author: Todelora
 relatedArticleIds: [a07, a18]
 templateIds: [exam-preparation]
 promptId: algebra-homework-week
@@ -18,7 +18,7 @@ Homework works best when it is small, regular and clear. A learner who knows exa
 done; one who has to dig through messages to find it often does not. A shared checklist gives everyone the same plan
 and a satisfying tick at the end of each day.
 
-This guide is for tutors and teachers who want a lightweight way to set out a week of practice. Hey Genda is a personal
+This guide is for tutors and teachers who want a lightweight way to set out a week of practice. Todelora is a personal
 to-do app, not a classroom system: there is no grading and no student administration. It works well for adult learners
 you teach directly, and for sharing a checklist with a parent who helps a younger learner at home.
 
@@ -58,7 +58,7 @@ Plans saved by Plan for me are personal lists. To share the week, create a list 
 3. **Invite** each adult learner by email as a **Participant**: they tick off tasks but cannot change the plan. For a
    younger learner, invite a parent instead, who can follow along and tick off with them.
 
-Everyone who joins needs a free Hey Genda account. Only this list is shared: you see their email address and their
+Everyone who joins needs a free Todelora account. Only this list is shared: you see their email address and their
 progress on this list, and nothing else of theirs. Use example names and plain task titles, and do not put marks,
 personal notes or other student records into the list.
 
@@ -72,7 +72,7 @@ feedback on someone's work in a private conversation.
 
 At the end of the week, keep your private plan, adjust it for what you learned, and add the next week's tasks to the
 shared list. Before exams, the [Exam preparation](/templates/exam-preparation/) template gives learners a ready-made
-revision structure they can add to their own Hey Genda and adapt.
+revision structure they can add to their own Todelora and adapt.
 
 @template
 

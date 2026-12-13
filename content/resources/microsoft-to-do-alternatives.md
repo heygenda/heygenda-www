@@ -51,12 +51,12 @@ whether sharing is free.
 work tasks. Your private lists are a separate decision. Many people use the change as a moment to keep private tasks
 out of their work account altogether.
 
-Hey Genda does not need a Microsoft account, a work or school account or a Microsoft 365 subscription. You can start
+Todelora does not need a Microsoft account, a work or school account or a Microsoft 365 subscription. You can start
 without any account at all.
 
 ## Compare the alternatives
 
-The table below compares well-known personal task apps, two open-source options, and Hey Genda. Every fact comes from
+The table below compares well-known personal task apps, two open-source options, and Todelora. Every fact comes from
 the official pages listed under Sources; we have not tested these apps hands-on for this comparison. Prices are the
 ones published for the United States unless stated otherwise and can differ in your country.
 
@@ -70,16 +70,16 @@ ones published for the United States unless stated otherwise and can differ in y
 
 ## Choose by what you use To Do for
 
-There is no single right answer, and Hey Genda is not the best fit for everyone.
+There is no single right answer, and Todelora is not the best fit for everyone.
 
 - **Everyday lists on several devices:** Todoist and TickTick have apps for nearly every platform; Todoist also offers
   a direct importer from Microsoft To Do.
-- **Shopping with family:** Any.do has a family plan with a shared grocery list; Hey Genda shares lists on a free
+- **Shopping with family:** Any.do has a family plan with a shared grocery list; Todelora shares lists on a free
   account; Apple Reminders shares lists between iCloud users.
 - **Recurring chores:** most apps here repeat tasks; for chores shared in a household, also look at the
   [open-source and household options](/open-source-todo-apps/).
 - **Studying:** pick an app that works offline on the device you study on and lets you break work into steps.
-- **Offline access:** Super Productivity and Hey Genda work offline and without an account.
+- **Offline access:** Super Productivity and Todelora work offline and without an account.
 - **Mixed Apple and Android households:** Apple Reminders works best on Apple devices; Android support was not
   verified, so check before you choose it for everyone.
 - **Privacy and self-hosting:** Vikunja runs on your own server; see the
@@ -100,10 +100,10 @@ A careful move takes an evening, not a minute. These steps work whichever app yo
 6. **Rebuild sharing.** Invite the people you shared lists with to the new app.
 7. **Keep a backup and wait.** Keep the export and your old lists until you are sure nothing is missing.
 
-Hey Genda has no Microsoft To Do import today. If you choose Hey Genda, recreate your lists by hand; quick entry in
+Todelora has no Microsoft To Do import today. If you choose Todelora, recreate your lists by hand; quick entry in
 the Windows app understands phrases like "every month on the 1st".
 
-## Hey Genda, our own app
+## Todelora, our own app
 
 @heygenda
 
@@ -124,25 +124,25 @@ moved and checked it, and follow Microsoft's export instructions once they are p
 No. Microsoft says Planner is not available for personal Microsoft accounts, including Microsoft 365 Personal and
 Family. Planner is the destination for work or school accounts.
 
-### Do I need Microsoft 365 or a work account for Hey Genda?
+### Do I need Microsoft 365 or a work account for Todelora?
 
-No. Hey Genda works without any account. A free Hey Genda account, with sign-in by an email code, adds shared lists;
+No. Todelora works without any account. A free Todelora account, with sign-in by an email code, adds shared lists;
 it has nothing to do with Microsoft.
 
 ### Can I transfer my tasks?
 
 Microsoft has announced an export but has not published how it works yet. Some apps, such as Todoist, offer a direct
-import from To Do. Hey Genda has no To Do import; you recreate your lists.
+import from To Do. Todelora has no To Do import; you recreate your lists.
 
 ### What free alternatives exist?
 
 Google Tasks and Apple Reminders list no price on the pages we read, Todoist, TickTick and Any.do have free plans with
-limits, and Super Productivity and Hey Genda can be used free. Open-source options are compared in our
+limits, and Super Productivity and Todelora can be used free. Open-source options are compared in our
 [open-source guide](/open-source-todo-apps/).
 
 ### Can I keep my tasks private and offline?
 
-Yes, with an app that stores tasks on your device. Super Productivity and Hey Genda work offline without an account;
+Yes, with an app that stores tasks on your device. Super Productivity and Todelora work offline without an account;
 self-hosted apps keep your tasks on a server you control.
 
 ## Related guides

@@ -1,5 +1,5 @@
 {
-  "$comment": "Real captures of the Hey Genda Web app on Dev (tools/capture/plan.cjs, tools/article_shots.cjs): the website's prompt in Plan for me, the plan the live AI provider returned, the saved list, and the template import preview. Synthetic accounts, one generation per prompt. AL1-SPEC-0021 §4 item 1, §9.",
+  "$comment": "Real captures of the Todelora Web app on Dev (tools/capture/plan.cjs, tools/article_shots.cjs): the website's prompt in Plan for me, the plan the live AI provider returned, the saved list, and the template import preview. Synthetic accounts, one generation per prompt. AL1-SPEC-0021 §4 item 1, §9.",
   "prompts": {
     "party-15-guests": {
       "captured": "2026-12-09",
@@ -21,7 +21,7 @@
       ],
       "shots": {
         "prompt": {
-          "alt": "Plan for me in the Hey Genda Web app with the prompt filled in: “Help me organize a birthday party for 15 friends at home next Saturday. Include guests, food, drinks, decorations and preparation.”",
+          "alt": "Plan for me in the Todelora Web app with the prompt filled in: “Help me organize a birthday party for 15 friends at home next Saturday. Include guests, food, drinks, decorations and preparation.”",
           "themes": {
             "light": {
               "files": {
@@ -52,7 +52,7 @@
           }
         },
         "result": {
-          "alt": "The plan Hey Genda suggested, before saving: “Birthday Party Planning” with 7 tasks, starting with Invite guests, Plan food menu, Plan drinks and Purchase supplies.",
+          "alt": "The pla Todelora suggested, before saving: “Birthday Party Planning” with 7 tasks, starting with Invite guests, Plan food menu, Plan drinks and Purchase supplies.",
           "themes": {
             "light": {
               "files": {
@@ -83,7 +83,7 @@
           }
         },
         "list": {
-          "alt": "The saved list “Birthday Party Planning” in the Hey Genda Web app, with 7 tasks.",
+          "alt": "The saved list “Birthday Party Planning” in the Todelora Web app, with 7 tasks.",
           "themes": {
             "light": {
               "files": {
@@ -133,7 +133,7 @@
       ],
       "shots": {
         "prompt": {
-          "alt": "Plan for me in the Hey Genda Web app with the prompt filled in: “Create a checklist for a seven-day family holiday in Italy, including preparation, bookings, packing and departure day.”",
+          "alt": "Plan for me in the Todelora Web app with the prompt filled in: “Create a checklist for a seven-day family holiday in Italy, including preparation, bookings, packing and departure day.”",
           "themes": {
             "light": {
               "files": {
@@ -164,7 +164,7 @@
           }
         },
         "result": {
-          "alt": "The plan Hey Genda suggested, before saving: “Seven-Day Family Holiday in Italy Checklist” with 5 tasks, starting with Plan itinerary and bookings, Make travel and accommodation bookings, Organize travel documents and finances and Pack luggage.",
+          "alt": "The pla Todelora suggested, before saving: “Seven-Day Family Holiday in Italy Checklist” with 5 tasks, starting with Plan itinerary and bookings, Make travel and accommodation bookings, Organize travel documents and finances and Pack luggage.",
           "themes": {
             "light": {
               "files": {
@@ -195,7 +195,7 @@
           }
         },
         "list": {
-          "alt": "The saved list “Seven-Day Family Holiday in Italy Checklist” in the Hey Genda Web app, with 5 tasks.",
+          "alt": "The saved list “Seven-Day Family Holiday in Italy Checklist” in the Todelora Web app, with 5 tasks.",
           "themes": {
             "light": {
               "files": {
@@ -251,7 +251,7 @@
       ],
       "shots": {
         "prompt": {
-          "alt": "Plan for me in the Hey Genda Web app with the prompt filled in: “Help me learn Spanish, read 24 books and exercise regularly over the next 12 months. Break each goal into quarterly milestones and weekly actions.”",
+          "alt": "Plan for me in the Todelora Web app with the prompt filled in: “Help me learn Spanish, read 24 books and exercise regularly over the next 12 months. Break each goal into quarterly milestones and weekly actions.”",
           "themes": {
             "light": {
               "files": {
@@ -282,7 +282,7 @@
           }
         },
         "result": {
-          "alt": "The plan Hey Genda suggested, before saving: “12-Month Plan for Spanish Learning, Reading 24 Books, and Regular Exercise” with 11 tasks, starting with Quarter 1 Spanish: Build foundational skills with basic vocabulary, grammar, and regular practice sessions, Weekly Spanish learning routine (4 times a week, 2 hours per session), Quarter 1 Reading: Read 6 books across different genres and Weekly reading routine.",
+          "alt": "The pla Todelora suggested, before saving: “12-Month Plan for Spanish Learning, Reading 24 Books, and Regular Exercise” with 11 tasks, starting with Quarter 1 Spanish: Build foundational skills with basic vocabulary, grammar, and regular practice sessions, Weekly Spanish learning routine (4 times a week, 2 hours per session), Quarter 1 Reading: Read 6 books across different genres and Weekly reading routine.",
           "themes": {
             "light": {
               "files": {
@@ -313,7 +313,7 @@
           }
         },
         "list": {
-          "alt": "The saved list “12-Month Plan for Spanish Learning, Reading 24 Books, and Regular Exercise” in the Hey Genda Web app, with 11 tasks.",
+          "alt": "The saved list “12-Month Plan for Spanish Learning, Reading 24 Books, and Regular Exercise” in the Todelora Web app, with 11 tasks.",
           "themes": {
             "light": {
               "files": {
@@ -364,7 +364,7 @@
       ],
       "shots": {
         "prompt": {
-          "alt": "Plan for me in the Hey Genda Web app with the prompt filled in: “Create a weekly household checklist for a family of four, including groceries, cleaning, appointments and recurring chores.”",
+          "alt": "Plan for me in the Todelora Web app with the prompt filled in: “Create a weekly household checklist for a family of four, including groceries, cleaning, appointments and recurring chores.”",
           "themes": {
             "light": {
               "files": {
@@ -395,7 +395,7 @@
           }
         },
         "result": {
-          "alt": "The plan Hey Genda suggested, before saving: “Weekly Household Checklist for a Family of Four” with 6 tasks, starting with Prepare grocery shopping list, Weekly grocery shopping, General cleaning of the house and Recurring household chores.",
+          "alt": "The pla Todelora suggested, before saving: “Weekly Household Checklist for a Family of Four” with 6 tasks, starting with Prepare grocery shopping list, Weekly grocery shopping, General cleaning of the house and Recurring household chores.",
           "themes": {
             "light": {
               "files": {
@@ -426,7 +426,7 @@
           }
         },
         "list": {
-          "alt": "The saved list “Weekly Household Checklist for a Family of Four” in the Hey Genda Web app, with 6 tasks.",
+          "alt": "The saved list “Weekly Household Checklist for a Family of Four” in the Todelora Web app, with 6 tasks.",
           "themes": {
             "light": {
               "files": {
@@ -481,7 +481,7 @@
       ],
       "shots": {
         "prompt": {
-          "alt": "Plan for me in the Hey Genda Web app with the prompt filled in: “Create a four-week revision checklist for mathematics and history exams, with practice sessions, review days and rest breaks.”",
+          "alt": "Plan for me in the Todelora Web app with the prompt filled in: “Create a four-week revision checklist for mathematics and history exams, with practice sessions, review days and rest breaks.”",
           "themes": {
             "light": {
               "files": {
@@ -512,7 +512,7 @@
           }
         },
         "result": {
-          "alt": "The plan Hey Genda suggested, before saving: “Four-week revision checklist for mathematics and history exams” with 10 tasks, starting with Initial setup and planning for revision, Mathematics practice session 1, History study session 1 and Rest and light review day.",
+          "alt": "The pla Todelora suggested, before saving: “Four-week revision checklist for mathematics and history exams” with 10 tasks, starting with Initial setup and planning for revision, Mathematics practice session 1, History study session 1 and Rest and light review day.",
           "themes": {
             "light": {
               "files": {
@@ -543,7 +543,7 @@
           }
         },
         "list": {
-          "alt": "The saved list “Four-week revision checklist for mathematics and history exams” in the Hey Genda Web app, with 10 tasks.",
+          "alt": "The saved list “Four-week revision checklist for mathematics and history exams” in the Todelora Web app, with 10 tasks.",
           "themes": {
             "light": {
               "files": {
@@ -594,7 +594,7 @@
       ],
       "shots": {
         "prompt": {
-          "alt": "Plan for me in the Hey Genda Web app with the prompt filled in: “Create an eight-week checklist for moving to a new apartment, including packing, utilities, address changes, cleaning and moving day.”",
+          "alt": "Plan for me in the Todelora Web app with the prompt filled in: “Create an eight-week checklist for moving to a new apartment, including packing, utilities, address changes, cleaning and moving day.”",
           "themes": {
             "light": {
               "files": {
@@ -625,7 +625,7 @@
           }
         },
         "result": {
-          "alt": "The plan Hey Genda suggested, before saving: “Eight-week moving checklist” with 6 tasks, starting with Week 1: Initial preparation and sorting, Week 2: Notifications and utility arrangements, Week 3-4: Early packing and labeling and Week 5-6: Packing remaining items and cleaning.",
+          "alt": "The pla Todelora suggested, before saving: “Eight-week moving checklist” with 6 tasks, starting with Week 1: Initial preparation and sorting, Week 2: Notifications and utility arrangements, Week 3-4: Early packing and labeling and Week 5-6: Packing remaining items and cleaning.",
           "themes": {
             "light": {
               "files": {
@@ -656,7 +656,7 @@
           }
         },
         "list": {
-          "alt": "The saved list “Eight-week moving checklist” in the Hey Genda Web app, with 6 tasks.",
+          "alt": "The saved list “Eight-week moving checklist” in the Todelora Web app, with 6 tasks.",
           "themes": {
             "light": {
               "files": {
@@ -706,7 +706,7 @@
       ],
       "shots": {
         "prompt": {
-          "alt": "Plan for me in the Hey Genda Web app with the prompt filled in: “Help me list what I need to do today around work, grocery shopping, exercise and family time. Keep the list realistic and include breaks.”",
+          "alt": "Plan for me in the Todelora Web app with the prompt filled in: “Help me list what I need to do today around work, grocery shopping, exercise and family time. Keep the list realistic and include breaks.”",
           "themes": {
             "light": {
               "files": {
@@ -737,7 +737,7 @@
           }
         },
         "result": {
-          "alt": "The plan Hey Genda suggested, before saving: “Balanced daily agenda for work, shopping, exercise, and family time” with 5 tasks, starting with Work on key tasks and communications, Go grocery shopping, Exercise session and Family time.",
+          "alt": "The pla Todelora suggested, before saving: “Balanced daily agenda for work, shopping, exercise, and family time” with 5 tasks, starting with Work on key tasks and communications, Go grocery shopping, Exercise session and Family time.",
           "themes": {
             "light": {
               "files": {
@@ -768,7 +768,7 @@
           }
         },
         "list": {
-          "alt": "The saved list “Balanced daily agenda for work, shopping, exercise, and family time” in the Hey Genda Web app, with 5 tasks.",
+          "alt": "The saved list “Balanced daily agenda for work, shopping, exercise, and family time” in the Todelora Web app, with 5 tasks.",
           "themes": {
             "light": {
               "files": {
@@ -818,7 +818,7 @@
       ],
       "shots": {
         "prompt": {
-          "alt": "Plan for me in the Hey Genda Web app with the prompt filled in: “Create a four-week beginner workout checklist with three sessions per week, rest days and a weekly progress review. Keep exercises editable so I can tailor them to my client.”",
+          "alt": "Plan for me in the Todelora Web app with the prompt filled in: “Create a four-week beginner workout checklist with three sessions per week, rest days and a weekly progress review. Keep exercises editable so I can tailor them to my client.”",
           "themes": {
             "light": {
               "files": {
@@ -849,7 +849,7 @@
           }
         },
         "result": {
-          "alt": "The plan Hey Genda suggested, before saving: “Four-Week Beginner Workout Plan with Editable Sessions, Rest Days, and Progress Reviews” with 5 tasks, starting with Create editable workout sessions for all four weeks, Plan workout and rest days weekly schedule, Set up weekly progress review sessions and Develop editable exercise checklist templates for each session.",
+          "alt": "The pla Todelora suggested, before saving: “Four-Week Beginner Workout Plan with Editable Sessions, Rest Days, and Progress Reviews” with 5 tasks, starting with Create editable workout sessions for all four weeks, Plan workout and rest days weekly schedule, Set up weekly progress review sessions and Develop editable exercise checklist templates for each session.",
           "themes": {
             "light": {
               "files": {
@@ -880,7 +880,7 @@
           }
         },
         "list": {
-          "alt": "The saved list “Four-Week Beginner Workout Plan with Editable Sessions, Rest Days, and Progress Reviews” in the Hey Genda Web app, with 5 tasks.",
+          "alt": "The saved list “Four-Week Beginner Workout Plan with Editable Sessions, Rest Days, and Progress Reviews” in the Todelora Web app, with 5 tasks.",
           "themes": {
             "light": {
               "files": {
@@ -930,7 +930,7 @@
       ],
       "shots": {
         "prompt": {
-          "alt": "Plan for me in the Hey Genda Web app with the prompt filled in: “Create a Monday-to-Friday homework checklist for a beginner algebra class, with practice, revision and a Friday review.”",
+          "alt": "Plan for me in the Todelora Web app with the prompt filled in: “Create a Monday-to-Friday homework checklist for a beginner algebra class, with practice, revision and a Friday review.”",
           "themes": {
             "light": {
               "files": {
@@ -961,7 +961,7 @@
           }
         },
         "result": {
-          "alt": "The plan Hey Genda suggested, before saving: “Beginner Algebra Weekly Homework Checklist (Monday to Friday)” with 5 tasks, starting with Monday: Learn and practice new algebra concepts, Tuesday: Practice solving linear equations, Wednesday: Practice inequalities and Thursday: Revision and reinforcement.",
+          "alt": "The pla Todelora suggested, before saving: “Beginner Algebra Weekly Homework Checklist (Monday to Friday)” with 5 tasks, starting with Monday: Learn and practice new algebra concepts, Tuesday: Practice solving linear equations, Wednesday: Practice inequalities and Thursday: Revision and reinforcement.",
           "themes": {
             "light": {
               "files": {
@@ -992,7 +992,7 @@
           }
         },
         "list": {
-          "alt": "The saved list “Beginner Algebra Weekly Homework Checklist (Monday to Friday)” in the Hey Genda Web app, with 5 tasks.",
+          "alt": "The saved list “Beginner Algebra Weekly Homework Checklist (Monday to Friday)” in the Todelora Web app, with 5 tasks.",
           "themes": {
             "light": {
               "files": {
@@ -1042,7 +1042,7 @@
       ],
       "shots": {
         "prompt": {
-          "alt": "Plan for me in the Hey Genda Web app with the prompt filled in: “Create a checklist for onboarding a new freelance design client, including preparation, kickoff, deliverables and follow-up.”",
+          "alt": "Plan for me in the Todelora Web app with the prompt filled in: “Create a checklist for onboarding a new freelance design client, including preparation, kickoff, deliverables and follow-up.”",
           "themes": {
             "light": {
               "files": {
@@ -1073,7 +1073,7 @@
           }
         },
         "result": {
-          "alt": "The plan Hey Genda suggested, before saving: “Freelance Design Client Onboarding Checklist” with 5 tasks, starting with Preparation Phase, Kickoff Meeting, Design Deliverables and Communication and Feedback Process.",
+          "alt": "The pla Todelora suggested, before saving: “Freelance Design Client Onboarding Checklist” with 5 tasks, starting with Preparation Phase, Kickoff Meeting, Design Deliverables and Communication and Feedback Process.",
           "themes": {
             "light": {
               "files": {
@@ -1104,7 +1104,7 @@
           }
         },
         "list": {
-          "alt": "The saved list “Freelance Design Client Onboarding Checklist” in the Hey Genda Web app, with 5 tasks.",
+          "alt": "The saved list “Freelance Design Client Onboarding Checklist” in the Todelora Web app, with 5 tasks.",
           "themes": {
             "light": {
               "files": {

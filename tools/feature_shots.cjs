@@ -25,7 +25,7 @@ const outDir = path.join(root, "public/images/features");
 fs.mkdirSync(outDir, { recursive: true });
 const manifestPath = path.join(root, "config/feature-shots.json");
 const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : { shots: {} };
-manifest.$comment = "Real captures of the Hey Genda apps on Dev for the feature pages (tools/capture/shared.cjs, " +
+manifest.$comment = "Real captures of the Todelora apps on Dev for the feature pages (tools/capture/shared.cjs, " +
   "tools/feature_shots.cjs): synthetic example.com accounts, light and dark of the same state. AL1-SPEC-0010 §4.1.";
 const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 

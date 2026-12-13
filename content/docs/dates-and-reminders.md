@@ -25,4 +25,4 @@ Add one or more reminders to a task. A reminder you dismissed on one device is n
 | Web | While a tab with the app is open. |
 
 On Android, the app asks for notification permission only when you add your first reminder. The lock screen shows
-"Hey Genda reminder" without the task title.
+"Todelora reminder" without the task title.

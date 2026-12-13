@@ -23,11 +23,11 @@
   "tools": [
     {
       "id": "heygenda",
-      "name": "Hey Genda",
+      "name": "Todelora",
       "url": "/",
       "category": "publisher",
       "publisher": true,
-      "disclosure": "Hey Genda is made by the publisher of this site. We describe it with the same fields as every other app, from our own product records.",
+      "disclosure": "Todelora is made by the publisher of this site. We describe it with the same fields as every other app, from our own product records.",
       "release": {"date": "2026-11-26", "text": "Test versions only: the first Dev build was published on 26 November 2026; there is no public release yet.", "url": "/whats-new/"},
       "status": "beta",
       "platforms": {"windows": "beta", "android": "beta", "web": "beta", "macos": "planned", "ios": "planned", "linux": "no"},

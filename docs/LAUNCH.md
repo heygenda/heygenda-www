@@ -47,12 +47,12 @@ Status of the public website against the readiness spec (AL1-SPEC-0013) and the 
 - Rollback: documented in the README; test once on the host.
 - Lighthouse (mobile): not run. Expected strong scores (static HTML, about 26 KB of CSS and JS before gzip, hero is HTML/CSS rather than an image; Google Tag Manager is the only third-party script and loads `async`). Known gap: images are PNG, not WebP/AVIF, because no converter was available; the largest is the 191 KB Windows screenshot, lazy-loaded below the fold.
 - Consent flow in a real browser (local, GTM hosts blocked): first visit shows the banner, no Google request, all four v2 signals denied, no cookies; Accept injects GTM once and grants analytics only; a revisit loads GTM right away; Cookie settings reopens the banner with focus on it; Decline deletes `_ga` cookies and removes GTM; a choice older than 12 months is asked again. 21 of 21 checks passed (2026-11-23). The banner measures 351×92 px on a 390 px phone and is one 60 px row on desktop.
-- Google Tag Manager in production: open `https://heygenda.com/` with GTM *Preview* or Tag Assistant and confirm the container loads and GA4 receives the page view, with no CSP errors in the browser console.
+- Google Tag Manager in production: open `https://todelora.com/` with GTM *Preview* or Tag Assistant and confirm the container loads and GA4 receives the page view, with no CSP errors in the browser console.
 - Keyboard and screen reader pass on real devices (menu focus handling, Escape, and outside-click are implemented; html-validate runs in CI).
 
 ## Launch order
 
-1. heygenda-infra provisions the dev landing server; a merge here deploys the dev variant; check `https://heygenda.dev/` (noindex, dev links, `/healthz`).
+1. heygenda-infra provisions the dev landing server; a merge here deploys the dev variant; check `https://todelora.dev/` (noindex, dev links, `/healthz`).
 2. Approve the prod infrastructure and the prod release of the same digest in heygenda-infra (`promote.yml`).
-3. The prod edge stack creates `heygenda.com` and `www.heygenda.com`; check `https://heygenda.com/`, `/healthz`, and `https://www.heygenda.com/` (→ permanent redirect to the apex).
-4. Clean up the old Hey Genda entries in shared-landing (heygenda-infra `docs/operations/shared-landing-migration.md`). Until then a full shared-landing deploy may rebuild a now unused `heygenda-landing` container, which exits because it has no `HEYGENDA_ENVIRONMENT`; no DNS points there, and other sites are not affected (`docker compose stop heygenda-landing` silences it).
+3. The prod edge stack creates `heygenda.com` and `www.heygenda.com`; check `https://todelora.com/`, `/healthz`, and `https://www.heygenda.com/` (→ permanent redirect to the apex).
+4. Clean up the old Todelora entries in shared-landing (heygenda-infra `docs/operations/shared-landing-migration.md`). Until then a full shared-landing deploy may rebuild a now unused `heygenda-landing` container, which exits because it has no `HEYGENDA_ENVIRONMENT`; no DNS points there, and other sites are not affected (`docker compose stop heygenda-landing` silences it).

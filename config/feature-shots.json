@@ -1,12 +1,12 @@
 {
-  "$comment": "Real captures of the Hey Genda apps on Dev for the feature pages (tools/capture/shared.cjs, tools/feature_shots.cjs): synthetic example.com accounts, light and dark of the same state. AL1-SPEC-0010 §4.1.",
+  "$comment": "Real captures of the Todelora apps on Dev for the feature pages (tools/capture/shared.cjs, tools/feature_shots.cjs): synthetic example.com accounts, light and dark of the same state. AL1-SPEC-0010 §4.1.",
   "shots": {
     "shared-together": {
       "captured": "2026-12-09",
       "source": "heygenda-web@d61a328 on app.heygenda.dev, Dev API (runtime config environment prod for the capture browser: no DEV badge)",
       "viewport": "1024×768 CSS px, device scale 2, en-US, Europe/Berlin",
       "command": "node tools/capture/shared.cjs <dir>",
-      "alt": "A shared list “Weekend groceries” in the Hey Genda Web app, mode Together, shared with one person: 2 of 5 tasks done, ticked by the other person, with the People section and the email invitation form.",
+      "alt": "A shared list “Weekend groceries” in the Todelora Web app, mode Together, shared with one person: 2 of 5 tasks done, ticked by the other person, with the People section and the email invitation form.",
       "themes": {
         "light": {
           "files": {
