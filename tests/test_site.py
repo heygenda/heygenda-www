@@ -1254,12 +1254,12 @@ class EnvironmentVariants(unittest.TestCase):
 
 
 class BrandLayout(unittest.TestCase):
-    """AL1-SPEC-0026 BRAND-03/18 (D-029): text-only two-tone wordmark in the header, the approved bird in the hero,
+    """AL1-SPEC-0028 V02 (D-046): text-only lowercase two-tone wordmark in the header, the approved leaves in the hero,
     no reserved banner space, in both variants."""
 
-    # D-027 generated/symbol/heygenda-symbol-256.png (heygenda-strategy 04-design/brand/generated/MANIFEST.json).
-    SYMBOL_256_SHA256 = "a71a3a03685bc055202ca2663451be14be925cc378e61a515d2963665dfba49a"
-    WORDMARK = '<span class="brand-tode">Tode</span><span class="brand-lora">lora</span>'
+    # D-046 generated/symbol/todelora-symbol-256.png (heygenda-strategy 04-design/brand/generated/MANIFEST.json).
+    SYMBOL_256_SHA256 = "7f9e46a9ff78bf0ed5a46479347543f58c6d4bd412f8116e12799a878f73c631"
+    WORDMARK = '<span class="brand-tode">tode</span><span class="brand-lora">lora</span>'
 
     @classmethod
     def setUpClass(cls):
@@ -1269,12 +1269,12 @@ class BrandLayout(unittest.TestCase):
     def variants(self):
         return ((self.dev_out, self.dev_cfg), (self.prod_out, self.prod_cfg))
 
-    def test_header_is_a_text_wordmark_without_the_bird_on_every_page(self):
+    def test_header_is_a_text_wordmark_without_the_symbol_on_every_page(self):
         for out, cfg in self.variants():
             for path in cfg["routes"]:
                 html = page_html(out, path)
                 header = html[html.index('<header class="site-header"'):html.index("</header>")]
-                brand = re.search(r'<a class="brand" href="[^"]+" aria-label="Todelora home">(.*?)</a>', header)
+                brand = re.search(r'<a class="brand" href="[^"]+" aria-label="Todelora">(.*?)</a>', header)
                 self.assertIsNotNone(brand, path)
                 self.assertEqual(brand.group(1), self.WORDMARK, path)
                 self.assertNotIn("<img", header, path)
@@ -1295,18 +1295,30 @@ class BrandLayout(unittest.TestCase):
         brand = re.search(r'<a class="brand brand--footer"[^>]*>(.*?)</a>', footer)
         self.assertEqual(brand.group(1), self.WORDMARK)
 
-    def test_hero_shows_the_approved_bird_above_the_headline(self):
+    def test_hero_shows_the_approved_leaves_above_the_headline(self):
         for html in (self.dev, self.prod):
             copy_html = html[html.index('<div class="hero-copy">'):html.index("</h1>")]
-            self.assertRegex(copy_html, r'<div class="hero-copy">\s*<img class="hero-bird" src="/images/heygenda-logo-256\.png(\?v=[0-9a-f]+)?" alt="" '
+            self.assertRegex(copy_html, r'<div class="hero-copy">\s*<img class="hero-logo" src="/images/todelora-symbol-256\.png(\?v=[0-9a-f]+)?" alt="" '
                                         r'width="256" height="256"[^>]*>\s*<h1 id="hero-title">')
-        digest = hashlib.sha256((build.ROOT / "public" / "images" / "heygenda-logo-256.png").read_bytes()).hexdigest()
-        self.assertEqual(digest, self.SYMBOL_256_SHA256, "the hero bird is the unchanged D-027 symbol")
+        digest = hashlib.sha256((build.ROOT / "public" / "images" / "todelora-symbol-256.png").read_bytes()).hexdigest()
+        self.assertEqual(digest, self.SYMBOL_256_SHA256, "the hero leaves are the unchanged D-046 symbol")
+        self.assertFalse(list((build.ROOT / "public").rglob("heygenda-logo*")), "the retired bird files are gone")
 
-    def test_wordmark_colors_are_the_text_and_link_tokens(self):
+    def test_wordmark_colors_are_the_text_and_wordmark_accent_tokens(self):
         css = (build.ROOT / "src" / "styles.css").read_text(encoding="utf-8")
         self.assertIn(".brand-tode { color: var(--text); }", css)
-        self.assertIn(".brand-lora { color: var(--link); }", css)
+        self.assertIn(".brand-lora { color: var(--wordmark-accent); }", css)
+        self.assertRegex(css, r"\.brand \{[^}]*font-weight: 600;[^}]*line-height: 1\.1; letter-spacing: -0\.035em;")
+
+    def test_manrope_is_self_hosted_with_its_license(self):
+        css = (build.ROOT / "src" / "styles.css").read_text(encoding="utf-8")
+        self.assertIn('src: url("/fonts/Manrope-VariableFont_wght.woff2") format("woff2");', css)
+        self.assertIn("--font: Manrope, system-ui,", css)
+        self.assertEqual(hashlib.sha256((build.ROOT / "public" / "fonts" / "Manrope-VariableFont_wght.woff2").read_bytes()).hexdigest(),
+                         "30b83738add8c9edd9e3450b98036a9a8fb5668d0cbd4eb0ce5fe6761197f21f")
+        self.assertIn("SIL OPEN FONT LICENSE Version 1.1", (build.ROOT / "public" / "fonts" / "OFL.txt").read_text(encoding="utf-8"))
+        for html in (self.dev, self.prod):
+            self.assertNotRegex(html, r"fonts\.(googleapis|gstatic)\.com")
         self.assertNotRegex(css, r"\.brand[^{]*\{[^}]*(box-shadow|text-shadow|border:|background)")
 
     def test_dev_footer_links_the_test_information_prod_does_not(self):
@@ -1557,16 +1569,18 @@ import design_lint  # noqa: E402
 class DesignTokens(unittest.TestCase):
     colors = json.loads((build.DESIGN / "tokens" / "colors.json").read_text(encoding="utf-8"))
 
-    def test_restored_palette_is_the_approved_windows_set(self):
-        # T01 / D-015: the first landing's Windows tokens (www 8ac3c27, windows Themes/Light.xaml and Dark.xaml).
+    def test_palette_is_the_approved_todelora_blue_set(self):
+        # D-046 (design-system 2.0.0, TODELORA-BRAND-PROPOSAL.md): the owner-approved muted-blue values.
         c = self.colors["color"]
-        expected = {"page": ("#F6F4FA", "#16151F"), "surface": ("#FFFFFF", "#1E1D2A"), "text": ("#2A2940", "#ECEBF5"),
-                    "text-muted": ("#5F5E7A", "#A4A3BE"), "border": ("#E2DFEE", "#33324A"), "link": ("#55569E", "#BEBFF2"),
-                    "brand": ("#6C6DB0", "#6C6DB0"), "brand-hover": ("#56579A", "#7E7FC2"), "warm": ("#F1C2AA", "#F4CDB9")}
+        expected = {"page": ("#F5F8FB", "#141D28"), "surface": ("#FFFFFF", "#1B2938"), "surface-subtle": ("#EDF3F7", "#223346"),
+                    "hover": ("#E7EFF5", "#293E52"), "selected": ("#DCE9F3", "#304B63"), "text": ("#23374B", "#E8EFF5"),
+                    "text-muted": ("#52687B", "#AEC0D0"), "border": ("#CCD9E4", "#40576B"), "link": ("#2468B5", "#A4C7E4"),
+                    "brand": ("#2468B5", "#69A9EE"), "brand-hover": ("#1C5596", "#85BCF5"), "on-brand": ("#FFFFFF", "#142536"),
+                    "focus": ("#2468B5", "#69A9EE"), "wordmark-accent": ("#2468B5", "#69A9EE")}
         for name, (light, dark) in expected.items():
             self.assertEqual((c[name]["light"], c[name]["dark"]), (light, dark), name)
-            self.assertEqual(c[name]["status"], "approved", name)
-        self.assertNotIn("#55518F", json.dumps(self.colors), "the retired logo palette must not come back")
+        for retired in ("#55518F", "#6C6DB0", "#55569E", "#BEBFF2"):
+            self.assertNotIn(retired, json.dumps(self.colors["color"]), "the retired purple palette must not come back")
 
     def test_generated_css_carries_every_token_for_both_themes(self):
         css = build.token_css()

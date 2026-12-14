@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 
 // Functional behavior in Chromium, Firefox and WebKit (AL1-SPEC-0014 §12).
-const TOKENS = { light: { page: "rgb(246, 244, 250)", text: "rgb(42, 41, 64)" }, dark: { page: "rgb(22, 21, 31)", text: "rgb(236, 235, 245)" } };
+const TOKENS = { light: { page: "rgb(245, 248, 251)", text: "rgb(35, 55, 75)" }, dark: { page: "rgb(20, 29, 40)", text: "rgb(232, 239, 245)" } };  // D-046 blue
 
 test("T26 Light, Dark and System set the approved tokens", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
