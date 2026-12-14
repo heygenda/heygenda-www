@@ -393,7 +393,7 @@ strong { font-weight: 600; }
 /* Available plans first; future paid plans in their own labelled group (AL1-SPEC-0028 V10) */
 .plan-groups { display: grid; gap: var(--s7); }
 @media (min-width: 1280px) { .plan-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); } }
-.plan-group { display: grid; gap: var(--s4); align-content: start; }
+.plan-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start; min-width: 0; }
 .plan-group-title { font-size: 1.375rem; }
 .plan-group-intro { color: var(--text-muted); }
 .plan-group--later .cadence-toggle { justify-self: start; margin: 0; }
@@ -402,7 +402,7 @@ strong { font-weight: 600; }
 .plan-action--later { grid-template-rows: 1fr; }
 .plan-action--later p { min-height: 0; text-align: left; }
 .compare th.compare-later, .compare td.compare-later { background: var(--surface-subtle); }
-.plan-name { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); font-size: 1.25rem; }
+.plan-name { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); font-size: 1.25rem; }
 .plan-price { font-size: 2rem; font-weight: 700; line-height: 1.1; }
 .plan-period { margin-left: var(--s2); font-size: 0.9375rem; font-weight: 500; color: var(--text-muted); }
 .plan-for { color: var(--text-muted); min-height: 3.2em; }
