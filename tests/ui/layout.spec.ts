@@ -228,18 +228,21 @@ for (const route of ["/", "/pricing/"]) {
       const cards = await boxes(page, ".plans .plan");
       expect(cards).toHaveLength(4);
       expect(spread(cards.map((c) => c.width))).toBeLessThanOrEqual(2);
-      const rows = new Map<number, number[]>();
-      const prices = await boxes(page, ".plans .plan-price:not([hidden])");
-      const actions = await boxes(page, ".plans .plan-action .button");
-      cards.forEach((c, i) => {
-        const key = Math.round(c.y);
-        rows.set(key, [...(rows.get(key) || []), i]);
-      });
-      for (const idx of rows.values()) {
-        expect(spread(idx.map((i) => prices[i].y)), "price tops").toBeLessThanOrEqual(2);
-        expect(spread(idx.map((i) => actions[i].y)), "action tops").toBeLessThanOrEqual(2);
-        expect(spread(idx.map((i) => actions[i].height)), "action heights").toBeLessThanOrEqual(1);
+      // Two groups (available now, coming later): rows line up within each group (AL1-SPEC-0028 V10).
+      for (const group of [".plan-group:not(.plan-group--later)", ".plan-group--later"]) {
+        const gcards = await boxes(page, `${group} .plan`);
+        const prices = await boxes(page, `${group} .plan-price:not([hidden])`);
+        const notes = await boxes(page, `${group} .plan-action`);
+        const rows = new Map<number, number[]>();
+        gcards.forEach((c, i) => rows.set(Math.round(c.y), [...(rows.get(Math.round(c.y)) || []), i]));
+        for (const idx of rows.values()) {
+          expect(spread(idx.map((i) => prices[i].y)), `${group} price tops`).toBeLessThanOrEqual(2);
+          expect(spread(idx.map((i) => notes[i].y)), `${group} action tops`).toBeLessThanOrEqual(2);
+        }
       }
+      const actions = await boxes(page, ".plans .plan-action .button");
+      expect(actions).toHaveLength(2);
+      if (Math.abs(actions[0].y - actions[1].y) <= 2) expect(spread(actions.map((a) => a.height)), "action heights").toBeLessThanOrEqual(1);
     });
   }
 }

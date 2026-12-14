@@ -254,14 +254,30 @@ class Positioning(unittest.TestCase):
     def test_desktop_extras_are_secondary_and_labelled(self):
         self.assertIn("The Windows app also includes\n  Mail, Calendar, Notes and Contacts as extras", self.html)
         features = page_html(self.out, "/features/")
-        self.assertIn('id="desktop-extras"', features)
-        self.assertIn("Not part of the mobile and Web apps", features)
+        self.assertIn("The Windows app also includes Mail, Calendar, Notes and Contacts.", features)
+        platforms = page_html(self.out, "/features/platforms/")
+        self.assertIn('id="desktop-extras"', platforms)
+        self.assertIn("Not part of the mobile and Web apps", platforms)
+
+    def test_features_page_is_benefit_led(self):
+        """AL1-SPEC-0028 V12: benefits, real captures and one start-free action; the matrix is a secondary page."""
+        features = page_html(self.out, "/features/")
+        self.assertIn("Make time for what matters.", features)
+        for title in ("Capture tasks quickly", "Organize lists and priorities", "Plan your day and see your calendar",
+                      "Recurring tasks and reminders", "Works offline, no account needed",
+                      "Share lists with family and friends", "Coming later — not available yet"):
+            self.assertIn(title, features)
+        self.assertIn('data-cta="features-get-app"', features)
+        self.assertNotIn('class="availability"', features)
+        self.assertNotRegex(features, r">(Partly|Blocked|Planned)<")
+        self.assertIn('href="/features/platforms/"', features)
+        self.assertIn('class="availability"', page_html(self.out, "/features/platforms/"))
 
     def test_shared_lists_are_stated_truthfully(self):
         # Shared lists exist on Windows, Android and the Web (free with an account); the group plan is planned.
         text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", self.html))
         self.assertIn("Shared lists work in the test versions on Windows, Android and the Web, free with an account", text)
-        self.assertIn("Friends & Family is a planned plan for five people", text.replace("&amp;", "&"))
+        self.assertIn("Friends & Family is planned for later and is not available yet: five people", text.replace("&amp;", "&"))
         for path in ("/", "/pricing/", "/faq/"):
             page = page_html(self.out, path) if path != "/" else self.html
             self.assertNotRegex(page, r"[Ss]hared lists[^.]{0,40}\(coming\)")
@@ -304,10 +320,23 @@ class Pricing(unittest.TestCase):
             card = card[:card.index("</article>")]
             self.assertIn(f'<p class="plan-price" data-cadence="year">{year}<span class="plan-period">per year</span>', card)
             self.assertIn(f'<p class="plan-price" data-cadence="month" hidden>{month}<span class="plan-period">per month</span>', card)
-            self.assertIn(f"{per_month} a month, billed {year} once a year. Save 50% against monthly.", card)
+            self.assertIn(f"{per_month} a month, billed {year} once a year.</p>", card)
+            self.assertNotIn("Save ", card)
             self.assertIn(f"Billed {month} every month.", card)
             self.assertIn('class="plan-for"', card)
-        self.assertIn("5 included, you count as one", self.pricing)
+        self.assertIn("5 people, you count as one", self.pricing)
+        for pid in ("personal", "family"):
+            card = self.pricing[self.pricing.index(f'data-plan="{pid}"'):]
+            card = card[:card.index("</article>")]
+            self.assertIn('<span class="status status--later">Not available yet</span>', card)
+            self.assertIn("Planned price, VAT included", card)
+            self.assertNotIn("plan--featured", card)
+        now = self.pricing.index("Available now")
+        later = self.pricing.index("Coming later — not available yet")
+        self.assertLess(now, later)
+        self.assertLess(self.pricing.index('data-plan="free"'), later)
+        self.assertGreater(self.pricing.index('data-plan="personal"'), later)
+        self.assertIn('scope="colgroup" colspan="2">Available now</th>', self.pricing)
         self.assertEqual(self.pricing.count("per year</span>"), 2)
         self.assertNotRegex(self.pricing, r"€10 a year|€25|introductory|€1\b", "no stale D-005 offer (AL1-SPEC-0023 §9)")
 
@@ -354,12 +383,10 @@ class Pricing(unittest.TestCase):
             toggle = toggle[:toggle.index("</div>")]
             self.assertIn('data-cadence-choice="year" aria-pressed="true"', toggle)
             self.assertIn('data-cadence-choice="month" aria-pressed="false"', toggle)
-            self.assertIn("save 50%", toggle)
+            self.assertNotIn("save", toggle.lower())
 
-    def test_saving_is_computed_from_the_displayed_prices(self):
-        self.assertEqual(build.annual_saving_percent({"price": "€30", "monthlyPrice": "€5"}), 50)
-        # A rounded store price never inflates the claim: 12 x 4.99 = 59.88 against 30.99 is 48.2 %, shown as 48 %.
-        self.assertEqual(build.annual_saving_percent({"price": "€30.99", "monthlyPrice": "€4.99"}), 48)
+    def test_no_saving_claim_and_no_unverifiable_claims(self):
+        self.assertNotRegex(self.pricing, r"(?i)save \d+ ?%", "no annual saving note (owner, 2026-12-14)")
         self.assertNotIn("Most popular", self.pricing)  # no unverifiable claims
 
     def test_no_checkout_and_no_disabled_buttons(self):
@@ -368,14 +395,18 @@ class Pricing(unittest.TestCase):
             self.assertNotIn("disabled", re.sub(r'<input[^>]*>', "", html.split('class="plans')[-1].split("</section>")[0]))
             self.assertNotRegex(html, r"checkout|Buy now|Subscribe now|Upgrade to")
         actions = re.findall(r'data-cta="(plan-[a-z-]+)" data-plan="([a-z]+)"', self.pricing)
-        self.assertEqual(dict((p, c) for c, p in actions),
-                         {"unregistered": "plan-get-app", "free": "plan-sign-in", "personal": "plan-demo", "family": "plan-demo"})
+        self.assertEqual(dict((p, c) for c, p in actions), {"unregistered": "plan-get-app", "free": "plan-sign-in"},
+                         "future paid plans have no purchase, upgrade or demo button (AL1-SPEC-0028 V10)")
 
-    def test_planned_price_notice_and_unconfirmed_limits(self):
+    def test_planned_price_notice_and_no_provisional_amounts(self):
         for html in (self.html, self.pricing):
-            self.assertIn("Payments are not open yet: in the test version nothing can be bought", html)
-        self.assertIn("amount to be confirmed", self.pricing)
-        self.assertIn("Monthly allowance, to be confirmed", self.pricing)
+            self.assertIn("are planned for later and are not available yet", html)
+            self.assertIn("Payments are not open: nothing can be bought and nothing is charged.", html)
+        self.assertNotRegex(self.pricing, r"(?i)to be confirmed|can be bought today|nothing to buy",
+                            "no provisional amounts or purchase-status rows (AL1-SPEC-0028 V11)")
+        for path in ("/", "/pricing/", "/features/", "/faq/"):
+            html = self.html if path == "/" else page_html(self.out, path)
+            self.assertNotRegex(html, r"(?i)€25\b|save \d+ ?%|half as much", f"{path}: only approved prices, no saving claims (V09)")
         self.assertNotRegex(self.pricing, r"\b\d+ ?GB\b", "no storage quota is promised before it is approved")
         self.assertNotRegex(self.pricing, r"(?i)buy now|checkout|subscribe now")
 

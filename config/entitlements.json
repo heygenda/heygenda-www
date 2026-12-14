@@ -5,7 +5,8 @@
     "planning": "heygenda-backend internal/planning/store.go default allowances (provisional; admin-adjustable)",
     "sharing": "heygenda-backend internal/sharedlists @ 383c1f0; clients: windows 7906524, android 7b1b70a, web 8369b34",
     "attachments": "todo.attachments entitlement (Personal, Friends & Family); web 768832a gates Free accounts",
-    "checked": "2026-12-08"
+    "checked": "2026-12-14",
+    "presentation": "AL1-SPEC-0028 V11: customer benefits only; no provisional amounts or purchase-status rows. Free task allowance (D-034, 10,000 hosted tasks) is not shown until the backend enforces it."
   },
   "plans": [
     "unregistered",
@@ -15,16 +16,12 @@
   ],
   "rows": [
     {
-      "id": "account",
-      "label": "Account",
+      "id": "local",
+      "label": "Tasks, lists, My Day, repeats and reminders",
       "cells": [
         [
-          "no",
-          "Not needed"
-        ],
-        [
           "yes",
-          "Free account"
+          "Yes"
         ],
         [
           "yes",
@@ -32,13 +29,17 @@
         ],
         [
           "yes",
-          "One per person"
+          "Yes"
+        ],
+        [
+          "yes",
+          "Yes"
         ]
       ]
     },
     {
-      "id": "local",
-      "label": "Tasks, lists, My Day, repeats and reminders on your device",
+      "id": "offline",
+      "label": "Works offline",
       "cells": [
         [
           "yes",
@@ -60,11 +61,11 @@
     },
     {
       "id": "sharing",
-      "label": "Shared lists, assignments and progress",
+      "label": "Share lists with family and friends",
       "cells": [
         [
           "no",
-          "Needs an account"
+          "With a free account"
         ],
         [
           "yes",
@@ -82,7 +83,7 @@
     },
     {
       "id": "sync",
-      "label": "Sync and backup between your devices",
+      "label": "Private sync and backup across your devices",
       "cells": [
         [
           "no",
@@ -98,7 +99,7 @@
         ],
         [
           "yes",
-          "Yes"
+          "Yes, for each person"
         ]
       ]
     },
@@ -108,7 +109,7 @@
       "cells": [
         [
           "partial",
-          "On this device only"
+          "On this device"
         ],
         [
           "no",
@@ -121,28 +122,6 @@
         [
           "yes",
           "Yes, synced"
-        ]
-      ]
-    },
-    {
-      "id": "storage",
-      "label": "Cloud storage",
-      "cells": [
-        [
-          "no",
-          "No"
-        ],
-        [
-          "no",
-          "No"
-        ],
-        [
-          "tbc",
-          "Included, amount to be confirmed"
-        ],
-        [
-          "tbc",
-          "Shared, amount to be confirmed"
         ]
       ]
     },
@@ -159,56 +138,34 @@
           "No"
         ],
         [
-          "tbc",
-          "Monthly allowance, to be confirmed"
-        ],
-        [
-          "tbc",
-          "Monthly allowance, to be confirmed"
-        ]
-      ]
-    },
-    {
-      "id": "archive",
-      "label": "Mail archive (Windows app)",
-      "cells": [
-        [
-          "no",
-          "No"
-        ],
-        [
-          "no",
-          "No"
+          "yes",
+          "Monthly allowance"
         ],
         [
           "yes",
-          "Yes"
-        ],
-        [
-          "yes",
-          "Yes"
+          "Monthly allowance"
         ]
       ]
     },
     {
       "id": "people",
-      "label": "People",
+      "label": "Private accounts",
       "cells": [
         [
           "yes",
-          "1"
+          "Just you"
         ],
         [
           "yes",
-          "1"
+          "Just you"
         ],
         [
           "yes",
-          "1"
+          "Just you"
         ],
         [
           "yes",
-          "5 included, you count as one"
+          "5 people, you count as one"
         ]
       ]
     },
@@ -231,28 +188,6 @@
         [
           "yes",
           "€60 a year or €10 a month"
-        ]
-      ]
-    },
-    {
-      "id": "buy",
-      "label": "Can be bought today",
-      "cells": [
-        [
-          "yes",
-          "Nothing to buy"
-        ],
-        [
-          "yes",
-          "Nothing to buy"
-        ],
-        [
-          "no",
-          "Not yet: payments not open"
-        ],
-        [
-          "no",
-          "Not yet: payments not open"
         ]
       ]
     }

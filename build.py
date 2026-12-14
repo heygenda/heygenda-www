@@ -468,8 +468,10 @@ def validate_plans(config: dict) -> None:
             raise ConfigError("plan 'family': the people included must match the billing catalog")
         if re.search(r"introductory|€1\b|trial", json.dumps(plan, ensure_ascii=False), re.I):
             raise ConfigError(f"plan {plan['id']!r}: no introductory offer or trial is authorized (D-026)")
-        if plan["ctaKind"] not in ("get-app", "sign-in", "demo"):
-            raise ConfigError(f"plan {plan['id']!r}: ctaKind must be get-app, sign-in or demo (never a checkout)")
+        if plan["ctaKind"] not in ("get-app", "sign-in", "none"):
+            raise ConfigError(f"plan {plan['id']!r}: ctaKind must be get-app, sign-in or none (never a checkout or demo)")
+        if (plan["ctaKind"] == "none") != (plan["id"] in PAID_PLAN_IDS and not CATALOG["checkout_available"]):
+            raise ConfigError(f"plan {plan['id']!r}: future paid plans have no button; available plans have one (V10)")
         if plan["id"] not in PAID_PLAN_IDS:
             for item in plan["includes"]:
                 if PAID_ONLY_WORDS.search(item):
@@ -843,8 +845,8 @@ def magic_lists(config: dict) -> str:
               <div class="app-actions"><span class="app-chip">Discard</span><span class="app-chip app-chip--primary">Save list</span></div></div></li>
         </ol>
         <ul class="facts">
-          <li class="fact">{icon("users", "icon", 20)}<span><strong>Needs an account.</strong> Included in Personal and
-            Friends &amp; Family; each plan has a monthly allowance (final limits to be confirmed).</span></li>
+          <li class="fact">{icon("users", "icon", 20)}<span><strong>Needs an account.</strong> Planned for Personal and
+            Friends &amp; Family, which are not available yet; each will have a monthly allowance.</span></li>
           <li class="fact">{icon("check", "icon", 20)}<span><strong>You decide.</strong> Nothing is added until you save,
             and suggestions can be wrong, so check them.</span></li>
           <li class="fact">{icon("shield", "icon", 20)}<span><strong>Only what you ask.</strong> Your request is sent for the
@@ -888,9 +890,10 @@ def friends_family(config: dict) -> str:
           <div>
             <ul class="tiles">{tiles}</ul>
             <p class="fact ff-note">{icon("lock", "icon", 20)}<span><strong>Private accounts, planned
-              group plan.</strong> Friends &amp; Family is a planned plan for five people at €25 a year. Everyone keeps a
-              private account: paying for the group never gives anyone access to another member's own tasks. Payments are
-              not open yet.</span></p>
+              group plan.</strong> Friends &amp; Family is planned for later and is not available yet: five people for a
+              planned {PLAN_PRICES["family"]} a year or {PLAN_MONTHLY["family"]} a month. Everyone keeps a private account:
+              paying for the group will never give anyone access to another member's own tasks. Payments are not open
+              yet.</span></p>
           </div>
         </div>
       </div>
@@ -933,6 +936,8 @@ def plan_action(config: dict, plan: dict) -> str:
     """Every plan button leads somewhere that works today: never a checkout or a fake purchase (§7.7, T19)."""
     kind = plan["ctaKind"]
     pid = esc(plan["id"])
+    if kind == "none":  # future paid plan: no purchase, upgrade or demo button (AL1-SPEC-0028 V10)
+        return f'<div class="plan-action plan-action--later"><p>{esc(plan["availability"])}</p></div>'
     if kind == "sign-in" and login_url(config):
         button = f'<a class="button button--secondary button--block" {link_attrs(login_url(config))} data-cta="plan-sign-in" data-plan="{pid}">Create a free account</a>'
     elif kind == "demo" and demo_url(config):
@@ -958,13 +963,6 @@ def price_pair_text(plan_id: str) -> str:
     return f"{PLAN_PRICES[plan_id]} a year or {PLAN_MONTHLY[plan_id]} a month"
 
 
-def annual_saving_percent(plan: dict) -> int:
-    """Saving of the annual price against twelve monthly payments, from the displayed prices; rounded down, so the
-    site never claims more than the real saving (AL1-SPEC-0023 §3.1)."""
-    twelve = euros(plan["monthlyPrice"]) * 12
-    return int((twelve - euros(plan["price"])) * 100 // twelve)
-
-
 def price_html(plan: dict) -> str:
     """Annual by default; the monthly variant is revealed by the cadence toggle (main.js). The actual amount billed and
     its frequency are always shown next to a monthly equivalent."""
@@ -973,11 +971,9 @@ def price_html(plan: dict) -> str:
         return f'<p class="plan-price">{esc(plan["price"])}{period}</p>'
     annual, monthly = plan["price"], plan["monthlyPrice"]
     equivalent = money(euros(annual) / 12)
-    saving = annual_saving_percent(plan)
-    return (f'<div class="plan-prices">'
+    return (f'<div class="plan-prices"><p class="plan-planned">Planned price, VAT included</p>'
             f'<p class="plan-price" data-cadence="year">{esc(annual)}<span class="plan-period">per year</span></p>'
-            f'<p class="plan-billing" data-cadence="year">{esc(equivalent)} a month, billed {esc(annual)} once a year. '
-            f'Save {saving}% against monthly.</p>'
+            f'<p class="plan-billing" data-cadence="year">{esc(equivalent)} a month, billed {esc(annual)} once a year.</p>'
             f'<p class="plan-price" data-cadence="month" hidden>{esc(monthly)}<span class="plan-period">per month</span></p>'
             f'<p class="plan-billing" data-cadence="month" hidden>Billed {esc(monthly)} every month. '
             f'{esc(money(euros(monthly) * 12))} over a year.</p></div>')
@@ -985,24 +981,23 @@ def price_html(plan: dict) -> str:
 
 def cadence_toggle(config: dict) -> str:
     """Annual / monthly switch for the plan cards. Without JavaScript the annual prices stay visible."""
-    paid = [p for p in config["plans"] if p.get("monthlyPrice")]
-    saving = min(annual_saving_percent(p) for p in paid) if paid else 0
     return (f'<div class="cadence-toggle" role="group" aria-label="Billing period">'
-            f'<button type="button" data-cadence-choice="year" aria-pressed="true">Annual'
-            f'<span class="cadence-save">save {saving}%</span></button>'
+            f'<button type="button" data-cadence-choice="year" aria-pressed="true">Annual</button>'
             f'<button type="button" data-cadence-choice="month" aria-pressed="false">Monthly</button></div>')
 
 
-def plan_cards(config: dict, heading: str = "h3") -> str:
-    """Four equal plan cards: who it is for, what it includes, what it does not, availability and an honest action."""
+def plan_cards(config: dict, heading: str = "h3", ids: tuple[str, ...] | None = None) -> str:
+    """Equal plan cards: who it is for, what it includes, what it does not, availability and an honest action."""
     out = []
     sub = f"h{int(heading[1]) + 1}"  # the hidden list headings sit one level below the plan name (WCAG heading order)
-    for p in config["plans"]:
+    for p in (x for x in config["plans"] if ids is None or x["id"] in ids):
         inc = "".join(f'<li>{icon("check", "icon", 20)}<span>{esc(x)}</span></li>' for x in p["includes"])
         exc = "".join(f'<li>{icon("close", "icon", 20)}<span>{esc(x)}</span></li>' for x in p.get("excludes", []))
         exc_html = f'<div><{sub} class="visually-hidden">Not included</{sub}><ul class="check-list check-list--no">{exc}</ul></div>' if exc else ""
         featured = " plan--featured" if p.get("featured") else ""
         extra = f'<span class="status">{esc(p["badge"])}</span>' if p.get("badge") else ""
+        if p["id"] in PAID_PLAN_IDS and not CATALOG["checkout_available"]:
+            extra = '<span class="status status--later">Not available yet</span>'
         out.append(f"""<li><article class="plan card{featured}" data-plan="{esc(p["id"])}">
   <{heading} class="plan-name">{esc(p["name"])}{extra}</{heading}>
   {price_html(p)}
@@ -1011,6 +1006,28 @@ def plan_cards(config: dict, heading: str = "h3") -> str:
   {plan_action(config, p)}
 </article></li>""")
     return "\n".join(out)
+
+
+AVAILABLE_PLAN_IDS = ("unregistered", "free")
+
+
+def plan_groups(config: dict, heading: str = "h3") -> str:
+    """Available plans first, future paid plans in their own clearly labelled group (AL1-SPEC-0028 V10). The cadence
+    toggle belongs to the future group: only those plans have an annual and a monthly price."""
+    card = f"h{int(heading[1]) + 1}"
+    return f"""<div class="plan-groups">
+  <section class="plan-group" aria-labelledby="plans-now-{heading}">
+    <{heading} id="plans-now-{heading}" class="plan-group-title">Available now</{heading}>
+    <p class="plan-group-intro">Free, in the test versions you can install or open today.</p>
+    <ul class="card-grid card-grid--2 plans">{plan_cards(config, card, AVAILABLE_PLAN_IDS)}</ul>
+  </section>
+  <section class="plan-group plan-group--later" aria-labelledby="plans-later-{heading}">
+    <{heading} id="plans-later-{heading}" class="plan-group-title">Coming later — not available yet</{heading}>
+    <p class="plan-group-intro">Planned paid plans. Nothing can be bought yet and nothing is charged.</p>
+    {cadence_toggle(config)}
+    <ul class="card-grid card-grid--2 plans">{plan_cards(config, card, PAID_PLAN_IDS)}</ul>
+  </section>
+</div>"""
 
 
 def price_notice(config: dict) -> str:
@@ -1352,8 +1369,7 @@ def render_home(config: dict, assets: dict, year: int, pages: dict, articles: li
         "FEATURE_ROWS": feature_rows(config),
         "MAGIC_LISTS": magic_lists(config),
         "FRIENDS_FAMILY": friends_family(config),
-        "PLAN_CARDS": plan_cards(config),
-        "CADENCE_TOGGLE": cadence_toggle(config),
+        "PLAN_GROUPS": plan_groups(config),
         "PRICE_NOTICE": price_notice(config),
         "ARTICLES": articles_preview(articles),
         "RETIREMENT_CALLOUT": retirement_callout(),
@@ -1446,8 +1462,9 @@ FEATURE_GROUPS = (("todo", "To-do", "The heart of Todelora, on every platform.")
                   ("desktop-extras", "Desktop extras", "Included in the Windows app for people who want everything in one window. Not part of the mobile and Web apps."))
 
 
-def render_features(config: dict, assets: dict, year: int, more: dict[str, str] | None = None) -> str:
-    """more: feature id -> path of its own page, when that page is built in this variant."""
+def render_platform_support(config: dict, assets: dict, year: int, more: dict[str, str] | None = None) -> str:
+    """The detailed availability reference per platform, linked from the Features page (AL1-SPEC-0028 V12: secondary,
+    never the primary marketing page). more: feature id -> path of its own page, when built in this variant."""
     more = more or {}
     plats = (("windows", "Windows"), ("android", "Android"), ("web", "Web"), ("macos", "Mac"), ("ios", "iPhone"))
     sections = []
@@ -1475,11 +1492,95 @@ def render_features(config: dict, assets: dict, year: int, more: dict[str, str] 
     legend = ('<p class="legend"><strong>Available</strong> in the versions you can install or open today (test versions). '
               '<strong>Partly</strong>: with the limit noted. <strong>Planned</strong>: being built or tested, not yet '
               'available to install. <strong>Blocked</strong>: waiting for a decision. Mac and iPhone apps are in development.</p>')
-    body = (page_head("Features", "Everything for your everyday tasks",
-                      "What Todelora does, and on which platforms it works today.")
+    body = (page_head("Platform support", "What works where",
+                      "Every feature and the platforms it works on today, in the test versions.")
             + f'<div class="container">{legend}</div>' + "\n".join(sections))
+    return shell(config, assets, year, path="/features/platforms/", title="Platform support",
+                 description="Which Todelora features work on Windows, Android and the Web today, and what is planned.",
+                 body=body, page="platforms", trail=[("Home", "/"), ("Features", "/features/"),
+                                                     ("Platform support", "/features/platforms/")])
+
+
+# The customer-facing Features page (AL1-SPEC-0028 V12): benefits, real captures, one start-free action.
+FEATURE_BENEFITS = (
+    ("capture", "Capture tasks quickly", "windows-myday",
+     "Write it down the moment you think of it. Add a task in a second, with a due date and a reminder if you want one.",
+     ["Quick add from anywhere in the app", "Steps for bigger tasks", "Search across all your lists"]),
+    ("organize", "Organize lists and priorities", "web-lists",
+     "Keep groceries, work and the weekend apart, and see what matters most at a glance.",
+     ["Lists and groups", "Important tasks marked with a star", "Tags for anything that spans lists"]),
+    ("plan", "Plan your day and see your calendar", "android-myday",
+     "Choose today's tasks in My Day and see your dated tasks on a calendar, so your week stays realistic.",
+     ["My Day for today's focus", "Planned view and a calendar of your tasks", "A fresh start every morning"]),
+    ("repeat", "Recurring tasks and reminders", "windows-lists",
+     "Bills, birthdays and chores come back on their own, and a reminder tells you when it is time.",
+     ["Daily, weekly, monthly or yearly repeats", "Reminders on your devices", "Due dates you can change in a tap"]),
+    ("offline", "Works offline, no account needed", "android-lists",
+     "Start right away without signing up. Your tasks stay on your device and keep working without a connection.",
+     ["No account, no password", "Your tasks stay on your device", "Export a copy whenever you like"]),
+)
+
+
+def render_features(config: dict, assets: dict, year: int, more: dict[str, str] | None = None) -> str:
+    more = more or {}
+    rows = []
+    for i, (fid, title, sid, text, points) in enumerate(FEATURE_BENEFITS):
+        if sid not in config["screenshots"]:
+            continue
+        platform = SCREENSHOT_IDS[sid][0]
+        items = "".join(f'<li>{icon("check", "icon", 20)}<span>{esc(p)}</span></li>' for p in points)
+        side = " feature-row--flip" if i % 2 else ""
+        frame = "device" if platform == "android" else "screen"
+        rows.append(f"""<section class="feature-row{side}" id="{fid}" aria-labelledby="{fid}-title">
+  <div class="feature-copy">
+    <h2 id="{fid}-title">{esc(title)}</h2>
+    <p>{esc(text)}</p>
+    <ul class="check-list">{items}</ul>
+  </div>
+  <figure class="shot" data-shot="{esc(sid)}"><div class="{frame}">{shot_pair(config, sid, SHOT_SIZES[platform])}</div></figure>
+</section>""")
+    share_more = (f' <a href="{esc(more["shared-lists"])}">More about shared lists</a>' if "shared-lists" in more else "")
+    shared = config["featureShots"].get("shared-together")
+    share_fig = (f'<figure class="shot" data-shot="shared-together"><div class="screen">'
+                 f'{shot_pictures(shared, SHOT_SIZES["web"], lazy=True)}</div></figure>' if shared else "")
+    rows.append(f"""<section class="feature-row{" feature-row--flip" if len(rows) % 2 else ""}" id="share" aria-labelledby="share-title">
+  <div class="feature-copy">
+    <h2 id="share-title">Share lists with family and friends</h2>
+    <p>Plan the shopping, the holiday or the move together. Everyone sees who does what, and ticked tasks update for
+      everybody. Free with a free account.{share_more}</p>
+    <ul class="check-list"><li>{icon("check", "icon", 20)}<span>Invite people by email</span></li>
+      <li>{icon("check", "icon", 20)}<span>Assign tasks and see progress</span></li>
+      <li>{icon("check", "icon", 20)}<span>Your own lists stay private</span></li></ul>
+  </div>
+  {share_fig}
+</section>""")
+    later = f"""<section class="section section--compact" aria-labelledby="later-title">
+      <div class="container">
+        <h2 id="later-title" class="section-title">Coming later — not available yet</h2>
+        <p class="section-intro">Planned for the paid plans Personal and Friends &amp; Family, which cannot be bought yet.</p>
+        <ul class="tiles">
+          <li class="tile card">{icon("sync", "icon", 24)}<div><h3>Private sync and backup</h3><p>The same tasks on all your devices, backed up.</p></div></li>
+          <li class="tile card">{icon("box", "icon", 24)}<div><h3>Files on tasks, synced</h3><p>Attachments that follow your tasks to every device.</p></div></li>
+          <li class="tile card">{icon("sparkles", "icon", 24)}<div><h3>Plan for me</h3><p>Describe a goal and get a list to edit before you save it.</p></div></li>
+          <li class="tile card">{icon("users", "icon", 24)}<div><h3>Five private accounts</h3><p>Friends &amp; Family covers five people, each with their own private tasks.</p></div></li>
+        </ul>
+        <p class="section-more"><a href="/pricing/">See plans and planned prices</a></p>
+      </div>
+    </section>"""
+    cta = f"""<section class="section section--compact" aria-labelledby="start-title">
+      <div class="container section-head">
+        <h2 id="start-title">Start free today</h2>
+        <p class="section-intro">On Windows, Android and the Web, in the test versions. Mac and iPhone apps are in development.</p>
+        <div class="cta-row cta-row--center"><a class="button button--primary" href="/downloads/" data-cta="features-get-app">Get App</a></div>
+        <p class="platform-later">The Windows app also includes Mail, Calendar, Notes and Contacts.
+          <a href="/features/platforms/">See what works on each platform</a></p>
+      </div>
+    </section>"""
+    body = (page_head("Features", "Make time for what matters.",
+                      "A calm to-do app for your day, your lists and the people you share them with.")
+            + f'<div class="container features-benefits">{"".join(rows)}</div>' + later + cta)
     return shell(config, assets, year, path="/features/", title="Features",
-                 description="My Day, lists, repeating tasks, reminders, tags and Plan for me, with availability per platform.",
+                 description="Capture tasks quickly, organize lists, plan your day, repeat tasks with reminders, use it offline without an account and share lists for free.",
                  body=body, page="features", trail=[("Home", "/"), ("Features", "/features/")])
 
 
@@ -1487,17 +1588,26 @@ ENT_CLASS = {"yes": "ent-yes", "no": "ent-no", "partial": "ent-planned", "tbc": 
 
 
 def render_pricing(config: dict, assets: dict, year: int) -> str:
+    """Plans & Pricing (AL1-SPEC-0028 V09–V11): available plans first, future paid plans labelled as not available
+    yet, no saving claims, and a short customer-benefit comparison grouped by availability."""
     ent = config["entitlements"]
-    head = "".join(f'<th scope="col">{esc(p["name"])}</th>' for p in config["plans"])
+    plans = {p["id"]: p for p in config["plans"]}
+    now, later = AVAILABLE_PLAN_IDS, PAID_PLAN_IDS
+    group_head = (f'<tr><td></td><th scope="colgroup" colspan="{len(now)}">Available now</th>'
+                  f'<th scope="colgroup" colspan="{len(later)}" class="compare-later">Coming later — not available yet</th></tr>')
+    later_cls = ' class="compare-later"'
+    names = "".join(f'<th scope="col"{later_cls if pid in later else ""}>{esc(plans[pid]["name"])}</th>'
+                    for pid in now + later)
+    order = [PLAN_IDS.index(pid) for pid in now + later]
     rows = "".join(f'<tr id="compare-{esc(r["id"])}"><th scope="row">{esc(r["label"])}</th>'
-                   + "".join(f'<td class="{ENT_CLASS[st]}">{esc(text)}</td>' for st, text in r["cells"]) + "</tr>"
+                   + "".join(f'<td class="{ENT_CLASS[r["cells"][i][0]]}{" compare-later" if PLAN_IDS[i] in later else ""}">'
+                             f'{esc(r["cells"][i][1])}</td>' for i in order) + "</tr>"
                    for r in ent["rows"])
     body = f"""{page_head("Plans & Pricing", "Plan your day. See your month. Get things done together.",
-                          "Four simple plans. Pay monthly or yearly; prices include VAT.")}
+                          "Use Todelora free today, with or without an account. Paid plans are coming later.")}
     <section class="section section--flush" aria-label="Plans">
       <div class="container">
-        {cadence_toggle(config)}
-        <ul class="card-grid card-grid--4 plans">{plan_cards(config, "h2")}</ul>
+        {plan_groups(config, "h2")}
         {price_notice(config)}
       </div>
     </section>
@@ -1505,24 +1615,25 @@ def render_pricing(config: dict, assets: dict, year: int) -> str:
       <div class="container">
         <h2 id="compare-title" class="section-title">Compare plans</h2>
         <div class="table-wrap"><table class="compare">
-          <thead><tr><th scope="col">What you get</th>{head}</tr></thead>
+          <colgroup><col><col span="{len(now)}"><col span="{len(later)}" class="compare-later"></colgroup>
+          <thead>{group_head}<tr><th scope="col">What you get</th>{names}</tr></thead>
           <tbody>{rows}</tbody>
         </table></div>
-        <p class="fine-print">"To be confirmed" means the amount is not final yet. Desktop extras (Mail, Calendar, Notes,
-          Contacts) are free in the Windows app on every plan. Paying for Friends &amp; Family never gives anyone access to
-          another member's own tasks.</p>
+        <p class="fine-print">Personal and Friends &amp; Family are not available yet: their prices are planned and
+          include VAT where applicable. Desktop extras (Mail, Calendar, Notes, Contacts) are free in the Windows app.
+          Paying for Friends &amp; Family will never give anyone access to another member's own tasks.</p>
         <h2 class="subhead">Without an account or with a free one?</h2>
         <p class="prose-p">Without an account, Todelora keeps your tasks on the device you use; nothing is sent anywhere.
           A free account (sign in with an email code, no password) adds shared lists with family and friends. Your own
-          tasks still stay on each device until you choose a plan with sync.</p>
-        <h2 class="subhead">Cancelling and your data</h2>
-        <p class="prose-p">Everything on your devices stays there and keeps working whatever your plan. When a paid plan
-          ends, your synced data first stays fully usable for a short grace period, then becomes read-only so you can
-          export it. The exact periods will be part of the terms when payments open. See the <a href="/faq/">FAQ</a>.</p>
+          tasks still stay on each device.</p>
+        <h2 class="subhead">When paid plans open</h2>
+        <p class="prose-p">Everything on your devices stays there and keeps working whatever your plan. The terms for
+          paid plans, including what happens to synced data when a plan ends, will be published before anything can be
+          bought. See the <a href="/faq/">FAQ</a>.</p>
       </div>
     </section>"""
     return shell(config, assets, year, path="/pricing/", title="Plans and pricing",
-                 description="Unregistered and Free at €0, Personal at €5 a month or €30 a year, Friends & Family at €10 a month or €60 a year for five people.",
+                 description="Use Todelora free, with or without an account. Planned paid plans, not available yet: Personal €30 a year or €5 a month, Friends & Family €60 a year or €10 a month for five people.",
                  body=body, page="pricing", trail=[("Home", "/"), ("Plans & Pricing", "/pricing/")])
 
 
@@ -2212,6 +2323,8 @@ def build(out: Path, env: dict[str, str] | None = None, year: int | None = None,
         ("/", render_home(config, assets, year, pages, articles)),
         ("/downloads/", render_downloads(config, assets, year)),
         ("/features/", render_features(config, assets, year, {
+            "shared-lists": path for path, slug in FEATURE_PAGES.items() if feature_page_built(pages[slug], environment)})),
+        ("/features/platforms/", render_platform_support(config, assets, year, {
             "shared-lists": path for path, slug in FEATURE_PAGES.items() if feature_page_built(pages[slug], environment)})),
         ("/pricing/", render_pricing(config, assets, year)),
         ("/demo/", render_demo(config, assets, year)),
