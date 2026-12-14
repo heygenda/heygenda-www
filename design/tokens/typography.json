@@ -1,15 +1,17 @@
 {
-  "$version": "1.0.0",
+  "$version": "2.0.0",
   "family": {
-    "sans": "\"Segoe UI Variable Text\", \"Segoe UI\", system-ui, -apple-system, \"SF Pro Text\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
-    "source": "heygenda-www 8ac3c27 site/styles.css (2026-11-23), restored by owner decision D-016 (2026-11-29); Windows Controls.xaml uses Segoe UI",
-    "webfonts": "none (system fonts only; no network fonts)"
+    "sans": "Manrope, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+    "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
+    "webfonts": "Self-host WOFF2; native bundled font files; SIL OFL 1.1; pin upstream version and checksum"
   },
   "weight": {
     "regular": 400,
     "medium": 500,
     "semibold": 600,
-    "bold": 700
+    "bold": 700,
+    "hero": 650,
+    "heading": 600
   },
   "size": {
     "hero": "clamp(2.25rem, 4vw + 1rem, 3.5rem)",
@@ -24,5 +26,16 @@
     "tight": 1.15,
     "heading": 1.2,
     "body": 1.6
+  },
+  "wordmark": {
+    "text": "todelora",
+    "weight": 600,
+    "letterSpacing": "-0.035em",
+    "lineHeight": 1.1,
+    "desktop": "28px",
+    "mobile": "24px",
+    "firstColor": "color.text",
+    "secondColor": "color.wordmark-accent",
+    "accessibleName": "Todelora"
   }
 }

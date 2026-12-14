@@ -2,7 +2,7 @@
 
 - The stylesheet uses colors only through design tokens: no hex, rgb(), hsl() or named color literals and no gradients,
   except the exceptions approved in the design system's DESIGN-CHANGE-POLICY (EXCEPTIONS below).
-- One font stack (the design-system family) and no web fonts.
+- One font stack (the design-system family); the only web font is the self-hosted Manrope (D-046), no imports.
 - The pinned token copy carries the version in design/DESIGN_SYSTEM_VERSION.
 - Text and control colors meet WCAG contrast in both themes.
 
@@ -31,10 +31,16 @@ def strip_comments(css: str) -> str:
     return re.sub(r"/\*.*?\*/", "", css, flags=re.S)
 
 
+# The one allowed @font-face: self-hosted Manrope (D-046, design/tokens/typography.json), same origin, WOFF2.
+FONT_FACE = re.compile(r'@font-face\s*\{\s*font-family:\s*"Manrope";\s*src:\s*url\("/fonts/Manrope-VariableFont_wght\.woff2"\)'
+                       r'\s*format\("woff2"\);[^{}]*\}')
+
+
 def violations(css: str) -> list[str]:
-    """Problems in a stylesheet (tokens only, no gradients, one font stack)."""
+    """Problems in a stylesheet (tokens only, no gradients, one font stack, only the self-hosted Manrope)."""
     problems = []
-    for n, line in enumerate(strip_comments(css).split("\n"), 1):
+    css = FONT_FACE.sub(lambda m: "\n" * m.group(0).count("\n"), strip_comments(css), count=1)
+    for n, line in enumerate(css.split("\n"), 1):
         for m in COLOR_LITERAL.finditer(line):
             if m.group(0).upper() not in EXCEPTIONS:
                 problems.append(f"line {n}: color literal {m.group(0)!r} (use a design token)")
@@ -74,7 +80,8 @@ def contrast_problems(colors: dict) -> list[str]:
     out = []
     c = colors["color"]
     for theme in ("light", "dark"):
-        pairs = PAIRS + ([("on-brand", "brand-hover", 4.5)] if theme == "light" else [])  # dark hover: see styles.css
+        pairs = PAIRS + [("on-brand", "brand-hover", 4.5), ("wordmark-accent", "surface", 4.5),
+                         ("wordmark-accent", "page", 4.5)]
         for fg, bg, minimum in pairs:
             ratio = contrast(c[fg][theme], c[bg][theme])
             if ratio < minimum:

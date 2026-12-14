@@ -1,96 +1,96 @@
 {
-  "$version": "1.0.0",
+  "$version": "2.0.0",
   "$comment": "Semantic colors. 'approved' values are canonical; 'candidate' values need owner approval before they are canonical (DESIGN-CHANGE-POLICY.md). Hex, sRGB.",
   "color": {
     "page": {
-      "light": "#F6F4FA",
-      "dark": "#16151F",
+      "light": "#F5F8FB",
+      "dark": "#141D28",
       "use": "Page background (ChromeBrush)",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23); heygenda-www 8ac3c27 site/styles.css (2026-11-23), restored by owner decision D-015 (2026-11-29)",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "surface": {
       "light": "#FFFFFF",
-      "dark": "#1E1D2A",
+      "dark": "#1B2938",
       "use": "Cards, header, menus, inputs (SurfaceBrush)",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "surface-subtle": {
-      "light": "#FAF9FD",
-      "dark": "#252434",
+      "light": "#EDF3F7",
+      "dark": "#223346",
       "use": "Rows, fields, quiet panels (SubtleBrush)",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "hover": {
-      "light": "#F0EEF8",
-      "dark": "#2A293B",
+      "light": "#E7EFF5",
+      "dark": "#293E52",
       "use": "Hover fill (HoverBrush)",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "selected": {
-      "light": "#E7E5F6",
-      "dark": "#302F54",
+      "light": "#DCE9F3",
+      "dark": "#304B63",
       "use": "Selected fill, chips, notices (SelectedBrush)",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "text": {
-      "light": "#2A2940",
-      "dark": "#ECEBF5",
+      "light": "#23374B",
+      "dark": "#E8EFF5",
       "use": "Body and headings (TextBrush)",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "text-muted": {
-      "light": "#5F5E7A",
-      "dark": "#A4A3BE",
-      "use": "Secondary text; 5.6:1 on page light, 6.9:1 on surface dark (MutedBrush)",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "light": "#52687B",
+      "dark": "#AEC0D0",
+      "use": "Secondary text",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "border": {
-      "light": "#E2DFEE",
-      "dark": "#33324A",
+      "light": "#CCD9E4",
+      "dark": "#40576B",
       "use": "Dividers and card borders (LineBrush)",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "link": {
-      "light": "#55569E",
-      "dark": "#BEBFF2",
-      "use": "Links, accent text, selected icons (BlueBrush)",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "light": "#2468B5",
+      "dark": "#A4C7E4",
+      "use": "Links and accent text; distinct dark link for contrast",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "brand": {
-      "light": "#6C6DB0",
-      "dark": "#6C6DB0",
-      "use": "Primary button fill, focus ring (BrandBrush); white text 4.7:1",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "light": "#2468B5",
+      "dark": "#69A9EE",
+      "use": "Primary button fill",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "brand-hover": {
-      "light": "#56579A",
-      "dark": "#7E7FC2",
+      "light": "#1C5596",
+      "dark": "#85BCF5",
       "use": "Primary button hover (BrandDarkBrush)",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "on-brand": {
       "light": "#FFFFFF",
-      "dark": "#FFFFFF",
+      "dark": "#142536",
       "use": "Text on brand fills (OnBrandBrush)",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "focus": {
-      "light": "#6C6DB0",
-      "dark": "#BEBFF2",
-      "use": "Focus outline; dark uses the link color for 3:1 against every dark surface",
-      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "light": "#2468B5",
+      "dark": "#69A9EE",
+      "use": "Focus outline with 2px offset on theme surfaces",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
       "status": "approved"
     },
     "warm": {
@@ -127,6 +127,13 @@
       "use": "Error backgrounds (DangerSoftBrush)",
       "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
       "status": "approved"
+    },
+    "wordmark-accent": {
+      "light": "#2468B5",
+      "dark": "#69A9EE",
+      "source": "D-046, owner approved option 3 on 2026-12-14; design-system/TODELORA-BRAND-PROPOSAL.md",
+      "status": "approved",
+      "use": "Lowercase lora wordmark on page/header only"
     }
   },
   "category": {

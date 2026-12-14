@@ -1,4 +1,4 @@
-<p align="center"><img src="public/images/heygenda-logo-256.png" alt="Todelora logo" width="96"></p>
+<p align="center"><img src="public/images/todelora-symbol-256.png" alt="Todelora logo" width="96"></p>
 
 # Todelora landing page
 

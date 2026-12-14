@@ -346,14 +346,14 @@ for (const theme of THEMES) {
   }
 }
 
-// AL1-SPEC-0026 BRAND-18 (D-029): text-only two-tone wordmark, the approved bird in the hero, compact header flush at
+// AL1-SPEC-0028 V02 (D-046): text-only lowercase two-tone wordmark, the approved leaves in the hero, compact header flush at
 // the top. The header was 65 px tall before the change (64 px --header-h plus the 1 px border).
 const HEADER_MAX_H = 65;
-const WORDMARK_COLORS = { light: { hey: "rgb(42, 41, 64)", genda: "rgb(85, 86, 158)" }, dark: { hey: "rgb(236, 235, 245)", genda: "rgb(190, 191, 242)" } };
+const WORDMARK_COLORS = { light: { tode: "rgb(35, 55, 75)", lora: "rgb(36, 104, 181)" }, dark: { tode: "rgb(232, 239, 245)", lora: "rgb(105, 169, 238)" } };
 
-/** The visible (non-transparent) width and edges of the hero bird in CSS px, measured from its pixels. */
-async function heroBird(page: import("@playwright/test").Page) {
-  return page.locator(".hero-bird").evaluate((img: HTMLImageElement) => {
+/** The visible (non-transparent) width and edges of the hero leaves in CSS px, measured from their pixels. */
+async function heroLogo(page: import("@playwright/test").Page) {
+  return page.locator(".hero-logo").evaluate((img: HTMLImageElement) => {
     const c = document.createElement("canvas");
     c.width = img.naturalWidth; c.height = img.naturalHeight;
     const ctx = c.getContext("2d")!;
@@ -379,32 +379,35 @@ for (const theme of THEMES) {
       const header = page.locator(".site-header");
       await expect(header.locator("img, svg image, picture")).toHaveCount(0);
       const brand = header.locator("a.brand");
-      await expect(brand).toHaveAccessibleName("Todelora home");
-      await expect(brand).toHaveText("Todelora");
+      await expect(brand).toHaveAccessibleName("Todelora");
+      await expect(brand).toHaveText("todelora");
       await expect(brand.locator("> span")).toHaveCount(2);
-      await expect(brand.locator(".brand-tode")).toHaveCSS("color", WORDMARK_COLORS[theme].hey);
-      await expect(brand.locator(".brand-lora")).toHaveCSS("color", WORDMARK_COLORS[theme].genda);
+      await expect(brand.locator(".brand-tode")).toHaveCSS("color", WORDMARK_COLORS[theme].tode);
+      await expect(brand.locator(".brand-lora")).toHaveCSS("color", WORDMARK_COLORS[theme].lora);
       await expect(brand).toHaveCSS("font-style", "normal");
       await expect(brand).toHaveCSS("font-weight", "600");
+      await expect(brand).toHaveCSS("letter-spacing", width >= 960 ? "-0.98px" : "-0.84px");
+      await expect(brand).toHaveCSS("font-size", width >= 960 ? "28px" : "24px");
+      expect(await page.evaluate(() => document.fonts.check('600 28px "Manrope"')), "Manrope loaded").toBe(true);
       const h = (await header.boundingBox())!;
       expect(h.y, "header flush at the top (no banner space)").toBe(0);
       expect(h.height, "header height not increased").toBeLessThanOrEqual(HEADER_MAX_H);
       // Wordmark vertically centered in the header bar (±2 px).
       const b = (await brand.boundingBox())!;
       expect(Math.abs(b.y + b.height / 2 - (h.height - 1) / 2), "wordmark vertical center").toBeLessThanOrEqual(2);
-      // The bird: approved asset, decorative, sized by its visible pixels, left edge on the text column, 24 px above h1.
-      const bird = page.locator(".hero-copy > .hero-bird");
-      await expect(bird).toHaveAttribute("alt", "");
-      await expect(bird).toHaveAttribute("src", /\/images\/heygenda-logo-256\.png/);
-      const v = await heroBird(page);
+      // The leaves: approved asset, decorative, sized by visible pixels, left edge on the text column, 24 px above h1.
+      const logo = page.locator(".hero-copy > .hero-logo");
+      await expect(logo).toHaveAttribute("alt", "");
+      await expect(logo).toHaveAttribute("src", /\/images\/todelora-symbol-256\.png/);
+      const v = await heroLogo(page);
       const [min, max] = width >= 1280 ? [110, 120] : width <= 390 ? [72, 88] : [72, 120];
-      expect(v.width, "visible bird width").toBeGreaterThanOrEqual(min);
-      expect(v.width, "visible bird width").toBeLessThanOrEqual(max);
+      expect(v.width, "visible symbol width").toBeGreaterThanOrEqual(min);
+      expect(v.width, "visible symbol width").toBeLessThanOrEqual(max);
       const h1 = (await page.locator(".hero h1").boundingBox())!;
-      expect(Math.abs(v.left - h1.x), "bird and headline share the left edge").toBeLessThanOrEqual(1);
+      expect(Math.abs(v.left - h1.x), "symbol and headline share the left edge").toBeLessThanOrEqual(1);
       expect(Math.abs(b.x - h1.x), "header wordmark and hero share the left edge").toBeLessThanOrEqual(1);
-      expect(Math.abs(h1.y - v.bottom - 24), "24 px from bird to headline").toBeLessThanOrEqual(1);
-      expect(v.bottom, "bird above the headline").toBeLessThanOrEqual(h1.y);
+      expect(Math.abs(h1.y - v.bottom - 24), "24 px from symbol to headline").toBeLessThanOrEqual(1);
+      expect(v.bottom, "symbol above the headline").toBeLessThanOrEqual(h1.y);
     });
   }
 }

@@ -1152,7 +1152,7 @@ def chrome(config: dict, page: str, year: int) -> dict[str, str]:
     current = {k: (' aria-current="page"' if page == k else "") for k in ("features", "pricing", "downloads")}
     values = {
         "BRAND_HREF": "#top" if home else "/",
-        "BRAND_FOOTER_LABEL": "Todelora, back to top" if home else "Todelora home",
+        "BRAND_FOOTER_LABEL": "Todelora",
         "CURRENT_FEATURES": current["features"],
         "CURRENT_PRICING": current["pricing"],
         "CURRENT_DOWNLOADS": current["downloads"],
@@ -1923,7 +1923,7 @@ def render_articles(config: dict, assets: dict, year: int, articles: list[dict])
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["description"],
               "datePublished": a["published"].isoformat(), "dateModified": a["updated"].isoformat(),
               "author": {"@type": "Organization", "name": a["author"]},
-              "publisher": {"@type": "Organization", "name": "Todelora", "logo": {"@type": "ImageObject", "url": config["siteUrl"] + "/images/heygenda-logo-256.png"}},
+              "publisher": {"@type": "Organization", "name": "Todelora", "logo": {"@type": "ImageObject", "url": config["siteUrl"] + "/images/todelora-symbol-256.png"}},
               "mainEntityOfPage": config["siteUrl"] + path}
         out.append((path, shell(config, assets, year, path=path, title=a["title"], description=a["description"], body=body,
                                 page="articles", og_type="article", json_ld=[ld],
@@ -2093,7 +2093,7 @@ def render_resources(config: dict, assets: dict, year: int, records: dict, pages
                "datePublished": page["published"].isoformat(), "dateModified": page["updated"].isoformat(),
                "author": {"@type": "Organization", "name": "Todelora"},
                "publisher": {"@type": "Organization", "name": "Todelora",
-                             "logo": {"@type": "ImageObject", "url": site + "/images/heygenda-logo-256.png"}},
+                             "logo": {"@type": "ImageObject", "url": site + "/images/todelora-symbol-256.png"}},
                "mainEntityOfPage": site + path},
               resources.item_list_ld(page, records, site)]
         out.append((path, shell(config, assets, year, path=path, title=page["titleTag"], description=page["description"],
@@ -2233,7 +2233,7 @@ def render_legal(slug: str, config: dict, legal: dict, assets: dict, year: int, 
 
 def render_404(config: dict, assets: dict, year: int) -> str:
     """The error page in the shared shell (header, footer, themes); never indexed, no canonical URL."""
-    body = ('<section class="not-found"><div><img src="/images/heygenda-logo-256.png" alt="" width="96" height="96">'
+    body = ('<section class="not-found"><div><img src="/images/todelora-symbol-256.png" alt="" width="96" height="96">'
             '<h1>Page not found</h1><p>This page does not exist. Everything is one click away from the home page.</p>'
             '<a class="button button--primary" href="/">Go to the home page</a></div></section>')
     page = shell(config, assets, year, path="/404.html", title="Page not found", description="This page does not exist.",
