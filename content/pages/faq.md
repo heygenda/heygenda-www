@@ -24,38 +24,38 @@ account the first time; you confirm before an account is created.
 ## What does sync do?
 
 With Cloud Sync on, your tasks, lists and tags appear on all your signed-in devices. If two devices change the same
-task while offline, both versions are kept so nothing is lost. Sync is part of the paid plans.
+task while offline, both versions are kept so nothing is lost. Sync is part of the paid plans, which are not available yet.
 
 ## What do the plans cost?
 
-The planned prices are **€5 a month or €30 a year** for Personal and **€10 a month or €60 a year** for Friends &
-Family, which covers five people including you. Paying yearly costs half as much as twelve monthly payments. Prices
-include VAT. Payments are not open yet: in the test version nothing can be bought and nothing is charged. See
-[Plans & Pricing](/pricing/).
+Todelora is free to use today, without an account or with a free account. Two paid plans are planned for later and
+are not available yet: Personal at **€30 a year or €5 a month**, and Friends & Family at **€60 a year or €10 a month**
+for five people including you. Planned prices include VAT where applicable. Payments are not open: nothing can be
+bought and nothing is charged. See [Plans & Pricing](/pricing/).
 
 ## Is there a monthly plan or a trial?
 
-Yes, both paid plans can be paid monthly or yearly, with the same features either way. There is no trial or
-introductory price: the free plans let you try Todelora for as long as you like.
+When they open, both paid plans will be offered yearly or monthly, with the same features either way. They are not
+available yet. There is no trial: the free options let you use Todelora for as long as you like.
 
 ## Can I attach files to tasks?
 
-Without an account, files you attach stay on that device. With an account, files on tasks are part of Personal and
-Friends & Family: they are stored with your synced tasks so they follow you to your other devices. A Free account
-cannot add files to tasks.
+Without an account, files you attach stay on that device. Synced files on tasks are planned for Personal and
+Friends & Family, which are not available yet: they will be stored with your synced tasks so they follow you to your
+other devices. A free account cannot add files to tasks.
 
 ## What is Plan for me?
 
 Describe a goal, for example "plan a relaxed weekend", and Plan for me suggests a list. You can edit it before
 anything is saved, and the suggestions can be wrong, so check them. It uses an AI service, needs an account, and your
-plan sets how often you can use it (Personal and Friends & Family; the final monthly limits are still to be
-confirmed). Only your request is sent, not your other tasks.
+plan sets how often you can use it. It is planned for Personal and Friends & Family, which are not available yet.
+Only your request is sent, not your other tasks.
 
 ## How does Friends & Family work?
 
-Friends & Family covers five people, you included, each with their own private account, for €10 a month or €60 a
-year. Adding more than five people is not offered yet. Paying for the group does not give anyone access to another
-member's tasks. Payments are not open yet.
+Friends & Family is planned for later and is not available yet. It will cover five people, you included, each with
+their own private account, for a planned €60 a year or €10 a month. Paying for the group will never give anyone access
+to another member's tasks.
 
 ## Can I share lists?
 

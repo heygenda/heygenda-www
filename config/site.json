@@ -92,7 +92,7 @@
   "plans": [
     {
       "id": "unregistered",
-      "name": "Unregistered",
+      "name": "Without an account",
       "price": "€0",
       "period": "",
       "summary": "No account. Your tasks on your device.",
@@ -112,7 +112,7 @@
     },
     {
       "id": "free",
-      "name": "Free",
+      "name": "Free account",
       "price": "€0",
       "period": "",
       "summary": "A free account for sharing lists.",
@@ -144,13 +144,12 @@
         "Plan for me (monthly allowance)",
         "Mail archive in the Windows app"
       ],
-      "ctaKind": "demo",
+      "ctaKind": "none",
       "for": "One person who wants the same tasks on every device.",
       "excludes": [
         "Covers one person"
       ],
-      "availability": "Planned price. Payments are not open: nothing can be bought yet.",
-      "featured": true
+      "availability": "Not available yet. Payments are not open: nothing can be bought."
     },
     {
       "id": "family",
@@ -165,12 +164,12 @@
         "5 people included, you count as one",
         "Private accounts: nobody sees another member's own tasks"
       ],
-      "ctaKind": "demo",
+      "ctaKind": "none",
       "for": "Households and friends: Personal for five people, each with a private account.",
       "excludes": [
         "For private use by households and friends"
       ],
-      "availability": "Planned price. Payments are not open: nothing can be bought yet."
+      "availability": "Not available yet. Payments are not open: nothing can be bought."
     }
   ],
   "platforms": [
@@ -229,5 +228,5 @@
       ]
     }
   ],
-  "priceNotice": "Planned prices, VAT included: Personal €5 a month or €30 a year, Friends & Family €10 a month or €60 a year. Payments are not open yet: in the test version nothing can be bought and nothing is charged."
+  "priceNotice": "Personal and Friends & Family are planned for later and are not available yet. Their planned prices include VAT where applicable. Payments are not open: nothing can be bought and nothing is charged."
 }

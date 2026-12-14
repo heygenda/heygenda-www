@@ -4,7 +4,7 @@
 
 [![ci](https://github.com/todelora/www/actions/workflows/ci.yml/badge.svg)](https://github.com/todelora/www/actions/workflows/ci.yml)
 
-The public website for **todelora.com**: a personal to-do app first; Mail, Calendar, Notes and Contacts are secondary extras of the Windows app; paid plans add sync, files on tasks and Plan for me. Light, dark and system themes; colors come only from the pinned Todelora design system (`design/`). It is a static site built by a small standard-library Python script and served by unprivileged nginx in its own container. One image contains a `dev` and a `prod` variant; [heygenda-infra](https://github.com/todelora/infra) deploys it on its own landing server per environment (alondra1.dev, heygenda.com) behind Cloudflare.
+The public website for **todelora.com**: a personal to-do app first; Mail, Calendar, Notes and Contacts are secondary extras of the Windows app; paid plans add sync, files on tasks and Plan for me. Light, dark and system themes; colors come only from the pinned Todelora design system (`design/`). It is a static site built by a small standard-library Python script and served by unprivileged nginx in its own container. One image contains a `dev` and a `prod` variant; [heygenda-infra](https://github.com/todelora/infra) deploys it on its own landing server per environment (todelora.dev, todelora.com) behind Cloudflare.
 
 | Mobile (375 px) | Desktop (1440 px) |
 | --- | --- |

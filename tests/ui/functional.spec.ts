@@ -167,17 +167,19 @@ test("T15 Friends & Family: shared lists available, group plan planned, privacy 
   await page.goto("/#friends-family");
   const section = page.locator("#friends-family");
   await expect(section).toContainText("Shared lists work in the test versions");
-  await expect(section).toContainText("planned plan for five people at €25 a year");
-  await expect(section).toContainText("never gives anyone access to another member's own tasks");
+  await expect(section).toContainText("five people for a planned €60 a year or €10 a month");
+  await expect(section).not.toContainText("€25");
+  await expect(section).toContainText("never give anyone access to another member's own tasks");
   await expect(section).toContainText("Payments are not open yet");
 });
 
-test("T19 no purchase path: plan buttons lead to the app, sign-in or the demo", async ({ page }) => {
+test("T19 no purchase path: only available plans have buttons, to the app or sign-in", async ({ page }) => {
   for (const route of ["/", "/pricing/"]) {
     await page.goto(route);
     const hrefs = await page.locator(".plans a").evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).href));
-    expect(hrefs.length).toBe(4);
-    for (const href of hrefs) expect(href).toMatch(/\/downloads\/$|\/auth$|\/demo/);
+    expect(hrefs.length, "future paid plans have no button (AL1-SPEC-0028 V10)").toBe(2);
+    for (const href of hrefs) expect(href).toMatch(/\/downloads\/$|\/auth$/);
+    await expect(page.locator(".plan-group--later .plan .status--later")).toHaveCount(2);
     await expect(page.locator("body")).not.toContainText(/buy now|checkout|subscribe now/i);
   }
 });

@@ -12,7 +12,7 @@ Status of the public website against the readiness spec (AL1-SPEC-0013) and the 
 | Download destinations | prod: "Coming soon"; dev: the dev-latest builds with checksums | Mark a platform `available` with its official URL and checksum. |
 | Feedback on prod | `/feedback/` links the public issue form of this repository | Choose a support channel for prod if it should differ. |
 | macOS, iPhone, tablet | "In development", no download | Release builds (Apple repos). |
-| Legal notice, Privacy, Terms, Cookies, Contact (AL1-SPEC-0023 §11) | Operator Internal Sea B.V., KVK, VAT, telephone and the four addresses filled in; drafts on dev. **prod publishes neither these pages nor analytics, and `python build.py --release-gate` fails, while `operatorAddress`, `effectiveDate` or `legalReview` is a `[PLACEHOLDER]`** | Business address confirmed by the owner (2026-12-09); file backups kept 90 days after deletion (owner, 2026-12-09; the backup job must enforce it before prod publishes); privacy@ is the owner-confirmed privacy mailbox. The owner accepted the drafts in `src/legal/` as they are (2026-12-09, no external legal review). Left: set the effective date on publication; enforce the 90-day file backup retention; hello@ and support@ delivery tested. |
+| Legal notice, Privacy, Terms, Cookies, Contact (AL1-SPEC-0023 §11) | Operator Internal Sea B.V., KVK, VAT, telephone and the four addresses filled in; drafts on dev. **prod publishes neither these pages nor analytics, and `python build.py --release-gate` fails, while `operatorAddress`, `effectiveDate` or `legalReview` is a `[PLACEHOLDER]`** | Business address confirmed by the owner (2026-12-09); file backups kept 90 days after deletion (owner, 2026-12-09; the backup job must enforce it before prod publishes); privacy@ is the owner-confirmed privacy mailbox. The owner accepted the drafts in `src/legal/` as they are (2026-12-09, no external legal review). Mailboxes support@, privacy@ and hello@todelora.com created by the owner (2026-12-14). Left: set the effective date on publication; enforce the 90-day file backup retention; test delivery to hello@ and support@. |
 | Analytics consent | Done in code | Apply the GTM container settings (README) and check with Tag Assistant. |
 | Shared lists | Described everywhere as not available yet | Backend and clients (AL1-SPEC-0010). |
 
@@ -42,7 +42,7 @@ Status of the public website against the readiness spec (AL1-SPEC-0013) and the 
 
 - `docker build` and the container smoke test: run by the `ci` workflow (Docker is not installed on the development machine).
 - `docker compose config` of `compose.yaml` and the first run on the dev landing server (heygenda-infra).
-- HTTPS for `heygenda.com`, the `www` → apex redirect, and certificate issuance: after DNS points at the host.
+- HTTPS for `todelora.com`, the `www` → apex redirect, and certificate issuance: after DNS points at the host.
 - Container restart after a VM reboot: `restart: unless-stopped` is set; test once on the host.
 - Rollback: documented in the README; test once on the host.
 - Lighthouse (mobile): not run. Expected strong scores (static HTML, about 26 KB of CSS and JS before gzip, hero is HTML/CSS rather than an image; Google Tag Manager is the only third-party script and loads `async`). Known gap: images are PNG, not WebP/AVIF, because no converter was available; the largest is the 191 KB Windows screenshot, lazy-loaded below the fold.
@@ -54,5 +54,5 @@ Status of the public website against the readiness spec (AL1-SPEC-0013) and the 
 
 1. heygenda-infra provisions the dev landing server; a merge here deploys the dev variant; check `https://todelora.dev/` (noindex, dev links, `/healthz`).
 2. Approve the prod infrastructure and the prod release of the same digest in heygenda-infra (`promote.yml`).
-3. The prod edge stack creates `heygenda.com` and `www.heygenda.com`; check `https://todelora.com/`, `/healthz`, and `https://www.heygenda.com/` (→ permanent redirect to the apex).
+3. The prod edge stack creates `todelora.com` and `www.todelora.com`; check `https://todelora.com/`, `/healthz`, and `https://www.todelora.com/` (→ permanent redirect to the apex).
 4. Clean up the old Todelora entries in shared-landing (heygenda-infra `docs/operations/shared-landing-migration.md`). Until then a full shared-landing deploy may rebuild a now unused `heygenda-landing` container, which exits because it has no `HEYGENDA_ENVIRONMENT`; no DNS points there, and other sites are not affected (`docker compose stop heygenda-landing` silences it).
