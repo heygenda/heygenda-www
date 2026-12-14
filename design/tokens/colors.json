@@ -97,35 +97,35 @@
       "light": "#F1C2AA",
       "dark": "#F4CDB9",
       "use": "Warm accent details only, never text (AccentWarmBrush)",
-      "source": "heygenda-windows src/Alondra1.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
       "status": "approved"
     },
     "success": {
       "light": "#1E7B34",
       "dark": "#7BD88F",
       "use": "Done, available (SuccessBrush)",
-      "source": "heygenda-windows src/Alondra1.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
       "status": "approved"
     },
     "warning": {
       "light": "#B26A00",
       "dark": "#F2C14E",
       "use": "Partial, important star (StarBrush)",
-      "source": "heygenda-windows src/Alondra1.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
       "status": "approved"
     },
     "danger": {
       "light": "#C42B1C",
       "dark": "#FF7A7A",
       "use": "Errors, blocked (DangerBrush)",
-      "source": "heygenda-windows src/Alondra1.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
       "status": "approved"
     },
     "danger-soft": {
       "light": "#FDE7E9",
       "dark": "#4A2427",
       "use": "Error backgrounds (DangerSoftBrush)",
-      "source": "heygenda-windows src/Alondra1.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
+      "source": "heygenda-windows src/HeyGenda.App/Themes/{Light,Dark}.xaml @ 8ff052a (2026-11-23)",
       "status": "approved"
     },
     "wordmark-accent": {
@@ -236,7 +236,7 @@
       "sha256": "f6b5f20c1edb2f299f0151e646a773f2ee60ccace4c3f5264b58a00912f0a925",
       "light": "image as is",
       "dark": "same image under the dark panel scrim (apps apply it)",
-      "source": "heygenda-windows src/Alondra1.App/Assets/Backgrounds/mountains.jpg @ 8ff052a; identical in heygenda-web src/assets/backgrounds and heygenda-android res/drawable-nodpi/bg_mountains.jpg",
+      "source": "heygenda-windows src/HeyGenda.App/Assets/Backgrounds/mountains.jpg @ 8ff052a; identical in heygenda-web src/assets/backgrounds and heygenda-android res/drawable-nodpi/bg_mountains.jpg",
       "status": "approved"
     }
   },
