@@ -207,7 +207,10 @@ def markdown(text: str) -> tuple[str, list[tuple[int, str, str]]]:
                 raise ContentError("a table needs a header row and a --- separator row")
             head = "".join(f'<th scope="col">{inline(c)}</th>' for c in rows[0])
             body = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows[2:])
-            out.append(f'<div class="table-wrap"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+            # A table wider than the phone screen scrolls sideways: the scroller takes keyboard focus, named by its columns.
+            name = "Table: " + ", ".join(re.sub(r"[*_`\[\]]|\(.*?\)", "", c) for c in rows[0])
+            out.append(f'<section class="table-wrap" tabindex="0" aria-label="{esc(name)}"><table><thead><tr>{head}</tr></thead>'
+                       f'<tbody>{body}</tbody></table></section>')
             continue
         m = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)$", line)
         if m:

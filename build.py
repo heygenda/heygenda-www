@@ -1483,10 +1483,10 @@ def render_platform_support(config: dict, assets: dict, year: int, more: dict[st
       <div class="container">
         <h2 id="{gid}-title">{esc(title)}</h2>
         <p class="section-intro section-intro--left">{esc(intro)}</p>
-        <div class="table-wrap"><table class="availability">
+        <section class="table-wrap" tabindex="0" aria-label="{esc(title)}: table"><table class="availability">
           <thead><tr><th scope="col">Feature</th>{head}</tr></thead>
           <tbody>{"".join(rows)}</tbody>
-        </table></div>
+        </table></section>
       </div>
     </section>""")
     legend = ('<p class="legend"><strong>Available</strong> in the versions you can install or open today (test versions). '
@@ -1614,11 +1614,11 @@ def render_pricing(config: dict, assets: dict, year: int) -> str:
     <section class="section section--compact" aria-labelledby="compare-title">
       <div class="container">
         <h2 id="compare-title" class="section-title">Compare plans</h2>
-        <div class="table-wrap"><table class="compare">
+        <section class="table-wrap" tabindex="0" aria-label="Plan comparison table"><table class="compare">
           <colgroup><col><col span="{len(now)}"><col span="{len(later)}" class="compare-later"></colgroup>
           <thead>{group_head}<tr><th scope="col">What you get</th>{names}</tr></thead>
           <tbody>{rows}</tbody>
-        </table></div>
+        </table></section>
         <p class="fine-print">Personal and Friends &amp; Family are not available yet: their prices are planned and
           include VAT where applicable. Desktop extras (Mail, Calendar, Notes, Contacts) are free in the Windows app.
           Paying for Friends &amp; Family will never give anyone access to another member's own tasks.</p>
