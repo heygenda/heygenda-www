@@ -1,7 +1,7 @@
 // Adds a paired marketing capture to config/screenshots.json (AL1-SPEC-0014 §9).
 //
 //   node tools/screenshots.cjs <id> <theme> <capture.png> --source "<repo@commit>" --command "<capture command>"
-//        --viewport "<description>" [--widths 720,1440] [--captured YYYY-MM-DD]
+//        --viewport "<description>" [--widths 720,1440] [--captured YYYY-MM-DD] [--dataset <name>] [--alt "<text>"]
 //
 // The original capture is never edited: derivatives are resized copies (PNG and WebP) made by Chromium's canvas at
 // the original aspect ratio. The original is kept as the widest file when its width is in --widths, otherwise added.
@@ -15,7 +15,7 @@ const root = path.resolve(__dirname, "..");
 const [id, theme, file, ...rest] = process.argv.slice(2);
 const opts = {};
 for (let i = 0; i < rest.length; i += 2) opts[rest[i].replace(/^--/, "")] = rest[i + 1];
-const IDS = ["android-myday", "android-lists", "windows-myday", "windows-lists", "web-myday", "web-lists"];
+const IDS = ["android-myday", "android-lists", "windows-myday", "windows-lists", "web-myday", "web-lists", "ios-myday"];
 if (!IDS.includes(id) || !["light", "dark"].includes(theme) || !file || !opts.source || !opts.command || !opts.viewport) {
   console.error("usage: node tools/screenshots.cjs <id> <light|dark> <capture.png> --source repo@commit --command '...' --viewport '...'");
   process.exit(2);
@@ -30,7 +30,7 @@ const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
     const img = new Image(); img.src = "data:image/png;base64," + b64; await img.decode();
     return { w: img.naturalWidth, h: img.naturalHeight };
   }, original.toString("base64"));
-  const defaults = id.startsWith("android") ? [390, 780] : [720, 1440];
+  const defaults = /^(android|ios)-/.test(id) ? [390, 780] : [720, 1440];
   const widths = (opts.widths ? opts.widths.split(",").map(Number) : defaults).filter((w) => w <= size.w);
   const files = {}, webp = {};
   for (const w of widths) {
@@ -62,7 +62,8 @@ const sha = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
     sha256: sha(fs.readFileSync(path.join(root, "public/images", widest))),
     original: { width: size.w, height: size.h, sha256: sha(original) },
     wallpaper: "mountains", wallpaperSha256: colors.wallpaper.mountains.sha256,
-    dataset: dataset.version, locale: dataset.locale,
+    // A platform's own synthetic fixtures (--dataset) when its screens do not use the shared dataset.
+    dataset: opts.dataset || dataset.version, locale: dataset.locale,
     captured: opts.captured || new Date().toISOString().slice(0, 10),
     source: opts.source, designSystem: colors.$version, command: opts.command, viewport: opts.viewport,
   };

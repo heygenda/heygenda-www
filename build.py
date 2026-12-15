@@ -225,7 +225,9 @@ def load_use_cases(path: Path | None = None) -> list[dict]:
 # with the approved mountain wallpaper. id -> (platform, screen).
 SCREENSHOT_IDS = {"android-myday": ("android", "My Day"), "android-lists": ("android", "Lists"),
                   "windows-myday": ("windows", "My Day"), "windows-lists": ("windows", "Lists"),
-                  "web-myday": ("web", "My Day"), "web-lists": ("web", "Lists")}
+                  "web-myday": ("web", "My Day"), "web-lists": ("web", "Lists"),
+                  # In development: shown only as a labelled preview on Downloads, never as an available app.
+                  "ios-myday": ("ios", "My Day")}
 THEMES = ("light", "dark")
 SHOT_FIELDS = ("files", "webp", "width", "height", "sha256", "wallpaper", "wallpaperSha256", "locale", "captured",
                "source", "command", "viewport")
@@ -706,7 +708,7 @@ def shot_pictures(shot: dict, sizes: str, alt: str = "", lazy: bool = False) -> 
 
 
 SHOT_SIZES = {"android": "(min-width: 1024px) 300px, 70vw", "windows": "(min-width: 1024px) 700px, 92vw",
-              "web": "(min-width: 1024px) 700px, 92vw"}
+              "web": "(min-width: 1024px) 700px, 92vw", "ios": "(min-width: 640px) 240px, 60vw"}
 STATUS_TEXT = {"available": "Available", "comingSoon": "Coming soon", "notSupported": "Not available"}
 PLATFORM_ICON = {"windows": "monitor", "macos": "laptop", "android": "phone", "ios": "phone", "tablet": "tablet",
                  "web": "globe"}
@@ -1439,6 +1441,13 @@ def render_downloads(config: dict, assets: dict, year: int) -> str:
     planned = ('<ul class="platform-planned"><li><span class="platform-icon">' + icon("laptop", "icon", 20) +
                '</span><span><strong>Mac</strong> In development. No download yet.</span></li><li><span class="platform-icon">'
                + icon("phone", "icon", 20) + '</span><span><strong>iPhone</strong> In development. No download yet.</span></li></ul>')
+    if "ios-myday" in config["screenshots"]:
+        # V06b: a real capture of the iPhone app in development, labelled as such; Mac follows once its captures
+        # meet the product-picture rules (no DEV badge, approved wallpaper).
+        planned += ('<figure class="shot platform-preview" data-shot="ios-myday"><div class="device">'
+                    f'{shot_pair(config, "ios-myday", SHOT_SIZES["ios"])}</div>'
+                    '<figcaption class="shot-caption">The iPhone app in development: a preview from a test build. '
+                    'Not available to download yet.</figcaption></figure>')
     body = f"""{page_head("Downloads", "Your plans. On every device.", "Choose how you want to use Todelora.")}
     <section class="section section--flush" aria-label="Platforms">
       <div class="container">

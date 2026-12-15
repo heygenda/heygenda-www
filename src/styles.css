@@ -559,6 +559,8 @@ strong { font-weight: 600; }
 @media (min-width: 640px) { .platform-planned { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .platform-planned li { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border: 1px dashed var(--border); border-radius: var(--radius-md); color: var(--text-muted); }
 .platform-planned strong { color: var(--text); margin-right: var(--s2); }
+.platform-preview { margin-top: var(--s5); text-align: center; }
+.platform-preview .device { width: clamp(200px, 60vw, 240px); }
 
 /* Templates, chips, search */
 .filter-bar { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-bottom: var(--s3); }
