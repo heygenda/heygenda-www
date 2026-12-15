@@ -368,6 +368,67 @@
           "viewport": "390x844 dp at 3x (1170x2532 px), theme dark, Settings > Background: mountains"
         }
       }
+    },
+    "ios-myday": {
+      "platform": "ios",
+      "screen": "My Day",
+      "alt": "The Todelora iPhone app in development showing My Day with three tasks over the mountain background",
+      "themes": {
+        "light": {
+          "files": {
+            "390": "ios-myday-light-390.png",
+            "780": "ios-myday-light-780.png"
+          },
+          "webp": {
+            "390": "ios-myday-light-390.webp",
+            "780": "ios-myday-light-780.webp"
+          },
+          "width": 780,
+          "height": 1695,
+          "sha256": "61121b727cc87f4bed4083f89a20dddd9a100eea9a7435855d9bec0e659ecade",
+          "original": {
+            "width": 1320,
+            "height": 2868,
+            "sha256": "48b74f4142060f627ba5824919f25c5930396ecc6c85a630f418910c99b4956f"
+          },
+          "wallpaper": "mountains",
+          "wallpaperSha256": "f6b5f20c1edb2f299f0151e646a773f2ee60ccace4c3f5264b58a00912f0a925",
+          "dataset": "ios-ui-fixtures",
+          "locale": "en-US",
+          "captured": "2026-12-15",
+          "source": "todelora/ios@f25c95e (XCUITest testScreenshots on the iPhone 16 Pro Max simulator in CI; via strategy 04-design/screenshots/ios)",
+          "designSystem": "2.0.0",
+          "command": "scripts/screenshots.sh",
+          "viewport": "iPhone 16 Pro Max simulator, 440x956 pt at 3x (1320x2868 px), theme light, mountains background, status bar 09:41"
+        },
+        "dark": {
+          "files": {
+            "390": "ios-myday-dark-390.png",
+            "780": "ios-myday-dark-780.png"
+          },
+          "webp": {
+            "390": "ios-myday-dark-390.webp",
+            "780": "ios-myday-dark-780.webp"
+          },
+          "width": 780,
+          "height": 1695,
+          "sha256": "3392e5488f10568c74dc06ac86faacb9ba6519887b18c5882ed3228dce7f0d12",
+          "original": {
+            "width": 1320,
+            "height": 2868,
+            "sha256": "bce7ed5aa1a441b72400e748d8af484e4d1847d3a7ee9fade4aa1863f11a627a"
+          },
+          "wallpaper": "mountains",
+          "wallpaperSha256": "f6b5f20c1edb2f299f0151e646a773f2ee60ccace4c3f5264b58a00912f0a925",
+          "dataset": "ios-ui-fixtures",
+          "locale": "en-US",
+          "captured": "2026-12-15",
+          "source": "todelora/ios@f25c95e (XCUITest testScreenshots on the iPhone 16 Pro Max simulator in CI; via strategy 04-design/screenshots/ios)",
+          "designSystem": "2.0.0",
+          "command": "scripts/screenshots.sh",
+          "viewport": "iPhone 16 Pro Max simulator, 440x956 pt at 3x (1320x2868 px), theme dark, mountains background, status bar 09:41"
+        }
+      }
     }
   }
 }
