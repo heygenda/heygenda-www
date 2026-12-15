@@ -47,9 +47,11 @@ async function open(browser, size, theme, url) {
 async function fullShot(page, file) {
   // Lazy pictures load before the full-page picture is taken.
   await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
-    window.scrollTo(0, 0);
+    // Instant scrolling: the site scrolls smoothly, and a picture taken mid-scroll draws the sticky header mid-page.
+    for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 40)); }
+    window.scrollTo({ top: 0, behavior: "instant" });
   });
+  await page.waitForFunction(() => window.scrollY === 0);
   await page.waitForLoadState("networkidle");
   await page.screenshot({ path: path.join(outdir, file), fullPage: true });
 }
