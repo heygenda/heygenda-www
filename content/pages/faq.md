@@ -81,5 +81,5 @@ it. Details will be part of the terms when payments open.
 
 ## What is the test version?
 
-This site and the apps are the development and test version of Todelora. Use test data, expect changes, and tell us
-what you find through [Feedback](/feedback/). See [about the test version](/test-information/).
+The Windows, Android and Web apps are still test versions: they work, but expect changes, and keep a copy of anything
+important. Tell us what you find through [Feedback](/feedback/).
