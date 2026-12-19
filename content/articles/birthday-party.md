@@ -86,8 +86,8 @@ gives you the same structure in one click.
 
 ## Or start from the template
 
-The ready-made checklist has the main steps of any birthday party. Tick the boxes here to try it, or add it to Hey
-Genda as a new list and adapt it.
+The ready-made checklist has the main steps of any birthday party. Tick the boxes here to try it, or add it to Todelora
+as a new list and adapt it.
 
 @template
 

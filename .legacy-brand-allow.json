@@ -55,6 +55,20 @@
       "reason": "dated history",
       "removal": "never (history)",
       "optional": true
+    },
+    {
+      "path": "scripts/legacy_brand_scan.py",
+      "match": "Hey Genda|hey\\[ -\\]genda",
+      "reason": "the scanner's own documentation and self-test samples of the retired name",
+      "compatibility": "self-test",
+      "removal": "never"
+    }
+  ],
+  "retired": [
+    {
+      "name": "Hey Genda",
+      "pattern": "(?i)\\bhey[ -]genda\\b",
+      "reason": "visible product name until 2026-12-13, renamed to Todelora (AL1-SPEC-0028 R11); internal HeyGenda identifiers stay (strategy TODELORA_NAMING_MAP)"
     }
   ]
 }
