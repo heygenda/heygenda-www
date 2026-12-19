@@ -184,7 +184,8 @@ class RoutesAndNavigation(unittest.TestCase):
                     self.assertTrue(href == "/" or target.exists(), f"{env} {path}: dead link {href}")
 
     def test_content_links_to_pages_missing_here_become_text(self):
-        out, *_ = built(environment="prod")
+        # Prod without confirmed legal details publishes no /privacy/ page, so the FAQ's link to it becomes text.
+        out, *_ = built(environment="prod", legal=dict(COMPLETE_LEGAL, effectiveDate="[EFFECTIVE DATE]"))
         faq = page_html(out, "/faq/")
         self.assertNotIn('href="/test-information/"', faq)
         self.assertNotIn('href="/privacy/"', faq)
@@ -1105,7 +1106,7 @@ class LegalPages(unittest.TestCase):
         self.assertEqual(set(build.load_legal()), set(build.LEGAL_FIELDS))
 
     def test_dev_shows_drafts_with_notice(self):
-        out, *_ = built(environment="dev")
+        out, *_ = built(environment="dev", legal=dict(COMPLETE_LEGAL, effectiveDate="[EFFECTIVE DATE]"))
         for slug in build.LEGAL_PAGES:
             text = page_html(out, f"/{slug}/")
             self.assertIn('class="legal-draft"', text)
@@ -1172,8 +1173,13 @@ class LegalPages(unittest.TestCase):
         self.assertNotIn("00000000", footer, "the company record is not repeated in the footer (§11.2)")
 
     def test_release_gate_fails_while_details_are_unconfirmed(self):
-        self.assertTrue(build.legal_placeholders(build.load_legal()), "committed legal.json lacks the owner's address")
+        self.assertTrue(build.legal_placeholders(dict(COMPLETE_LEGAL, effectiveDate="[EFFECTIVE DATE]")))
         self.assertEqual(build.legal_placeholders(COMPLETE_LEGAL), [])
+
+    def test_committed_legal_details_are_confirmed_for_prod(self):
+        # The owner confirmed every detail and set the effective date on production publication (2026-12-19).
+        self.assertEqual(build.legal_placeholders(build.load_legal()), [])
+        self.assertEqual(build.load_legal()["effectiveDate"], "19 December 2026")
 
 
 # ---------------------------------------------------------------------------------------------------------------
