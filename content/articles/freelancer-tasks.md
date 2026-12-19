@@ -100,8 +100,8 @@ move tasks between days or add anything to your calendar. My Day and the dates y
 Most of a freelancer's checklist is for you alone. Sometimes a client or a collaborator should see progress, for
 example the list of files you still need from them. Todelora shares lists you create for that purpose: choose **New
 shared list**, pick how people work on it (**Together**, **Assigned** or **Each on their own**), and use **Invite by
-email**. Each person gets a role, and a **Viewer** can only read. Joining is free, but everyone who joins needs a Hey
-Genda account, and your other lists stay private.
+email**. Each person gets a role, and a **Viewer** can only read. Joining is free, but everyone who joins needs a Todelora
+account, and your other lists stay private.
 
 Plans from Plan for me and lists added from a template are saved as personal lists, and a personal list cannot be
 shared later. To share part of a plan, create a new shared list and add the tasks the client should see. Share only
