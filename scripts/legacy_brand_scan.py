@@ -14,7 +14,13 @@ own `.legacy-brand-allow.json`:
        "compatibility": "hosts deployed before the rename",
        "removal": "infra sets only HEYGENDA_* on every host"},
       {"path": "CHANGELOG.md", "historical": true, "reason": "dated history", "removal": "never"}
+    ],
+     "retired": [                               # optional: later retired names this repository also checks
+      {"name": "Hey Genda", "pattern": "(?i)\\bhey[ -]genda\\b", "reason": "renamed to Todelora (AL1-SPEC-0028)"}
     ]}
+
+A "retired" entry adds its pattern to the built-in one, so the same allowlist rules apply to it. A repository opts in
+by listing it; the script stays identical everywhere.
 
 Historical entries allow any legacy token in the matching files; they must name files, not directories ("dir/*"
 patterns and "**" are rejected unless the entry also sets "match"). An entry that matches nothing is reported as stale
@@ -42,6 +48,24 @@ LEGACY = re.compile(r"(?i)a+l+[o0]+n+d+r+a+|a+l+[o0]+n+r+d+a+|a+l+[o0]+d+r+a+|a+
 ALLOW_FILE = ".legacy-brand-allow.json"
 MAX_BYTES = 20 * 1024 * 1024
 REQUIRED = ("path", "reason", "removal")
+
+
+def load_retired(root: Path) -> re.Pattern:
+    """The built-in pattern plus the repository's opt-in "retired" names (AL1-SPEC-0028 R11)."""
+    f = root / ALLOW_FILE
+    data = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    extra = []
+    for i, r in enumerate(data.get("retired", [])):
+        if not r.get("pattern") or not r.get("reason"):
+            raise ValueError(f"{ALLOW_FILE} retired {i}: needs 'pattern' and 'reason'")
+        re.compile(r["pattern"])
+        extra.append(r["pattern"])
+    if not extra:
+        return LEGACY
+    def scoped(x: str) -> str:  # "(?i)abc" -> "(?i:abc)": global flags may only start the whole pattern
+        m = re.match(r"\(\?([aiLmsux]+)\)", x)
+        return f"(?{m.group(1)}:{x[m.end():]})" if m else f"(?:{x})"
+    return re.compile("|".join(scoped(x) for x in [LEGACY.pattern] + extra))
 
 
 def load_allow(root: Path) -> list[dict]:
@@ -95,21 +119,22 @@ def allowed(entries: list[dict], rel: str, line: str, token_span: tuple[int, int
     return False
 
 
-def scan_text(entries: list[dict], rel: str, text: str, findings: list[str]) -> None:
+def scan_text(entries: list[dict], rel: str, text: str, findings: list[str], names: re.Pattern = LEGACY) -> None:
     for n, line in enumerate(text.splitlines(), 1):
-        for m in LEGACY.finditer(line):
+        for m in names.finditer(line):
             if not allowed(entries, rel, line, m.span()):
                 findings.append(f"{rel}:{n}: {line.strip()[:160]}")
 
 
 def scan(root: Path, artifacts: list[Path]) -> tuple[list[str], list[str]]:
     entries = load_allow(root)
+    names = load_retired(root)
     findings: list[str] = []
     files = tracked(root)
     for rel in files:
         if rel == ALLOW_FILE:
             continue
-        if LEGACY.search(rel) and not allowed(entries, rel, rel, LEGACY.search(rel).span()):
+        if names.search(rel) and not allowed(entries, rel, rel, names.search(rel).span()):
             findings.append(f"{rel}: path contains a legacy name")
         p = root / rel
         if not p.is_file() or p.stat().st_size > MAX_BYTES:
@@ -118,7 +143,7 @@ def scan(root: Path, artifacts: list[Path]) -> tuple[list[str], list[str]]:
         seen: set[str] = set()
         for text in strings_of(data):
             local: list[str] = []
-            scan_text(entries, rel, text, local)
+            scan_text(entries, rel, text, local, names)
             for f in local:
                 if f not in seen:
                     seen.add(f)
@@ -128,10 +153,10 @@ def scan(root: Path, artifacts: list[Path]) -> tuple[list[str], list[str]]:
             if p.stat().st_size > MAX_BYTES:
                 continue
             rel = "artifact:" + p.as_posix()
-            if LEGACY.search(p.name):
+            if names.search(p.name):
                 findings.append(f"{rel}: artifact name contains a legacy name")
             for text in strings_of(p.read_bytes()):
-                scan_text(entries, rel, text, findings)
+                scan_text(entries, rel, text, findings, names)
     stale = [f"{ALLOW_FILE}: stale entry (matches nothing): {e['path']} {e.get('match', '(historical)')}"
              for e in entries if e["_hits"] == 0 and not e.get("optional")]
     return findings, stale
@@ -180,6 +205,20 @@ def self_test() -> int:
             print("self-test: directory-wide historical entry accepted"); ok = False
         except ValueError:
             pass
+        # Opt-in retired names: "Hey Genda" is found only when the repository lists it; internal HeyGenda is not.
+        hg = "Hey" + " Genda"
+        (r / "d.txt").write_text(f"Welcome to {hg}\nHeyGenda.App\n", encoding="utf-8")
+        (r / ALLOW_FILE).write_text(json.dumps({"entries": [], "retired": [
+            {"name": hg, "pattern": "(?i)\\bhey[ -]genda\\b", "reason": "r"}]}), encoding="utf-8")
+        subprocess.run(["git", "add", "-A"], cwd=r, check=True)
+        findings, _ = scan(r, [])
+        d = [f for f in findings if f.startswith("d.txt")]
+        if len(d) != 1 or "Welcome" not in d[0]:
+            print(f"self-test: retired name handling wrong: {d}"); ok = False
+        (r / ALLOW_FILE).write_text(json.dumps({"entries": []}), encoding="utf-8")
+        findings, _ = scan(r, [])
+        if [f for f in findings if f.startswith("d.txt")]:
+            print("self-test: retired name reported without opt-in"); ok = False
     print("self-test: ok" if ok else "self-test: FAILED")
     return 0 if ok else 1
 

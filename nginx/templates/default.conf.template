@@ -1,4 +1,4 @@
-# Hey Genda landing: static files on :8080 behind the Cloudflare Tunnel connector (TLS and www -> apex at the edge).
+# Todelora landing: static files on :8080 behind the Cloudflare Tunnel connector (TLS and www -> apex at the edge).
 # Rendered at container start from this template (nginx envsubst): HEYGENDA_ENVIRONMENT selects the variant built for
 # dev or prod; 05-heygenda-environment.sh refuses anything else.
 server {
